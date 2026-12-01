@@ -128,6 +128,9 @@
     const prev = $("[data-prev]", box), next = $("[data-next]", box), more = $("[data-more]", box), count = $("[data-count]", box);
     const grid = box.dataset.mode === "grid", limit = +box.dataset.limit || 0;
     let world = box.dataset.world || "", cat = params.get("kategori") || "";
+    const step = +box.dataset.step || 0; let shown = step;
+    let moreBtn = null;
+    if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { shown += step; render(); }); }
     if (box.hasAttribute("data-all")) world = params.get("spor") || "";
     const render = () => {
       const pool = P.filter((p) => !world || p.world === world);
@@ -138,8 +141,11 @@
       tabs.innerHTML = [`<button class="tab" type="button" data-c="" aria-pressed="${!cat}">${T("Alle", "All")}</button>`].concat(cats.map((c) => `<button class="tab" type="button" data-c="${esc(c)}" aria-pressed="${cat === c}">${esc(c)}</button>`)).join("");
       let list = pool.filter((p) => !cat || L(p, "cat") === cat);
       if (limit) list = list.slice(0, limit);
+      const total = list.length;
+      if (step) list = list.slice(0, shown);
       track.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
-      if (count) count.textContent = `${list.length} ${T("prosjekter", "projects")}`;
+      if (moreBtn) { moreBtn.hidden = !step || shown >= total; moreBtn.textContent = `${T("Vis flere", "Show more")} (${total - list.length})`; }
+      if (count) count.textContent = list.length < total ? `${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}` : `${total} ${T("prosjekter", "projects")}`;
       if (more) more.href = `arbeid.html?spor=${world}${cat ? "&kategori=" + encodeURIComponent(cat) : ""}`;
       if (!grid) { track.scrollLeft = 0; buildDots(); }
       reveal(track);
@@ -164,10 +170,10 @@
       next && next.addEventListener("click", () => track.scrollBy({ left: track.clientWidth, behavior: "smooth" }));
       addEventListener("resize", buildDots);
     }
-    tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; render(); });
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; shown = step; render(); });
     const ws = $("[data-worldseg]");
     if (box.hasAttribute("data-all") && ws) {
-      const setW = (w) => { world = w; cat = ""; $$("[data-w]", ws).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === w))); render();
+      const setW = (w) => { world = w; cat = ""; shown = step; $$("[data-w]", ws).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === w))); render();
         const url = new URL(location.href); if (w) url.searchParams.set("spor", w); else url.searchParams.delete("spor"); url.searchParams.delete("kategori"); history.replaceState(null, "", url); };
       $$("[data-w]", ws).forEach((b) => b.addEventListener("click", () => setW(b.dataset.w)));
       $$("[data-w]", ws).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
