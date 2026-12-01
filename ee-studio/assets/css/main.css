@@ -182,13 +182,13 @@ button:focus:not(:focus-visible) { outline: 0; }
 .mark, .wordmark { display: block; background: currentColor; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
 .mark { --m: url("../img/eemark.png"); aspect-ratio: 921 / 563; width: 3rem; }
 .wordmark { --m: url("../img/wordmark.png"); aspect-ratio: 3317 / 661; width: 100%; }
-.orn { display: grid; grid-template-columns: 1fr 1fr; width: clamp(110px, 11vw, 160px); aspect-ratio: 1.15; margin-inline: auto; color: var(--brun); }
+.orn { display: grid; grid-template-columns: 1fr 1fr; width: clamp(110px, 11vw, 160px); aspect-ratio: 1.279; margin-inline: auto; color: var(--brun); }
 [data-theme="foto"] .orn { color: var(--aprikos); }
 .is-dark .orn { color: currentColor; }
-.orn span { background: currentColor; -webkit-mask: url("../img/eemark.png") center/contain no-repeat; mask: url("../img/eemark.png") center/contain no-repeat; }
-.orn span:nth-child(2) { transform: scaleX(-1); }
-.orn span:nth-child(3) { transform: scaleY(-1); }
-.orn span:nth-child(4) { transform: scale(-1); }
+.orn span { background: currentColor; -webkit-mask: url("../img/eemark-nodash.png") center/100% 100% no-repeat; mask: url("../img/eemark-nodash.png") center/100% 100% no-repeat; }
+.orn span:nth-child(1) { transform: scaleY(-1); }
+.orn span:nth-child(2) { transform: scale(-1); }
+.orn span:nth-child(4) { transform: scaleX(-1); }
 .orn--xl { width: clamp(160px, 18vw, 280px); }
 .orn--sep { margin-block: clamp(40px, 5vw, 70px); }
 
