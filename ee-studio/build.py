@@ -61,6 +61,13 @@ for page in sorted((SRC / "pages").glob("*.html")):
     body = raw[m.end():].strip()
     # {{> name}} includes src/partials/name.html (shared blocks: reviews, clients, pricing ...)
     body = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda mm: (SRC / "partials" / f"{mm.group(1)}.html").read_text(encoding="utf-8"), body)
+    # Client logos: drop assets/clients/<slug>.svg (or .png/.webp) and it replaces the name in the strip.
+    def logo(mm):
+        for ext in ("svg", "png", "webp"):
+            if (ROOT / "assets" / "clients" / f"{mm.group(1)}.{ext}").exists():
+                return f'<span class="cl cl--img" data-logo="{mm.group(1)}"><img src="assets/clients/{mm.group(1)}.{ext}" alt="{mm.group(2)}" loading="lazy"></span>'
+        return mm.group(0)
+    body = re.sub(r'<span class="cl" data-logo="([\w-]+)">([^<]+)</span>', logo, body)
     theme = meta.get("theme", "design")
     for i, lang in enumerate(("nb", "en")):
         en = i == 1
