@@ -150,6 +150,7 @@ main > :first-child { position: relative; }
 .pill--light { background: var(--krem); border-color: var(--krem); color: var(--brun); }
 .pill--sand { background: var(--sand); border-color: var(--sand); color: var(--brun); }
 .pill--ghost { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.pill--outline { background: rgba(20,14,14,.18); border-color: rgba(249,242,234,.85); color: var(--krem); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 @media (hover: hover) {
   .pill:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
   .pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); }
