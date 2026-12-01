@@ -326,6 +326,7 @@ main > :first-child { position: relative; }
 .swap > span { position: absolute; left: 0; top: 0; white-space: nowrap; transform: translateY(110%); opacity: 0; transition: transform .7s var(--ease), opacity .35s; }
 .swap > span.is-on { transform: none; opacity: 1; }
 .swap > span.is-up { transform: translateY(-110%); opacity: 0; }
+.stmt .swap { margin-top: .12em; color: var(--korall); }
 .stmt__cta { display: grid; gap: 1.4rem; justify-items: end; }
 
 /* ---------- What I do (service list) ---------- */
