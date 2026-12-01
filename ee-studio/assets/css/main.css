@@ -198,14 +198,14 @@ main > :first-child { position: relative; }
 .mark, .wordmark { display: block; background: currentColor; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
 .mark { --m: url("../img/eemark.png"); aspect-ratio: 921 / 563; width: 3rem; }
 .wordmark { --m: url("../img/wordmark.png"); aspect-ratio: 3317 / 661; width: 100%; }
-.orn { display: grid; grid-template-columns: 1fr 1fr; width: clamp(110px, 11vw, 160px); aspect-ratio: 1.279; margin-inline: auto; color: var(--brun); }
+.orn { display: grid; grid-template-columns: 1fr 1fr; width: clamp(64px, 6vw, 96px); aspect-ratio: 1.279; margin-inline: auto; color: var(--brun); }
 [data-theme="foto"] .orn { color: var(--aprikos); }
 .is-dark .orn { color: currentColor; }
 .orn span { background: currentColor; -webkit-mask: url("../img/eemark-nodash.png") center/100% 100% no-repeat; mask: url("../img/eemark-nodash.png") center/100% 100% no-repeat; }
 .orn span:nth-child(1) { transform: scaleY(-1); }
 .orn span:nth-child(2) { transform: scale(-1); }
 .orn span:nth-child(4) { transform: scaleX(-1); }
-.orn--xl { width: clamp(160px, 18vw, 280px); }
+.orn--xl { width: clamp(88px, 8.5vw, 140px); }
 .orn--sep { margin-block: clamp(40px, 5vw, 70px); }
 
 /* ---------- Header ---------- */
@@ -492,7 +492,7 @@ main > :first-child { position: relative; }
 .pkgs > .pkg:nth-child(3) .pkg__card { --c: var(--skog); --c-ink: var(--krem); --acc: var(--salvie); }
 @media (hover: hover) { .pkg__card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(42,35,33,.05), 0 38px 60px -34px rgba(52,37,38,.65); } }
 .pkg__top { position: relative; isolation: isolate; display: grid; gap: .8rem; margin: 0 calc(-1 * clamp(24px, 2.4vw, 34px)); padding: clamp(26px, 2.6vw, 36px) clamp(24px, 2.4vw, 34px) clamp(24px, 2.4vw, 32px); background: var(--c); color: var(--c-ink); border-radius: 0 0 calc(var(--r) - 6px) calc(var(--r) - 6px); }
-.pkg__orn { position: absolute; z-index: -1; right: -26px; top: -22px; width: 150px; aspect-ratio: 1.279; display: grid; grid-template-columns: 1fr 1fr; opacity: .16; transition: transform 1.2s var(--ease); }
+.pkg__orn { position: absolute; z-index: -1; right: -26px; top: -22px; width: 110px; aspect-ratio: 1.279; display: grid; grid-template-columns: 1fr 1fr; opacity: .16; transition: transform 1.2s var(--ease); }
 .pkg__orn::before, .pkg__orn::after { content: ""; grid-column: span 2; background: currentColor; -webkit-mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; }
 .pkg__orn::before { transform: scaleY(-1); }
 @media (hover: hover) { .pkg__card:hover .pkg__orn { transform: rotate(-12deg) scale(1.06); } }
@@ -671,7 +671,7 @@ main > :first-child { position: relative; }
   .stmt__cta { justify-items: start; }
   .wid__media { position: relative; top: 0; aspect-ratio: 16 / 10; }
   .testi__orn { justify-items: start; }
-  .testi__orn .orn { width: 110px; }
+  .testi__orn .orn { width: 80px; }
   .proc__head, .unsure__copy, .contact__info, .pj__info { position: static; }
   .wg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .posts { grid-template-columns: 1fr 1fr; }
