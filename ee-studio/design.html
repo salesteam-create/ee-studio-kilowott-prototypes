@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="en/design.html">
 <link rel="icon" href="assets/img/eemark.png" type="image/png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=d2ac5a1d">
+<link rel="stylesheet" href="assets/css/main.css?v=d906005c">
 </head>
 <body data-page="tjenester" data-theme="design" data-hdr="light">
 <a class="skip" href="#main">Hopp til innhold</a>
@@ -135,118 +135,134 @@
       <h2 class="h-xl" style="color:var(--mokka);margin-top:.4rem">Pakker tilpasset dine<br>ønsker og behov</h2>
     </div>
     <div class="ptoggles">
-      <div class="seg seg--big" role="group" aria-label="Velg tjeneste"><button class="pill" type="button" data-type="foto">Foto</button><button class="pill" type="button" data-type="design">Grafisk design</button></div>
-      <div class="seg" role="group" aria-label="Velg kundetype"><button class="pill" type="button" data-kunde="privat">Privat</button><button class="pill" type="button" data-kunde="bedrift">Bedrift</button></div>
+      <div class="seg2 seg2--main" role="group" aria-label="Velg tjeneste"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-type="foto">Foto</button><button type="button" data-type="design">Grafisk design</button></div>
+      <div class="seg2 seg2--sub" role="group" aria-label="Velg kundetype"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-kunde="bedrift">Bedrift</button><button type="button" data-kunde="privat">Privat</button></div>
     </div>
     <div class="pkgs" data-panel="foto-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Portrettpakke</small><b>Første inntrykket</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Portrettpakke</p>
+          <h3 class="pkg__n">Første inntrykket</h3>
           <p class="pkg__desc">For bedrifter som ønsker profesjonelle portrettbilder av ansatte.</p>
-          <p class="pkg__price">Fra 7 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>7 900</b><small>kr</small></div>
           <ul><li>Planlegging</li><li>Portrettbilder</li><li>Enkel lyssetting</li><li>Levering av bilder i høy kvalitet</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Bedriftspakke</small><b>Historien</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Populær</span>
+        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
+          <p class="pkg__k">Bedriftspakke</p>
+          <h3 class="pkg__n">Historien</h3>
           <p class="pkg__desc">Mest populære pakke. Du får en solid bildebank for bedriften.</p>
-          <p class="pkg__price">Fra 20 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>20 900</b><small>kr</small></div>
           <ul><li>Planleggingsmøte</li><li>4 timers fotografering</li><li>Portretter &amp; miljøbilder</li><li>Innhold til nettsider &amp; SoMe</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Bedriftspakke</small><b>Merkevare i full blomst</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Bedriftspakke</p>
+          <h3 class="pkg__n">Merkevare i full blomst</h3>
           <p class="pkg__desc">Komplett visuell bildebank til nettside, markedsføring og SoMe.</p>
-          <p class="pkg__price">Fra 39 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>39 900</b><small>kr</small></div>
           <ul><li>Kreativ planlegging</li><li>Heldags fotografering</li><li>Portretter, miljø &amp; produktfoto</li><li>Prioritert levering</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="foto-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Portrett</small><b>Bare deg</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Portrett</p>
+          <h3 class="pkg__n">Bare deg</h3>
           <p class="pkg__desc">Profilbilde eller personlig portrett, i studio eller ute.</p>
-          <p class="pkg__price">Fra 2 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>2 900</b><small>kr</small></div>
           <ul><li>Planlegging</li><li>Opptil 30 min fotografering</li><li>5 redigerte bilder</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Bryllup</small><b>Begynnelsen</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Populær</span>
+        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
+          <p class="pkg__k">Bryllup</p>
+          <h3 class="pkg__n">Begynnelsen</h3>
           <p class="pkg__desc">Vielse, portretter og de viktigste øyeblikkene på den store dagen.</p>
-          <p class="pkg__price">Fra 14 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>14 900</b><small>kr</small></div>
           <ul><li>Planleggingsmøte</li><li>Vielse og portretter</li><li>Nettgalleri å dele</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Par og familie</small><b>Sammen</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Par og familie</p>
+          <h3 class="pkg__n">Sammen</h3>
           <p class="pkg__desc">Naturlige bilder av dem som betyr mest, på et sted som betyr noe.</p>
-          <p class="pkg__price">Fra 3 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>3 900</b><small>kr</small></div>
           <ul><li>Opptil 1 time</li><li>Valgfri lokasjon</li><li>15 redigerte bilder</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Logo</small><b>Merket ditt</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Logo</p>
+          <h3 class="pkg__n">Merket ditt</h3>
           <p class="pkg__desc">Et tydelig og tidløst merke, levert i alle formater.</p>
-          <p class="pkg__price">Fra 14 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>14 900</b><small>kr</small></div>
           <ul><li>Konsept og skisser</li><li>Logo i alle formater</li><li>Enkel bruksveiledning</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Grunnmur-pakken</small><b>Hele fundamentet</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Populær</span>
+        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
+          <p class="pkg__k">Grunnmur-pakken</p>
+          <h3 class="pkg__n">Hele fundamentet</h3>
           <p class="pkg__desc">Strategiworkshop, logo og visuell identitet: fundamentet alt annet bygger på.</p>
-          <p class="pkg__price">Fra 49 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>49 900</b><small>kr</small></div>
           <ul><li>Strategiworkshop</li><li>Logo</li><li>Visuell identitet &amp; profilmanual</li><li>Maler til SoMe</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Enkeltoppdrag</small><b>Grafisk design</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Enkeltoppdrag</p>
+          <h3 class="pkg__n">Grafisk design</h3>
           <p class="pkg__desc">Trykksaker, presentasjoner, maler og oppdateringer.</p>
-          <p class="pkg__price">Fra 1 100 kr/t</p>
+          <div class="pkg__price"><small>fra</small><b>1 100</b><small>kr/t</small></div>
           <ul><li>Brosjyrer og plakater</li><li>Presentasjoner</li><li>SoMe-maler</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Til den store dagen</small><b>Bryllupstrykk</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Til den store dagen</p>
+          <h3 class="pkg__n">Bryllupstrykk</h3>
           <p class="pkg__desc">Invitasjon, meny og bordkort i samme uttrykk.</p>
-          <p class="pkg__price">Fra 4 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>4 900</b><small>kr</small></div>
           <ul><li>Invitasjon og save the date</li><li>Meny og bordkort</li><li>Klar til trykk</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Personlig profil</small><b>Ditt eget merke</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Populær</span>
+        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
+          <p class="pkg__k">Personlig profil</p>
+          <h3 class="pkg__n">Ditt eget merke</h3>
           <p class="pkg__desc">Personlig logo eller monogram, med farger og typografi.</p>
-          <p class="pkg__price">Fra 6 900 kr</p>
+          <div class="pkg__price"><small>fra</small><b>6 900</b><small>kr</small></div>
           <ul><li>Personlig logo</li><li>Farger og typografi</li><li>Visittkort eller CV-mal</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Gave</small><b>Plakat og illustrasjon</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Gave</p>
+          <h3 class="pkg__n">Plakat og illustrasjon</h3>
           <p class="pkg__desc">En personlig plakat eller illustrasjon til veggen.</p>
-          <p class="pkg__price">Fra 2 500 kr</p>
+          <div class="pkg__price"><small>fra</small><b>2 500</b><small>kr</small></div>
           <ul><li>Personlig motiv</li><li>Én runde med justeringer</li><li>Høyoppløselig fil</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Ta kontakt</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
-    <p class="pnote">Prisene er startpriser. Jeg kan også skreddersy en pakke for deg. <a href="kontakt.html" style="text-decoration:underline;text-underline-offset:3px">Ta kontakt for et tilbud</a>. <br><small>Bedriftspriser eks. mva. Privatpriser inkl. mva.</small></p>
+    <div class="pcustom" data-reveal>
+      <div><p class="pcustom__k">Skreddersydd</p><p class="pcustom__t">Finner du ikke helt riktig pakke? Jeg setter sammen en som passer deg.</p></div>
+      <a class="pill pill--korall" href="kontakt.html">Be om tilbud <span class="arw" aria-hidden="true"></span></a>
+    </div>
+    <p class="pvat">Prisene er startpriser. Bedriftspriser eks. mva, privatpriser inkl. mva.</p>
   </div>
 </section>
 

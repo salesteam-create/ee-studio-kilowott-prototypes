@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="design.html">
 <link rel="icon" href="../assets/img/eemark.png" type="image/png">
 <link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=d2ac5a1d">
+<link rel="stylesheet" href="../assets/css/main.css?v=d906005c">
 </head>
 <body data-page="tjenester" data-theme="design" data-hdr="light">
 <a class="skip" href="#main">Skip to content</a>
@@ -135,118 +135,134 @@
       <h2 class="h-xl" style="color:var(--mokka);margin-top:.4rem">Packages tailored to<br>your needs</h2>
     </div>
     <div class="ptoggles">
-      <div class="seg seg--big" role="group" aria-label="Choose service"><button class="pill" type="button" data-type="foto">Photo</button><button class="pill" type="button" data-type="design">Graphic design</button></div>
-      <div class="seg" role="group" aria-label="Choose client type"><button class="pill" type="button" data-kunde="privat">Private</button><button class="pill" type="button" data-kunde="bedrift">Business</button></div>
+      <div class="seg2 seg2--main" role="group" aria-label="Choose service"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-type="foto">Photo</button><button type="button" data-type="design">Graphic design</button></div>
+      <div class="seg2 seg2--sub" role="group" aria-label="Choose client type"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-kunde="bedrift">Business</button><button type="button" data-kunde="privat">Private</button></div>
     </div>
     <div class="pkgs" data-panel="foto-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Portrait package</small><b>First impression</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Portrait package</p>
+          <h3 class="pkg__n">First impression</h3>
           <p class="pkg__desc">For businesses that want professional staff portraits.</p>
-          <p class="pkg__price">From 7 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>7 900</b><small>kr</small></div>
           <ul><li>Planning</li><li>Portraits</li><li>Simple lighting</li><li>High-quality image delivery</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Business package</small><b>The story</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Popular</span>
+        <div class="pkg__card"><span class="pkg__badge">Most popular</span>
+          <p class="pkg__k">Business package</p>
+          <h3 class="pkg__n">The story</h3>
           <p class="pkg__desc">Most popular package. A solid image bank for your business.</p>
-          <p class="pkg__price">From 20 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>20 900</b><small>kr</small></div>
           <ul><li>Planning meeting</li><li>4-hour shoot</li><li>Portraits &amp; environmental</li><li>Content for web &amp; social</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Business package</small><b>Brand in full bloom</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Business package</p>
+          <h3 class="pkg__n">Brand in full bloom</h3>
           <p class="pkg__desc">A complete visual image bank for web, marketing and social.</p>
-          <p class="pkg__price">From 39 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>39 900</b><small>kr</small></div>
           <ul><li>Creative planning</li><li>Full-day shoot</li><li>Portraits, environmental &amp; product</li><li>Priority delivery</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="foto-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Portrait</small><b>Just you</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Portrait</p>
+          <h3 class="pkg__n">Just you</h3>
           <p class="pkg__desc">Profile or personal portrait, in the studio or outdoors.</p>
-          <p class="pkg__price">From 2 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>2 900</b><small>kr</small></div>
           <ul><li>Planning</li><li>Up to 30 min shoot</li><li>5 edited images</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Wedding</small><b>The beginning</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Popular</span>
+        <div class="pkg__card"><span class="pkg__badge">Most popular</span>
+          <p class="pkg__k">Wedding</p>
+          <h3 class="pkg__n">The beginning</h3>
           <p class="pkg__desc">Ceremony, portraits and the key moments of the big day.</p>
-          <p class="pkg__price">From 14 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>14 900</b><small>kr</small></div>
           <ul><li>Planning meeting</li><li>Ceremony and portraits</li><li>Online gallery to share</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Couples and family</small><b>Together</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Couples and family</p>
+          <h3 class="pkg__n">Together</h3>
           <p class="pkg__desc">Natural pictures of the people who matter most, somewhere that matters.</p>
-          <p class="pkg__price">From 3 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>3 900</b><small>kr</small></div>
           <ul><li>Up to 1 hour</li><li>Location of your choice</li><li>15 edited images</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Logo</small><b>Your mark</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Logo</p>
+          <h3 class="pkg__n">Your mark</h3>
           <p class="pkg__desc">A clear, timeless mark, delivered in every format.</p>
-          <p class="pkg__price">From 14 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>14 900</b><small>kr</small></div>
           <ul><li>Concept and sketches</li><li>Logo in all formats</li><li>Simple usage guide</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Foundation package</small><b>The whole foundation</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Popular</span>
+        <div class="pkg__card"><span class="pkg__badge">Most popular</span>
+          <p class="pkg__k">Foundation package</p>
+          <h3 class="pkg__n">The whole foundation</h3>
           <p class="pkg__desc">Strategy workshop, logo and visual identity: the foundation everything builds on.</p>
-          <p class="pkg__price">From 49 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>49 900</b><small>kr</small></div>
           <ul><li>Strategy workshop</li><li>Logo</li><li>Visual identity &amp; guidelines</li><li>Social templates</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Single jobs</small><b>Graphic design</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Single jobs</p>
+          <h3 class="pkg__n">Graphic design</h3>
           <p class="pkg__desc">Print, presentations, templates and updates.</p>
-          <p class="pkg__price">From 1 100 kr/h</p>
+          <div class="pkg__price"><small>from</small><b>1 100</b><small>kr/h</small></div>
           <ul><li>Brochures and posters</li><li>Presentations</li><li>Social templates</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>For the big day</small><b>Wedding stationery</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">For the big day</p>
+          <h3 class="pkg__n">Wedding stationery</h3>
           <p class="pkg__desc">Invitation, menu and place cards in one style.</p>
-          <p class="pkg__price">From 4 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>4 900</b><small>kr</small></div>
           <ul><li>Invitation and save the date</li><li>Menu and place cards</li><li>Print-ready</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>Personal brand</small><b>Your own mark</b></p>
-        <div class="pkg__card"><span class="pkg__badge">Popular</span>
+        <div class="pkg__card"><span class="pkg__badge">Most popular</span>
+          <p class="pkg__k">Personal brand</p>
+          <h3 class="pkg__n">Your own mark</h3>
           <p class="pkg__desc">A personal logo or monogram, with colours and typography.</p>
-          <p class="pkg__price">From 6 900 kr</p>
+          <div class="pkg__price"><small>from</small><b>6 900</b><small>kr</small></div>
           <ul><li>Personal logo</li><li>Colours and typography</li><li>Business card or CV template</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>Gift</small><b>Poster and illustration</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Gift</p>
+          <h3 class="pkg__n">Poster and illustration</h3>
           <p class="pkg__desc">A personal poster or illustration for your wall.</p>
-          <p class="pkg__price">From 2 500 kr</p>
+          <div class="pkg__price"><small>from</small><b>2 500</b><small>kr</small></div>
           <ul><li>Personal motif</li><li>One round of changes</li><li>High-resolution file</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">Get in touch</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Choose package <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
-    <p class="pnote">Prices are starting prices. I can also tailor a package for you. <a href="kontakt.html" style="text-decoration:underline;text-underline-offset:3px">Get in touch for a quote</a>. <br><small>Business prices excl. VAT. Private prices incl. VAT.</small></p>
+    <div class="pcustom" data-reveal>
+      <div><p class="pcustom__k">Tailor-made</p><p class="pcustom__t">Not quite the right fit? I'll put together a package that suits you.</p></div>
+      <a class="pill pill--korall" href="kontakt.html">Ask for a quote <span class="arw" aria-hidden="true"></span></a>
+    </div>
+    <p class="pvat">Prices are starting prices. Business prices excl. VAT, private prices incl. VAT.</p>
   </div>
 </section>
 

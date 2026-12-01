@@ -5,117 +5,133 @@
       <h2 class="h-xl" style="color:var(--mokka);margin-top:.4rem">[[Pakker tilpasset dine<br>ønsker og behov||Packages tailored to<br>your needs]]</h2>
     </div>
     <div class="ptoggles">
-      <div class="seg seg--big" role="group" aria-label="[[Velg tjeneste||Choose service]]"><button class="pill" type="button" data-type="foto">[[Foto||Photo]]</button><button class="pill" type="button" data-type="design">[[Grafisk design||Graphic design]]</button></div>
-      <div class="seg" role="group" aria-label="[[Velg kundetype||Choose client type]]"><button class="pill" type="button" data-kunde="privat">[[Privat||Private]]</button><button class="pill" type="button" data-kunde="bedrift">[[Bedrift||Business]]</button></div>
+      <div class="seg2 seg2--main" role="group" aria-label="[[Velg tjeneste||Choose service]]"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-type="foto">[[Foto||Photo]]</button><button type="button" data-type="design">[[Grafisk design||Graphic design]]</button></div>
+      <div class="seg2 seg2--sub" role="group" aria-label="[[Velg kundetype||Choose client type]]"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-kunde="bedrift">[[Bedrift||Business]]</button><button type="button" data-kunde="privat">[[Privat||Private]]</button></div>
     </div>
     <div class="pkgs" data-panel="foto-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>[[Portrettpakke||Portrait package]]</small><b>[[Første inntrykket||First impression]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Portrettpakke||Portrait package]]</p>
+          <h3 class="pkg__n">[[Første inntrykket||First impression]]</h3>
           <p class="pkg__desc">[[For bedrifter som ønsker profesjonelle portrettbilder av ansatte.||For businesses that want professional staff portraits.]]</p>
-          <p class="pkg__price">[[Fra||From]] 7 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>7 900</b><small>kr</small></div>
           <ul><li>[[Planlegging||Planning]]</li><li>[[Portrettbilder||Portraits]]</li><li>[[Enkel lyssetting||Simple lighting]]</li><li>[[Levering av bilder i høy kvalitet||High-quality image delivery]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>[[Bedriftspakke||Business package]]</small><b>[[Historien||The story]]</b></p>
-        <div class="pkg__card"><span class="pkg__badge">[[Populær||Popular]]</span>
+        <div class="pkg__card"><span class="pkg__badge">[[Mest valgt||Most popular]]</span>
+          <p class="pkg__k">[[Bedriftspakke||Business package]]</p>
+          <h3 class="pkg__n">[[Historien||The story]]</h3>
           <p class="pkg__desc">[[Mest populære pakke. Du får en solid bildebank for bedriften.||Most popular package. A solid image bank for your business.]]</p>
-          <p class="pkg__price">[[Fra||From]] 20 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>20 900</b><small>kr</small></div>
           <ul><li>[[Planleggingsmøte||Planning meeting]]</li><li>[[4 timers fotografering||4-hour shoot]]</li><li>[[Portretter &amp; miljøbilder||Portraits &amp; environmental]]</li><li>[[Innhold til nettsider &amp; SoMe||Content for web &amp; social]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>[[Bedriftspakke||Business package]]</small><b>[[Merkevare i full blomst||Brand in full bloom]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Bedriftspakke||Business package]]</p>
+          <h3 class="pkg__n">[[Merkevare i full blomst||Brand in full bloom]]</h3>
           <p class="pkg__desc">[[Komplett visuell bildebank til nettside, markedsføring og SoMe.||A complete visual image bank for web, marketing and social.]]</p>
-          <p class="pkg__price">[[Fra||From]] 39 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>39 900</b><small>kr</small></div>
           <ul><li>[[Kreativ planlegging||Creative planning]]</li><li>[[Heldags fotografering||Full-day shoot]]</li><li>[[Portretter, miljø &amp; produktfoto||Portraits, environmental &amp; product]]</li><li>[[Prioritert levering||Priority delivery]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="foto-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>[[Portrett||Portrait]]</small><b>[[Bare deg||Just you]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Portrett||Portrait]]</p>
+          <h3 class="pkg__n">[[Bare deg||Just you]]</h3>
           <p class="pkg__desc">[[Profilbilde eller personlig portrett, i studio eller ute.||Profile or personal portrait, in the studio or outdoors.]]</p>
-          <p class="pkg__price">[[Fra||From]] 2 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>2 900</b><small>kr</small></div>
           <ul><li>[[Planlegging||Planning]]</li><li>[[Opptil 30 min fotografering||Up to 30 min shoot]]</li><li>[[5 redigerte bilder||5 edited images]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>[[Bryllup||Wedding]]</small><b>[[Begynnelsen||The beginning]]</b></p>
-        <div class="pkg__card"><span class="pkg__badge">[[Populær||Popular]]</span>
+        <div class="pkg__card"><span class="pkg__badge">[[Mest valgt||Most popular]]</span>
+          <p class="pkg__k">[[Bryllup||Wedding]]</p>
+          <h3 class="pkg__n">[[Begynnelsen||The beginning]]</h3>
           <p class="pkg__desc">[[Vielse, portretter og de viktigste øyeblikkene på den store dagen.||Ceremony, portraits and the key moments of the big day.]]</p>
-          <p class="pkg__price">[[Fra||From]] 14 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>14 900</b><small>kr</small></div>
           <ul><li>[[Planleggingsmøte||Planning meeting]]</li><li>[[Vielse og portretter||Ceremony and portraits]]</li><li>[[Nettgalleri å dele||Online gallery to share]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>[[Par og familie||Couples and family]]</small><b>[[Sammen||Together]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Par og familie||Couples and family]]</p>
+          <h3 class="pkg__n">[[Sammen||Together]]</h3>
           <p class="pkg__desc">[[Naturlige bilder av dem som betyr mest, på et sted som betyr noe.||Natural pictures of the people who matter most, somewhere that matters.]]</p>
-          <p class="pkg__price">[[Fra||From]] 3 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>3 900</b><small>kr</small></div>
           <ul><li>[[Opptil 1 time||Up to 1 hour]]</li><li>[[Valgfri lokasjon||Location of your choice]]</li><li>[[15 redigerte bilder||15 edited images]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-bedrift" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>Logo</small><b>[[Merket ditt||Your mark]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">Logo</p>
+          <h3 class="pkg__n">[[Merket ditt||Your mark]]</h3>
           <p class="pkg__desc">[[Et tydelig og tidløst merke, levert i alle formater.||A clear, timeless mark, delivered in every format.]]</p>
-          <p class="pkg__price">[[Fra||From]] 14 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>14 900</b><small>kr</small></div>
           <ul><li>[[Konsept og skisser||Concept and sketches]]</li><li>[[Logo i alle formater||Logo in all formats]]</li><li>[[Enkel bruksveiledning||Simple usage guide]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>[[Grunnmur-pakken||Foundation package]]</small><b>[[Hele fundamentet||The whole foundation]]</b></p>
-        <div class="pkg__card"><span class="pkg__badge">[[Populær||Popular]]</span>
+        <div class="pkg__card"><span class="pkg__badge">[[Mest valgt||Most popular]]</span>
+          <p class="pkg__k">[[Grunnmur-pakken||Foundation package]]</p>
+          <h3 class="pkg__n">[[Hele fundamentet||The whole foundation]]</h3>
           <p class="pkg__desc">[[Strategiworkshop, logo og visuell identitet: fundamentet alt annet bygger på.||Strategy workshop, logo and visual identity: the foundation everything builds on.]]</p>
-          <p class="pkg__price">[[Fra||From]] 49 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>49 900</b><small>kr</small></div>
           <ul><li>[[Strategiworkshop||Strategy workshop]]</li><li>Logo</li><li>[[Visuell identitet &amp; profilmanual||Visual identity &amp; guidelines]]</li><li>[[Maler til SoMe||Social templates]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>[[Enkeltoppdrag||Single jobs]]</small><b>[[Grafisk design||Graphic design]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Enkeltoppdrag||Single jobs]]</p>
+          <h3 class="pkg__n">[[Grafisk design||Graphic design]]</h3>
           <p class="pkg__desc">[[Trykksaker, presentasjoner, maler og oppdateringer.||Print, presentations, templates and updates.]]</p>
-          <p class="pkg__price">[[Fra||From]] 1 100 [[kr/t||kr/h]]</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>1 100</b><small>[[kr/t||kr/h]]</small></div>
           <ul><li>[[Brosjyrer og plakater||Brochures and posters]]</li><li>[[Presentasjoner||Presentations]]</li><li>[[SoMe-maler||Social templates]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
     <div class="pkgs" data-panel="design-privat" hidden>
       <article class="pkg" data-reveal style="--d:0ms">
-        <p class="pkg__name"><small>[[Til den store dagen||For the big day]]</small><b>[[Bryllupstrykk||Wedding stationery]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Til den store dagen||For the big day]]</p>
+          <h3 class="pkg__n">[[Bryllupstrykk||Wedding stationery]]</h3>
           <p class="pkg__desc">[[Invitasjon, meny og bordkort i samme uttrykk.||Invitation, menu and place cards in one style.]]</p>
-          <p class="pkg__price">[[Fra||From]] 4 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>4 900</b><small>kr</small></div>
           <ul><li>[[Invitasjon og save the date||Invitation and save the date]]</li><li>[[Meny og bordkort||Menu and place cards]]</li><li>[[Klar til trykk||Print-ready]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <p class="pkg__name"><small>[[Personlig profil||Personal brand]]</small><b>[[Ditt eget merke||Your own mark]]</b></p>
-        <div class="pkg__card"><span class="pkg__badge">[[Populær||Popular]]</span>
+        <div class="pkg__card"><span class="pkg__badge">[[Mest valgt||Most popular]]</span>
+          <p class="pkg__k">[[Personlig profil||Personal brand]]</p>
+          <h3 class="pkg__n">[[Ditt eget merke||Your own mark]]</h3>
           <p class="pkg__desc">[[Personlig logo eller monogram, med farger og typografi.||A personal logo or monogram, with colours and typography.]]</p>
-          <p class="pkg__price">[[Fra||From]] 6 900 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>6 900</b><small>kr</small></div>
           <ul><li>[[Personlig logo||Personal logo]]</li><li>[[Farger og typografi||Colours and typography]]</li><li>[[Visittkort eller CV-mal||Business card or CV template]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article><article class="pkg" data-reveal style="--d:160ms">
-        <p class="pkg__name"><small>[[Gave||Gift]]</small><b>[[Plakat og illustrasjon||Poster and illustration]]</b></p>
         <div class="pkg__card">
+          <p class="pkg__k">[[Gave||Gift]]</p>
+          <h3 class="pkg__n">[[Plakat og illustrasjon||Poster and illustration]]</h3>
           <p class="pkg__desc">[[En personlig plakat eller illustrasjon til veggen.||A personal poster or illustration for your wall.]]</p>
-          <p class="pkg__price">[[Fra||From]] 2 500 kr</p>
+          <div class="pkg__price"><small>[[fra||from]]</small><b>2 500</b><small>kr</small></div>
           <ul><li>[[Personlig motiv||Personal motif]]</li><li>[[Én runde med justeringer||One round of changes]]</li><li>[[Høyoppløselig fil||High-resolution file]]</li></ul>
-          <a class="pill pill--light" href="kontakt.html?tema=design">[[Ta kontakt||Get in touch]]</a>
+          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">[[Velg pakken||Choose package]] <span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
     </div>
-    <p class="pnote">[[Prisene er startpriser. Jeg kan også skreddersy en pakke for deg.||Prices are starting prices. I can also tailor a package for you.]] <a href="kontakt.html" style="text-decoration:underline;text-underline-offset:3px">[[Ta kontakt for et tilbud||Get in touch for a quote]]</a>. <br><small>[[Bedriftspriser eks. mva. Privatpriser inkl. mva.||Business prices excl. VAT. Private prices incl. VAT.]]</small></p>
+    <div class="pcustom" data-reveal>
+      <div><p class="pcustom__k">[[Skreddersydd||Tailor-made]]</p><p class="pcustom__t">[[Finner du ikke helt riktig pakke? Jeg setter sammen en som passer deg.||Not quite the right fit? I'll put together a package that suits you.]]</p></div>
+      <a class="pill pill--korall" href="kontakt.html">[[Be om tilbud||Ask for a quote]] <span class="arw" aria-hidden="true"></span></a>
+    </div>
+    <p class="pvat">[[Prisene er startpriser. Bedriftspriser eks. mva, privatpriser inkl. mva.||Prices are starting prices. Business prices excl. VAT, private prices incl. VAT.]]</p>
   </div>
 </section>
