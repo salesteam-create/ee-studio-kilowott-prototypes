@@ -1,61 +1,36 @@
-<!-- key: tjenester | theme: foto | title: Foto~Photo | desc: Bedriftsfoto, portretter, miljø, produkt, event og bryllup. Fotograf i Sandnes og Stavanger.~Business photography, portraits, environmental, product, events and weddings. Photographer in Sandnes and Stavanger. -->
+<!-- key: tjenester | theme: foto | hdr: light | tone: brun | title: Foto~Photo | desc: Bedriftsfoto, portretter, miljø, produkt, event og bryllup i Sandnes, Stavanger og hele Norge.~Business photography, portraits, environmental, product, events and weddings in Sandnes, Stavanger and across Norway. -->
 
-<section class="panel panel--stein hero" style="min-height:min(78svh,720px)">
-  <div class="wrap hero__inner" style="color:var(--brun)">
-    <h1 class="sr-only">[[EE Studio Foto, bilder som forteller hvem du er||EE Studio Photography, pictures that tell who you are]]</h1>
-    <span class="wordmark" aria-hidden="true" style="width:min(820px,82vw)"></span>
-    <p class="lead" style="color:var(--ink-2)">[[Fotografi for bedrifter og privatpersoner i Sandnes, Stavanger og hele Norge.||Photography for businesses and individuals in Sandnes, Stavanger and across Norway.]]</p>
-    <div class="hero__btns"><a class="pill" href="#tilbud" data-grp-link="privat">[[Privat||Private]]</a><a class="pill pill--sand" href="#tilbud" data-grp-link="bedrift">[[Bedrift||Business]]</a></div>
+<section class="panel shero is-dark">
+  <div class="wrap shero__grid">
+    <div class="shero__copy">
+      <p class="eyebrow">[[Tjenester · Foto||Services · Photo]]</p>
+      <h1 class="h-xxl pop" data-pop>[[Bilder som forteller <span class="s">hvem</span> du er||Pictures that tell <span class="s">who</span> you are]]</h1>
+      <p class="lead" data-reveal style="--d:250ms">[[Fotografi for bedrifter og privatpersoner: portretter, miljø, produkt, event og bryllup.||Photography for businesses and individuals: portraits, environmental, product, events and weddings.]]</p>
+      <div class="shero__btns" data-reveal style="--d:350ms"><a class="pill pill--lg pill--korall" href="#tilbud">[[Se tjenester||See services]] <span class="arw arw--down" aria-hidden="true"></span></a><button class="pill pill--lg pill--ghost" type="button" data-drawer-open>[[Ta kontakt||Get in touch]]</button></div>
+    </div>
+    <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
   </div>
+  <div class="imq" data-imq="foto" aria-hidden="true"><div class="imq__row"></div></div>
 </section>
 
-<section class="panel panel--brun on-dark slant-b" id="tilbud" data-svc>
+{{> wid-foto}}
+
+{{> process}}
+
+<section class="panel panel--surface" data-wg data-world="foto" data-limit="4" data-cols="2">
   <div class="wrap">
-    <div class="svc__head">
-      <div>
-        <p class="eyebrow">[[Tjenester||Services]] <i></i> [[Foto||Photo]]</p>
-        <h2 class="h-xl" style="margin-top:.4rem">[[Tjenester jeg<br>kan <span class="s">tilby</span> deg||Services I<br>can <span class="s">offer</span> you]]</h2>
-      </div>
-      <div class="seg" role="group" aria-label="[[Velg kundetype||Choose client type]]"><button class="pill" type="button" data-svc-grp="bedrift" aria-pressed="true">[[Bedrift||Business]]</button><button class="pill" type="button" data-svc-grp="privat" aria-pressed="false">[[Privat||Private]]</button></div>
+    <div class="head">
+      <div><p class="eyebrow">[[Relevante prosjekter||Relevant projects]]</p><h2 class="h-xl" style="margin-top:.8rem">[[Utvalgte <span class="s">fotooppdrag</span>||Selected <span class="s">photo work</span>]]</h2></div>
+      <a class="textlink" href="arbeid.html?spor=foto">[[Se alt||See all]] <span class="circ"><span class="arw"></span></span></a>
     </div>
-    <div class="svc">
-      <div><div class="svc__list" role="tablist" data-grp="bedrift"><button class="svc__item" role="tab" aria-selected="true" data-k="b1">[[Ansattfoto||Staff portraits]]</button><button class="svc__item" role="tab" aria-selected="false" data-k="b2">[[Miljøfoto||Environmental]]</button><button class="svc__item" role="tab" aria-selected="false" data-k="b3">[[Produktfoto||Product]]</button><button class="svc__item" role="tab" aria-selected="false" data-k="b4">[[Event/konferanse||Events/conferences]]</button></div><div class="svc__list" role="tablist" data-grp="privat" hidden><button class="svc__item" role="tab" aria-selected="false" data-k="p1">[[Bryllup||Weddings]]</button><button class="svc__item" role="tab" aria-selected="false" data-k="p2">[[Familie og par||Family and couples]]</button><button class="svc__item" role="tab" aria-selected="false" data-k="p3">[[Portrett||Portrait]]</button></div></div>
-      <div><div class="svc__copy" data-k="b1" data-img="assets/work/portretter-2.webp"><p>[[Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit. Fotografering i studio eller på arbeidsplassen, tilpasset bedriftens visuelle profil.||A good portrait is about more than a nice smile. It should show personality and professionalism and build trust. In the studio or at your workplace, matched to your brand.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Nettside, LinkedIn, pressemateriell &amp; signaturer||Website, LinkedIn, press kits &amp; signatures]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="b2" data-img="assets/work/objektsikring-2.webp" hidden><p>[[Menneskene, stedet og arbeidet slik det faktisk er. Ekte bilder som viser hva dere står for.||The people, the place and the work as it really is. Real pictures that show what you stand for.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Nettside, rekruttering &amp; sosiale medier||Website, recruitment &amp; social media]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="b3" data-img="assets/work/electrocompaniet-4.webp" hidden><p>[[Produktet i bruk, i riktige omgivelser og med detaljene som gjør det unikt.||Your product in use, in the right setting, with the details that make it unique.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Nettbutikk, kampanjer &amp; salgsmateriell||Online shop, campaigns &amp; sales material]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="b4" data-img="assets/work/accenture-ons-1.webp" hidden><p>[[Stemningen, talerne og øyeblikkene mellom programpostene, dokumentert diskret og levert raskt.||The atmosphere, the speakers and the moments in between, captured discreetly and delivered fast.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Pressemeldinger, oppsummering &amp; markedsføring||Press releases, recaps &amp; marketing]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="p1" data-img="assets/work/benedicte-isak-3.webp" hidden><p>[[Dagen deres, fortalt med ekte øyeblikk, detaljer og følelser.||Your day, told through real moments, details and feelings.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Album, takkekort &amp; nettgalleri||Albums, thank-you cards &amp; online gallery]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="p2" data-img="assets/work/par-1.webp" hidden><p>[[Naturlige bilder av dem som betyr mest, på et sted som betyr noe.||Natural pictures of the people who matter most, somewhere that matters.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Hjemmet, julekort &amp; album||Your home, holiday cards &amp; albums]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div><div class="svc__copy" data-k="p3" data-img="assets/work/portretter-5.webp" hidden><p>[[Et personlig portrett i en trygg og avslappet setting.||A personal portrait in a relaxed, comfortable setting.]]</p><p><b>[[Perfekt til:||Perfect for:]]</b>[[Profilbilder &amp; gaver||Profile pictures &amp; gifts]]</p><a class="pill pill--peach" href="kontakt.html?tema=foto">[[La oss ta en prat||Let's talk]]</a></div></div>
-      <figure class="svc__img"><img src="assets/work/portretter-2.webp" alt="" data-svc-img loading="lazy"></figure>
-    </div>
+    <div class="wg wg--2" data-track></div>
   </div>
-</section>
-
-{{> orn}}
-
-<section class="wrap section" data-car data-world="foto" data-mode="grid" data-limit="6" data-maxtabs="5" aria-label="[[Arbeid||Work]]">
-  <div class="center" style="margin-bottom:clamp(30px,5vw,60px)">
-    <p class="eyebrow">[[Arbeid||Work]]</p>
-    <h2 class="h-xl" style="margin:.4rem 0 1rem">[[Ta en titt på mine<br>tidligere <span class="s" style="color:var(--mokka)">fotooppdrag</span>||Take a look at my<br>previous <span class="s" style="color:var(--mokka)">photo work</span>]]</h2>
-    <p class="lead">[[Fotografier som synliggjør identitet og verdier, bygger tillit og styrker merkevaren i markedet.||Photographs that show identity and values, build trust and strengthen your brand.]]</p>
-  </div>
-  <div class="trow">
-    <div class="tabs" data-tabs></div>
-    <a class="pill" href="arbeid.html?spor=foto">[[Se alle||See all]] <span class="arw" aria-hidden="true"></span></a>
-  </div>
-  <div class="grid3" data-track></div>
 </section>
 
 {{> testi}}
 
 {{> clients}}
 
-{{> process}}
+{{> faq}}
 
-{{> pricing}}
-
-<section class="wrap section">
-  <div class="cta2">
-    <figure class="cta2__img" data-reveal><img src="assets/work/havneterminalen-4.webp" alt="" loading="lazy"></figure>
-    <div class="cta2__body" data-reveal>
-      <h2 class="h-xl">[[En spirende <span class="s">idé</span> starter med en <span class="s">samtale</span>||A budding <span class="s">idea</span> starts with a <span class="s">conversation</span>]]</h2>
-      <p>[[Trenger du nye bilder til nettsiden, har du fått nye ansatte, eller trenger du en bildebank til sosiale medier? La oss ta en prat.||Need new pictures for your website, new staff photos, or an image bank for social media? Let's talk.]]</p>
-      <a class="pill pill--korall" href="kontakt.html?tema=foto">[[Ta kontakt||Get in touch]]</a>
-    </div>
-  </div>
-</section>
+{{> gs}}

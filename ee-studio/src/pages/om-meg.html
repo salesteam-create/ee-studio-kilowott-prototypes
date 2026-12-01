@@ -1,72 +1,64 @@
-<!-- key: om | theme: foto | title: Om meg~About | desc: Elisabet Edvardsen er grafisk designer og fotograf med master i Situated Design. Basert i Sandnes.~Elisabet Edvardsen is a graphic designer and photographer with a master's in Situated Design. Based in Sandnes. -->
+<!-- key: om | tone: sand | title: Om meg~About | desc: Elisabet Edvardsen er grafisk designer og fotograf med master i Situated Design. Basert i Sandnes.~Elisabet Edvardsen is a graphic designer and photographer with a master's in Situated Design. Based in Sandnes. -->
 
-<section class="panel ahero">
-  <div class="wrap ahero__in">
-    <div class="ahero__mark" aria-hidden="true"><span class="wordmark"></span></div>
-    <div class="ahero__space"></div>
-    <img class="ahero__person" src="assets/img/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high">
-    <p class="ahero__line" data-bio-line>[[Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit.||A good portrait is about more than a nice smile. It should show personality and professionalism and build trust.]]</p>
+<section class="panel ahero is-light">
+  <div class="wrap">
+    <div class="ahero__stage">
+      <div class="ahero__mark" aria-hidden="true" data-reveal><span class="wordmark"></span></div>
+      <img class="ahero__person" src="assets/img/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high">
+      <p class="ahero__line" data-bio-line data-reveal style="--d:300ms"></p>
+    </div>
   </div>
 </section>
-
-<section class="panel panel--sand slant-b" data-bio>
+<section class="panel abio is-light" data-bio>
   <div class="wrap">
-    <div class="atabs" role="group" aria-label="[[Les om meg som||Read about me as a]]"><button class="pill" type="button" data-v="foto">[[Fotograf||Photographer]]</button><button class="pill" type="button" data-v="design">Designer</button></div>
+    <div class="atabs" data-bio-tabs hidden><div class="seg2" role="group" aria-label="[[Les om meg som||Read about me as a]]"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-v="foto">[[Fotograf||Photographer]]</button><button type="button" data-v="design">Designer</button></div></div>
     <div class="aintro">
-      <h1 class="h-lg"><span data-bio-v="foto">[[Fotograf &amp;<br>historieforteller||Photographer &amp;<br>storyteller]]</span><span data-bio-v="design" hidden>[[Designer &amp;<br>visuell kommunikatør||Designer &amp;<br>visual communicator]]</span></h1>
-      <figure class="aintro__img"><img src="assets/work/elisabet.webp" alt="" loading="lazy"></figure>
-      <div><p class="h-sm" style="font-family:var(--f-text);font-weight:300;color:var(--mokka)">[[Hei, jeg er||Hi, I'm]]</p><p class="h-lg">Elisabet<br>Edvardsen</p></div>
+      <div>
+        <p class="h-sm" style="font-family:var(--f-text);font-weight:300;color:var(--mokka)">[[Hei, jeg er||Hi, I'm]] Elisabet Edvardsen</p>
+        <h1 class="h-xl" style="margin-top:.6rem"><span data-bio-v="foto">[[Fotograf &amp; <span class="s">historieforteller</span>||Photographer &amp; <span class="s">storyteller</span>]]</span><span data-bio-v="design" hidden>[[Designer &amp; visuell <span class="s">kommunikatør</span>||Designer &amp; visual <span class="s">communicator</span>]]</span></h1>
+      </div>
+      <figure class="aintro__img" data-reveal><img src="assets/work/elisabet.webp" alt="" loading="lazy"></figure>
     </div>
     <div class="cols2">
-      <div>
+      <div data-reveal>
         <h3>[[Min kompetanse &amp; erfaring||My skills &amp; experience]]</h3>
         <p>[[Jeg er fotograf og designer med bachelorgrad i visuell kommunikasjon fra UiB og mastergrad i Situated Design fra St. Joost School of Art &amp; Design i Nederland, der jeg fullførte med utmerkelsen With Honour.||I'm a photographer and designer with a bachelor's in visual communication from the University of Bergen and a master's in Situated Design from St. Joost School of Art &amp; Design in the Netherlands, graduating With Honour.]]</p>
-        <p data-bio-v="foto">[[Med min kompetanse innen <b>grafisk design, fotografi</b> og <b>visuell kommunikasjon</b> ser jeg helheten mellom bilder, innhold og identitet. Bak hvert bilde ligger det en tanke om hva det skal uttrykke, hvem det skal nå, og hvilken følelse det skal gi.||With skills in <b>graphic design, photography</b> and <b>visual communication</b>, I see how images, content and identity work together. Behind every picture is a thought about what it should express, who it should reach and how it should feel.]]</p>
+        <p data-bio-v="foto">[[Med kompetanse innen <b>grafisk design, fotografi</b> og <b>visuell kommunikasjon</b> ser jeg helheten mellom bilder, innhold og identitet. Bak hvert bilde ligger det en tanke om hva det skal uttrykke, hvem det skal nå og hvilken følelse det skal gi.||With skills in <b>graphic design, photography</b> and <b>visual communication</b>, I see how images, content and identity work together. Behind every picture is a thought about what it should express, who it should reach and how it should feel.]]</p>
         <p data-bio-v="design" hidden>[[Jeg ser helheten mellom bilder, innhold og identitet, og forstår hvordan elementene skal fungere sammen i markedsføringen. Jeg arbeider bevisst med <b>strategi, komposisjon</b> og tydelige budskap.||I see how images, content and identity work together and how they should function in marketing. I work deliberately with <b>strategy, composition</b> and clear messages.]]</p>
-        <p><b>[[Basert i Sandnes, men tilgjengelig for oppdrag i hele Norge.||Based in Sandnes, available for work across Norway.]]</b></p>
+        <p><b>[[Basert i Sandnes, tilgjengelig for oppdrag i hele Norge.||Based in Sandnes, available for work across Norway.]]</b></p>
       </div>
-      <div>
+      <div data-reveal style="--d:90ms">
         <h3>[[Min målgruppe||Who I work with]]</h3>
-        <p>[[Jeg jobber hovedsakelig med små og mellomstore <b>bedrifter</b> som ønsker tydelig, profesjonell og troverdig visuell kommunikasjon. Jeg hjelper bedrifter med å vise hvem de er, hva de står for og hva de tilbyr, gjennom et helhetlig visuelt uttrykk som <b>bygger tillit og gjenspeiler kvaliteten i virksomheten</b>.||I mainly work with small and medium-sized <b>businesses</b> that want clear, professional and credible visual communication. I help them show who they are, what they stand for and what they offer, through a consistent visual expression that <b>builds trust and reflects their quality</b>.]]</p>
-        <p data-bio-v="foto">[[Enten jeg fotograferer mennesker, produkter, bedrifter, bryllup, familier eller arrangementer, er målet å skape bilder med en tydelig hensikt.||Whether I'm photographing people, products, businesses, weddings, families or events, the aim is pictures with a clear purpose.]]</p>
-        <p data-bio-v="design" hidden>[[Målet er å skape visuelt innhold som ikke bare ser bra ut, men som har en tydelig hensikt og styrker merkevaren.||The aim is visual content that doesn't just look good, but has a clear purpose and strengthens the brand.]]</p>
+        <p>[[Jeg jobber hovedsakelig med små og mellomstore <b>bedrifter</b> som ønsker tydelig, profesjonell og troverdig visuell kommunikasjon som <b>bygger tillit og gjenspeiler kvaliteten i virksomheten</b>.||I mainly work with small and medium-sized <b>businesses</b> that want clear, professional and credible visual communication that <b>builds trust and reflects their quality</b>.]]</p>
+        <p data-bio-v="foto">[[Enten jeg fotograferer mennesker, produkter, bedrifter, bryllup, familier eller arrangementer, er målet bilder med en tydelig hensikt.||Whether I'm photographing people, products, businesses, weddings, families or events, the aim is pictures with a clear purpose.]]</p>
+        <p data-bio-v="design" hidden>[[Målet er visuelt innhold som ikke bare ser bra ut, men som har en tydelig hensikt og styrker merkevaren.||The aim is visual content that doesn't just look good, but has a clear purpose and strengthens the brand.]]</p>
       </div>
     </div>
   </div>
 </section>
-
-{{> orn}}
 
 <section class="wrap section">
-  <h2 class="h-xl center" style="margin-bottom:clamp(36px,5vw,70px)">[[Bli kjent med hva som <span class="s">former</span><br>arbeidet mitt og min <span class="s">historie</span>||Get to know what <span class="s">shapes</span><br>my work and my <span class="s">story</span>]]</h2>
+  <div class="head head--center">
+    <div class="orn orn--xl" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h2 class="h-xl">[[Bli kjent med hva som <span class="s">former</span> arbeidet mitt||Get to know what <span class="s">shapes</span> my work]]</h2>
+  </div>
   <div class="three">
-    <div class="three__item" data-reveal><span class="three__n">01</span><figure class="three__img"><img src="assets/work/sart-1.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Min historie||My story]]</h3><p>[[Jeg fikk mitt første kamera som tolvåring, og har siden vært nysgjerrig på fotografiets evne til å fange og dokumentere øyeblikk. I dag kombinerer jeg denne interessen med bakgrunnen min innen visuell kommunikasjon og design.||I got my first camera at twelve and have been curious ever since about photography's power to capture moments. Today I combine that with my background in visual communication and design.]]</p></div>
-    <div class="three__item" data-reveal style="--d:90ms"><span class="three__n">02</span><figure class="three__img"><img src="assets/work/portretter-3.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Bilder som forteller||Pictures that tell]]</h3><p>[[Et godt bilde handler om å formidle menneskene, følelsene og øyeblikkene som gjør hver historie unik, ekte og troverdig.||A good picture conveys the people, feelings and moments that make each story unique, real and credible.]]</p></div>
-    <div class="three__item" data-reveal style="--d:180ms"><span class="three__n">03</span><figure class="three__img"><img src="assets/work/mossiges-minde-2.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Menneskene først||People first]]</h3><p>[[Enten jeg fotograferer en bedrift, et bryllup eller en familie, starter prosessen på samme måte: med å bli kjent med deg og din virksomhet.||Whether I'm photographing a business, a wedding or a family, it starts the same way: by getting to know you.]]</p></div>
+    <div class="three__item" data-reveal><span class="three__n">01</span><figure class="three__img"><img src="assets/work/sart-1.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Min historie||My story]]</h3><p>[[Jeg fikk mitt første kamera som tolvåring, og har siden vært nysgjerrig på fotografiets evne til å fange øyeblikk. I dag kombinerer jeg det med bakgrunnen min innen visuell kommunikasjon og design.||I got my first camera at twelve and have been curious ever since about photography's power to capture moments. Today I combine that with my background in visual communication and design.]]</p></div>
+    <div class="three__item" data-reveal style="--d:90ms"><span class="three__n">02</span><figure class="three__img"><img src="assets/work/portretter-3.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Bilder som forteller||Pictures that tell]]</h3><p>[[Et godt bilde formidler menneskene, følelsene og øyeblikkene som gjør hver historie unik, ekte og troverdig.||A good picture conveys the people, feelings and moments that make each story unique, real and credible.]]</p></div>
+    <div class="three__item" data-reveal style="--d:180ms"><span class="three__n">03</span><figure class="three__img"><img src="assets/work/mossiges-minde-2.webp" alt="" loading="lazy"></figure><h3 class="h-md">[[Menneskene først||People first]]</h3><p>[[Enten det er en bedrift, et bryllup eller en familie, starter prosessen på samme måte: med å bli kjent med deg.||Whether it's a business, a wedding or a family, it starts the same way: by getting to know you.]]</p></div>
   </div>
 </section>
 
-{{> orn}}
-
-<section class="section" style="padding-bottom:0" data-car data-world="foto" data-mode="grid" data-limit="3">
-  <div class="wrap center" style="margin-bottom:clamp(10px,2vw,24px)">
-    <p class="eyebrow">[[Nysgjerrig på hva jeg tilbyr?||Curious what I offer?]]</p>
-    <h2 class="h-xl" style="margin-top:.4rem">[[Ta en titt på mine<br>tidligere <span class="s" style="color:var(--mokka)">oppdrag</span>||Take a look at my<br>previous <span class="s" style="color:var(--mokka)">work</span>]]</h2>
-  </div>
-  <div class="panel panel--fersken slant-t">
-    <div class="wrap">
-      <div class="trow"><div class="tabs" data-tabs></div><a class="pill" href="arbeid.html">[[Se alle||See all]]</a></div>
-      <div class="grid3" data-track></div>
+<section class="panel panel--fersken is-light" data-wg data-limit="3" data-world-from-path>
+  <div class="wrap">
+    <div class="head head--center">
+      <div class="orn orn--xl" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="eyebrow">[[Nysgjerrig på hva jeg tilbyr?||Curious what I offer?]]</p>
+      <h2 class="h-xl">[[Ta en titt på mine tidligere <span class="s">oppdrag</span>||Take a look at my previous <span class="s">work</span>]]</h2>
     </div>
-  </div>
-  <div class="panel panel--aprikos">
-    <div class="wrap cta2">
-      <figure class="cta2__img"><img src="assets/work/benedicte-isak-1.webp" alt="" loading="lazy"></figure>
-      <div class="cta2__body">
-        <h2 class="h-xl">[[En spirende <span class="s">idé</span> starter med en <span class="s">samtale</span>||A budding <span class="s">idea</span> starts with a <span class="s">conversation</span>]]</h2>
-        <p>[[Trenger du nye bilder til nettsiden, har du fått nye ansatte, eller har du en idé du trenger hjelp til å dokumentere? La oss ta en prat.||Need new pictures for your website, new staff photos, or an idea you need help documenting? Let's talk.]]</p>
-        <a class="pill pill--korall" href="kontakt.html">[[Ta kontakt||Get in touch]]</a>
-      </div>
-    </div>
+    <div class="wg" data-track></div>
+    <a class="pill pill--lg pill--dark more" href="arbeid.html" data-rel-all>[[Se alt arbeid||See all work]] <span class="arw" aria-hidden="true"></span></a>
   </div>
 </section>
+
+{{> gs}}

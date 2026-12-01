@@ -10,15 +10,15 @@
 <link rel="alternate" hreflang="en" href="om-meg.html">
 <link rel="icon" href="../assets/img/eemark.png" type="image/png">
 <link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=32db3bb5">
+<link rel="stylesheet" href="../assets/css/main.css?v=cd74f7f7">
 </head>
-<body data-page="om" data-theme="foto" data-hdr="dark">
+<body data-page="om" data-theme="design" data-hdr="dark" data-tone="sand">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hdr" data-hdr>
+<header class="hdr">
   <div class="hdr__bar">
     <div class="hdr__start">
-      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="mark" aria-hidden="true"></span></a>
+      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="wordmark" aria-hidden="true"></span></a>
       <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Back</a>
     </div>
     <nav class="nav" aria-label="Main menu">
@@ -26,14 +26,13 @@
         <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Photo</a></div></div>
       <div class="nav__item" data-nav="tjenester"><a href="design.html">Services</a>
         <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Photo</a></div></div>
-      <div class="nav__item" data-nav="om" aria-current="page"><a href="om-meg.html">About</a>
-        <div class="nav__sub"><a href="om-meg.html?spor=design">As a designer</a><a href="om-meg.html?spor=foto">As a photographer</a></div></div>
+      <div class="nav__item" data-nav="om" aria-current="page"><a href="om-meg.html">About</a></div>
       <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blog</a></div>
       <div class="nav__item" data-nav="priser"><a href="priser.html">Prices</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="../om-meg.html" data-lang hreflang="nb" aria-label="Bytt til norsk"><span class="">NO</span><span class="is-on">EN</span></a>
-      <a class="pill pill--korall hdr__cta" href="kontakt.html">Get in touch</a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>Get in touch</button>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -49,41 +48,55 @@
     <a href="blogg.html">Blog</a>
     <a href="priser.html">Prices</a>
   </nav>
-  <div class="menu__foot">
-    <a class="pill pill--korall" href="kontakt.html">Get in touch <span class="arw" aria-hidden="true"></span></a>
-    <a class="lang" href="../om-meg.html" data-lang><span class="">NO</span><span class="is-on">EN</span></a>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="../assets/img/elisabet.webp" alt=""><span><b>Book a chat with me</b>No obligation, 15–20 minutes →</span></a>
+    <a class="lang" href="../om-meg.html" data-lang style="justify-self:start"><span class="">NO</span><span class="is-on">EN</span></a>
   </div>
 </div>
 
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="Get in touch">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="Close"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">Let's have a <span class="s">chat</span></h2>
+    <p style="color:rgba(249,242,234,.8)">Tell me briefly what you need, and we'll have a no-obligation chat about how I can help.</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">Book a chat <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>
+
 <main id="main">
-<section class="panel ahero">
-  <div class="wrap ahero__in">
-    <div class="ahero__mark" aria-hidden="true"><span class="wordmark"></span></div>
-    <div class="ahero__space"></div>
-    <img class="ahero__person" src="../assets/img/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high">
-    <p class="ahero__line" data-bio-line>A good portrait is about more than a nice smile. It should show personality and professionalism and build trust.</p>
+<section class="panel ahero is-light">
+  <div class="wrap">
+    <div class="ahero__stage">
+      <div class="ahero__mark" aria-hidden="true" data-reveal><span class="wordmark"></span></div>
+      <img class="ahero__person" src="../assets/img/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high">
+      <p class="ahero__line" data-bio-line data-reveal style="--d:300ms"></p>
+    </div>
   </div>
 </section>
-
-<section class="panel panel--sand slant-b" data-bio>
+<section class="panel abio is-light" data-bio>
   <div class="wrap">
-    <div class="atabs" role="group" aria-label="Read about me as a"><button class="pill" type="button" data-v="foto">Photographer</button><button class="pill" type="button" data-v="design">Designer</button></div>
+    <div class="atabs" data-bio-tabs hidden><div class="seg2" role="group" aria-label="Read about me as a"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-v="foto">Photographer</button><button type="button" data-v="design">Designer</button></div></div>
     <div class="aintro">
-      <h1 class="h-lg"><span data-bio-v="foto">Photographer &amp;<br>storyteller</span><span data-bio-v="design" hidden>Designer &amp;<br>visual communicator</span></h1>
-      <figure class="aintro__img"><img src="../assets/work/elisabet.webp" alt="" loading="lazy"></figure>
-      <div><p class="h-sm" style="font-family:var(--f-text);font-weight:300;color:var(--mokka)">Hi, I'm</p><p class="h-lg">Elisabet<br>Edvardsen</p></div>
+      <div>
+        <p class="h-sm" style="font-family:var(--f-text);font-weight:300;color:var(--mokka)">Hi, I'm Elisabet Edvardsen</p>
+        <h1 class="h-xl" style="margin-top:.6rem"><span data-bio-v="foto">Photographer &amp; <span class="s">storyteller</span></span><span data-bio-v="design" hidden>Designer &amp; visual <span class="s">communicator</span></span></h1>
+      </div>
+      <figure class="aintro__img" data-reveal><img src="../assets/work/elisabet.webp" alt="" loading="lazy"></figure>
     </div>
     <div class="cols2">
-      <div>
+      <div data-reveal>
         <h3>My skills &amp; experience</h3>
         <p>I'm a photographer and designer with a bachelor's in visual communication from the University of Bergen and a master's in Situated Design from St. Joost School of Art &amp; Design in the Netherlands, graduating With Honour.</p>
         <p data-bio-v="foto">With skills in <b>graphic design, photography</b> and <b>visual communication</b>, I see how images, content and identity work together. Behind every picture is a thought about what it should express, who it should reach and how it should feel.</p>
         <p data-bio-v="design" hidden>I see how images, content and identity work together and how they should function in marketing. I work deliberately with <b>strategy, composition</b> and clear messages.</p>
         <p><b>Based in Sandnes, available for work across Norway.</b></p>
       </div>
-      <div>
+      <div data-reveal style="--d:90ms">
         <h3>Who I work with</h3>
-        <p>I mainly work with small and medium-sized <b>businesses</b> that want clear, professional and credible visual communication. I help them show who they are, what they stand for and what they offer, through a consistent visual expression that <b>builds trust and reflects their quality</b>.</p>
+        <p>I mainly work with small and medium-sized <b>businesses</b> that want clear, professional and credible visual communication that <b>builds trust and reflects their quality</b>.</p>
         <p data-bio-v="foto">Whether I'm photographing people, products, businesses, weddings, families or events, the aim is pictures with a clear purpose.</p>
         <p data-bio-v="design" hidden>The aim is visual content that doesn't just look good, but has a clear purpose and strengthens the brand.</p>
       </div>
@@ -91,59 +104,64 @@
   </div>
 </section>
 
-<div class="orn orn-sep" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
-
 <section class="wrap section">
-  <h2 class="h-xl center" style="margin-bottom:clamp(36px,5vw,70px)">Get to know what <span class="s">shapes</span><br>my work and my <span class="s">story</span></h2>
+  <div class="head head--center">
+    <div class="orn orn--xl" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h2 class="h-xl">Get to know what <span class="s">shapes</span> my work</h2>
+  </div>
   <div class="three">
     <div class="three__item" data-reveal><span class="three__n">01</span><figure class="three__img"><img src="../assets/work/sart-1.webp" alt="" loading="lazy"></figure><h3 class="h-md">My story</h3><p>I got my first camera at twelve and have been curious ever since about photography's power to capture moments. Today I combine that with my background in visual communication and design.</p></div>
     <div class="three__item" data-reveal style="--d:90ms"><span class="three__n">02</span><figure class="three__img"><img src="../assets/work/portretter-3.webp" alt="" loading="lazy"></figure><h3 class="h-md">Pictures that tell</h3><p>A good picture conveys the people, feelings and moments that make each story unique, real and credible.</p></div>
-    <div class="three__item" data-reveal style="--d:180ms"><span class="three__n">03</span><figure class="three__img"><img src="../assets/work/mossiges-minde-2.webp" alt="" loading="lazy"></figure><h3 class="h-md">People first</h3><p>Whether I'm photographing a business, a wedding or a family, it starts the same way: by getting to know you.</p></div>
+    <div class="three__item" data-reveal style="--d:180ms"><span class="three__n">03</span><figure class="three__img"><img src="../assets/work/mossiges-minde-2.webp" alt="" loading="lazy"></figure><h3 class="h-md">People first</h3><p>Whether it's a business, a wedding or a family, it starts the same way: by getting to know you.</p></div>
   </div>
 </section>
 
-<div class="orn orn-sep" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
-
-<section class="section" style="padding-bottom:0" data-car data-world="foto" data-mode="grid" data-limit="3">
-  <div class="wrap center" style="margin-bottom:clamp(10px,2vw,24px)">
-    <p class="eyebrow">Curious what I offer?</p>
-    <h2 class="h-xl" style="margin-top:.4rem">Take a look at my<br>previous <span class="s" style="color:var(--mokka)">work</span></h2>
-  </div>
-  <div class="panel panel--fersken slant-t">
-    <div class="wrap">
-      <div class="trow"><div class="tabs" data-tabs></div><a class="pill" href="arbeid.html">See all</a></div>
-      <div class="grid3" data-track></div>
+<section class="panel panel--fersken is-light" data-wg data-limit="3" data-world-from-path>
+  <div class="wrap">
+    <div class="head head--center">
+      <div class="orn orn--xl" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="eyebrow">Curious what I offer?</p>
+      <h2 class="h-xl">Take a look at my previous <span class="s">work</span></h2>
     </div>
-  </div>
-  <div class="panel panel--aprikos">
-    <div class="wrap cta2">
-      <figure class="cta2__img"><img src="../assets/work/benedicte-isak-1.webp" alt="" loading="lazy"></figure>
-      <div class="cta2__body">
-        <h2 class="h-xl">A budding <span class="s">idea</span> starts with a <span class="s">conversation</span></h2>
-        <p>Need new pictures for your website, new staff photos, or an idea you need help documenting? Let's talk.</p>
-        <a class="pill pill--korall" href="kontakt.html">Get in touch</a>
-      </div>
-    </div>
+    <div class="wg" data-track></div>
+    <a class="pill pill--lg pill--dark more" href="arbeid.html" data-rel-all>See all work <span class="arw" aria-hidden="true"></span></a>
   </div>
 </section>
+
+<section class="wrap gs" data-gs>
+  <div class="gs__card">
+    <div class="gs__body">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h-xl">Ready to tell your <span class="s">story?</span></h2>
+      <p>Tell me briefly about your business and what you need, and we'll have a no-obligation chat about how to get you seen, understood and remembered.</p>
+      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html">Let's talk <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg" href="priser.html">See prices</a></div>
+    </div>
+    <figure class="gs__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+  </div>
+</section>
+
 </main>
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__grid">
-      <div class="ftr__brand">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="h-md">It all starts<br>with a <span class="s">conversation</span></p>
-        <a class="pill pill--korall" href="kontakt.html">Let's talk</a>
+    <figure class="ftr__review">
+      <div>
+        <blockquote>“Elisabet quickly understood who we are. The new identity feels recognisable, relevant and our own.”</blockquote>
+        <figcaption><span class="stars" aria-label="5 out of 5">★★★★★</span>Client name, Google <span class="example">Example</span></figcaption>
       </div>
-      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Digital presence</a></li><li><a href="foto.html">Photography</a></li></ul></div>
-      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="design.html">Services</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
-        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+      <div class="ftr__cta">
+        <p class="h-md">Got a story to tell?</p>
+        <button class="pill pill--korall pill--lg" type="button" data-drawer-open>Let's talk <span class="arw" aria-hidden="true"></span></button>
+      </div>
+    </figure>
+    <div class="ftr__grid">
+      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Exhibition design</a></li><li><a href="foto.html">Photography</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li>Sandnes &amp; Stavanger</li></ul></div>
+      <div><h4>Follow</h4><div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Your creative brand partner</span><span>© <span data-year>2026</span></span></div>
+    <div class="ftr__mark" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="ftr__bottom"><span>© <span data-year>2026</span> EE Studio · Elisabet Edvardsen · Org. nr. 922 966 192</span><a href="vilkar.html">Terms and image use</a></div>
   </div>
 </footer>
 
@@ -157,6 +175,6 @@
 
 <script src="../assets/vendor/lenis.min.js?v=79e3a064" defer></script>
 <script src="../assets/js/data.js?v=10029ec2" defer></script>
-<script src="../assets/js/main.js?v=fd71e314" defer></script>
+<script src="../assets/js/main.js?v=9ebeeddb" defer></script>
 </body>
 </html>

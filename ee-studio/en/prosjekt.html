@@ -10,30 +10,29 @@
 <link rel="alternate" hreflang="en" href="prosjekt.html">
 <link rel="icon" href="../assets/img/eemark.png" type="image/png">
 <link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=32db3bb5">
+<link rel="stylesheet" href="../assets/css/main.css?v=cd74f7f7">
 </head>
-<body data-page="prosjekt" data-theme="design" data-hdr="dark">
+<body data-page="prosjekt" data-theme="design" data-hdr="dark" data-tone="stein">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hdr" data-hdr>
+<header class="hdr">
   <div class="hdr__bar">
     <div class="hdr__start">
-      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="mark" aria-hidden="true"></span></a>
+      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="wordmark" aria-hidden="true"></span></a>
       <a class="back" href="arbeid.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Back</a>
     </div>
     <nav class="nav" aria-label="Main menu">
-      <div class="nav__item" data-nav="arbeid"><a href="arbeid.html">Work</a>
+      <div class="nav__item" data-nav="arbeid" aria-current="page"><a href="arbeid.html">Work</a>
         <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Photo</a></div></div>
       <div class="nav__item" data-nav="tjenester"><a href="design.html">Services</a>
         <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Photo</a></div></div>
-      <div class="nav__item" data-nav="om"><a href="om-meg.html">About</a>
-        <div class="nav__sub"><a href="om-meg.html?spor=design">As a designer</a><a href="om-meg.html?spor=foto">As a photographer</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">About</a></div>
       <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blog</a></div>
       <div class="nav__item" data-nav="priser"><a href="priser.html">Prices</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="../prosjekt.html" data-lang hreflang="nb" aria-label="Bytt til norsk"><span class="">NO</span><span class="is-on">EN</span></a>
-      <a class="pill pill--korall hdr__cta" href="kontakt.html">Get in touch</a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>Get in touch</button>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -49,55 +48,82 @@
     <a href="blogg.html">Blog</a>
     <a href="priser.html">Prices</a>
   </nav>
-  <div class="menu__foot">
-    <a class="pill pill--korall" href="kontakt.html">Get in touch <span class="arw" aria-hidden="true"></span></a>
-    <a class="lang" href="../prosjekt.html" data-lang><span class="">NO</span><span class="is-on">EN</span></a>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="../assets/img/elisabet.webp" alt=""><span><b>Book a chat with me</b>No obligation, 15–20 minutes →</span></a>
+    <a class="lang" href="../prosjekt.html" data-lang style="justify-self:start"><span class="">NO</span><span class="is-on">EN</span></a>
   </div>
 </div>
 
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="Get in touch">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="Close"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">Let's have a <span class="s">chat</span></h2>
+    <p style="color:rgba(249,242,234,.8)">Tell me briefly what you need, and we'll have a no-obligation chat about how I can help.</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">Book a chat <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>
+
 <main id="main">
-<section class="panel panel--hero" style="padding-top:calc(var(--header) + 60px)" data-proj>
-  <div class="wrap split split--center">
-    <div>
-      <p class="eyebrow"><a href="arbeid.html">Work</a> <i></i> <span data-p="world"></span> <i></i> <span data-p="cat"></span></p>
-      <h1 class="h-xl" data-p="title" style="margin-top:.5rem"></h1>
-    </div>
-    <div class="body">
+<article class="pj" data-proj>
+  <div class="wrap pj__grid">
+    <aside class="pj__info">
+      <div class="pj__top"><p class="eyebrow"><a href="arbeid.html">Work</a>&nbsp;·&nbsp;<span data-p="world"></span></p><span class="pj__count" data-p-count></span></div>
+      <h1 class="h-xl" data-p="title"></h1>
       <p class="lead" data-p="desc"></p>
-      <div class="proj__meta"><span><b>Client</b><span data-p="client"></span></span><span><b>Year</b><span data-p="year"></span></span></div>
-      <div class="tags" data-p="tags" style="margin-top:1rem"></div>
-    </div>
+      <div class="pj__long" data-p-long><div><p data-p="long"></p></div></div>
+      <button class="pj__more" type="button" data-p-more hidden><span>Read more</span> <span class="arw arw--down" aria-hidden="true"></span></button>
+      <dl class="pj__meta"><dt>Client</dt><dd data-p="client"></dd><dt>Services</dt><dd data-p="services"></dd></dl>
+      <div class="pj__svc" data-p-svc role="group" aria-label="Show images for service"></div>
+      <a class="pill pill--korall" data-p-cta href="kontakt.html" style="justify-self:start">Want something similar? <span class="arw" aria-hidden="true"></span></a>
+    </aside>
+    <div class="pj__media" data-p-media></div>
+  </div>
+</article>
+
+<section class="panel panel--surface" data-wg data-related data-limit="3">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Related projects</p><h2 class="h-xl" style="margin-top:.8rem">More from the same <span class="s">world</span></h2></div><a class="textlink" href="arbeid.html" data-rel-all>See all <span class="circ"><span class="arw"></span></span></a></div>
+    <div class="wg" data-track></div>
   </div>
 </section>
-<section class="wrap section">
-  <div class="gal" data-gal></div>
-</section>
-<section class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
-  <div class="ctacard">
-    <figure class="ctacard__img"><img src="../assets/work/elisabet.webp" alt="" loading="lazy"></figure>
-    <div class="ctacard__body">
-      <h2 class="h-xl">Want something <span class="s">similar?</span></h2>
-      <div class="ctacard__row"><p>Tell me about your project and we'll figure out the rest together.</p><a class="pill pill--korall" href="kontakt.html" data-p-cta>Get in touch</a></div>
-      <a class="textlink" href="arbeid.html" data-p-next>Next project: <span data-p-next-title></span> <span class="circ"><span class="arw"></span></span></a>
+
+<section class="wrap gs" data-gs>
+  <div class="gs__card">
+    <div class="gs__body">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h-xl">Ready to tell your <span class="s">story?</span></h2>
+      <p>Tell me briefly about your business and what you need, and we'll have a no-obligation chat about how to get you seen, understood and remembered.</p>
+      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html">Let's talk <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg" href="priser.html">See prices</a></div>
     </div>
+    <figure class="gs__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
   </div>
 </section>
+
 </main>
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__grid">
-      <div class="ftr__brand">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="h-md">It all starts<br>with a <span class="s">conversation</span></p>
-        <a class="pill pill--korall" href="kontakt.html">Let's talk</a>
+    <figure class="ftr__review">
+      <div>
+        <blockquote>“Elisabet quickly understood who we are. The new identity feels recognisable, relevant and our own.”</blockquote>
+        <figcaption><span class="stars" aria-label="5 out of 5">★★★★★</span>Client name, Google <span class="example">Example</span></figcaption>
       </div>
-      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Digital presence</a></li><li><a href="foto.html">Photography</a></li></ul></div>
-      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="design.html">Services</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
-        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+      <div class="ftr__cta">
+        <p class="h-md">Got a story to tell?</p>
+        <button class="pill pill--korall pill--lg" type="button" data-drawer-open>Let's talk <span class="arw" aria-hidden="true"></span></button>
+      </div>
+    </figure>
+    <div class="ftr__grid">
+      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Exhibition design</a></li><li><a href="foto.html">Photography</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li>Sandnes &amp; Stavanger</li></ul></div>
+      <div><h4>Follow</h4><div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Your creative brand partner</span><span>© <span data-year>2026</span></span></div>
+    <div class="ftr__mark" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="ftr__bottom"><span>© <span data-year>2026</span> EE Studio · Elisabet Edvardsen · Org. nr. 922 966 192</span><a href="vilkar.html">Terms and image use</a></div>
   </div>
 </footer>
 
@@ -111,6 +137,6 @@
 
 <script src="../assets/vendor/lenis.min.js?v=79e3a064" defer></script>
 <script src="../assets/js/data.js?v=10029ec2" defer></script>
-<script src="../assets/js/main.js?v=fd71e314" defer></script>
+<script src="../assets/js/main.js?v=9ebeeddb" defer></script>
 </body>
 </html>

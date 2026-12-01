@@ -1,23 +1,25 @@
-<!-- key: arbeid | title: Arbeid~Work | desc: Utvalgte prosjekter innen grafisk design og fotografi.~Selected projects in graphic design and photography. -->
+<!-- key: arbeid | tone: fersken | title: Arbeid~Work | desc: Utvalgte prosjekter innen grafisk design og fotografi.~Selected projects in graphic design and photography. -->
 
-<section class="panel whero">
-  <div class="wrap center" style="display:grid;justify-items:center;gap:1.2rem">
-    <div class="orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <h1 class="h-xl">[[Ta en titt på mine<br>tidligere <span class="s" style="color:var(--korall)">oppdrag</span>||Take a look at my<br>previous <span class="s" style="color:var(--korall)">work</span>]]</h1>
-    <div class="seg" role="group" aria-label="[[Velg spor||Choose path]]" data-worldseg>
-      <button class="pill" type="button" data-w="">[[Alle||All]]</button><button class="pill" type="button" data-w="design">Design</button><button class="pill" type="button" data-w="foto">[[Foto||Photo]]</button>
-    </div>
-    <p class="lead">[[Bilder og design som synliggjør identitet og verdier, bygger tillit og styrker merkevaren i markedet.||Images and design that show identity and values, build trust and strengthen your brand.]]</p>
+<section class="panel phero is-light">
+  <div class="wrap phero__in">
+    <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
+    <p class="eyebrow">[[Arbeid||Work]]</p>
+    <h1 class="h-xxl pop" data-pop>[[Ta en titt på mine tidligere <span class="s">oppdrag</span>||Take a look at my previous <span class="s">work</span>]]</h1>
+    <p class="lead" data-reveal style="--d:250ms">[[Bilder og design som synliggjør identitet og verdier, bygger tillit og styrker merkevaren.||Images and design that show identity and values, build trust and strengthen your brand.]]</p>
   </div>
 </section>
 
-<section class="panel panel--fersken slant-t" data-car data-world="" data-mode="grid" data-all data-maxtabs="7" data-step="12" aria-label="[[Alle prosjekter||All projects]]" style="margin-top:-80px">
-  <div class="wrap">
-    <div class="trow"><div class="tabs" data-tabs></div><span class="eyebrow" data-count></span></div>
-    <div class="grid3" data-track></div>
+<section class="wrap section" data-wg data-all data-step="9">
+  <div class="filters">
+    <div class="filters__l">
+      <div class="chips" role="group" aria-label="[[Spor||Path]]"><button class="chip" type="button" data-w="">[[Alle||All]]</button><button class="chip" type="button" data-w="design">Design</button><button class="chip" type="button" data-w="foto">[[Foto||Photo]]</button></div>
+      <div class="chips" role="group" aria-label="[[Kunde||Client type]]"><button class="chip" type="button" data-k="">[[Alle kunder||All clients]]</button><button class="chip" type="button" data-k="bedrift">[[Bedrift||Business]]</button><button class="chip" type="button" data-k="privat">[[Privat||Private]]</button></div>
+    </div>
+    <span class="count" data-count></span>
   </div>
+  <div class="wg" data-track></div>
 </section>
 
 {{> clients}}
 
-{{> faq}}
+{{> gs}}

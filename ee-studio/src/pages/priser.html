@@ -1,6 +1,22 @@
-<!-- key: priser | theme: foto | title: Priser~Prices | desc: Startpriser for foto og grafisk design. Alle pakker tilpasses ditt behov.~Starting prices for photography and graphic design. Every package can be tailored. -->
+<!-- key: priser | tone: stein | title: Priser~Prices | desc: Startpriser for foto og grafisk design. Alle pakker kan tilpasses.~Starting prices for photography and graphic design. Every package can be tailored. -->
 
-<div style="height:calc(var(--header) + 20px)"></div>
+<div style="height:calc(var(--header) + var(--g))"></div>
 {{> pricing}}
 
-{{> faq}}
+<section class="wrap section">
+  <div class="unsure">
+    <div class="unsure__copy">
+      <p class="eyebrow">[[Skreddersydd||Tailor-made]]</p>
+      <h2 class="h-xl">[[Usikker på hvilken <span class="s">pakke?</span>||Not sure which <span class="s">package?</span>]]</h2>
+      <p class="body">[[Fortell meg kort hva du trenger, så setter jeg sammen en pakke som passer deg og budsjettet ditt.||Tell me briefly what you need, and I'll put together a package that suits you and your budget.]]</p>
+    </div>
+    <form class="form" data-form novalidate>
+      <fieldset class="form__group"><legend class="form__label">[[Hva gjelder det?||What is it about?]]</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="tema" value="foto" checked><span>[[Foto||Photo]]</span></label><label class="choice"><input type="radio" name="tema" value="design"><span>Design</span></label><label class="choice"><input type="radio" name="tema" value="begge"><span>[[Begge||Both]]</span></label></div></fieldset>
+      <div class="row2"><div class="field"><label for="pn">[[Navn||Name]] *</label><input id="pn" name="navn" required autocomplete="name"></div><div class="field"><label for="pe">[[E-post||Email]] *</label><input id="pe" name="epost" type="email" required autocomplete="email"></div></div>
+      <div class="field"><label for="pm">[[Hva trenger du?||What do you need?]] *</label><textarea id="pm" name="melding" required></textarea></div>
+      <button class="pill pill--korall pill--lg" type="submit">[[Be om tilbud||Ask for a quote]] <span class="arw" aria-hidden="true"></span></button>
+      <div class="form__ok" role="status" tabindex="-1"><div class="orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="h-lg">[[Takk<span data-thanks></span>!||Thank you<span data-thanks></span>!]]</p><p>[[Jeg svarer innen to virkedager.||I'll reply within two working days.]]</p></div>
+    </form>
+  </div>
+</section>

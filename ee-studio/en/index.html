@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EE Studio</title>
-<meta name="description" content="Graphic designer and photographer in Sandnes and Stavanger. I help you and your business be seen, understood and remembered.">
+<meta name="description" content="Graphic designer and photographer in Sandnes and Stavanger. Everyone has a story worth telling. I help you tell yours.">
 <meta name="theme-color" content="#F9F2EA">
 <link rel="alternate" hreflang="nb" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="icon" href="../assets/img/eemark.png" type="image/png">
 <link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=32db3bb5">
+<link rel="stylesheet" href="../assets/css/main.css?v=cd74f7f7">
 </head>
-<body data-page="index" data-theme="design" data-hdr="light">
+<body data-page="index" data-theme="design" data-hdr="light" data-tone="olive">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hdr" data-hdr>
+<header class="hdr">
   <div class="hdr__bar">
     <div class="hdr__start">
-      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="mark" aria-hidden="true"></span></a>
+      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="wordmark" aria-hidden="true"></span></a>
       <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Back</a>
     </div>
     <nav class="nav" aria-label="Main menu">
@@ -26,14 +26,13 @@
         <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Photo</a></div></div>
       <div class="nav__item" data-nav="tjenester"><a href="design.html">Services</a>
         <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Photo</a></div></div>
-      <div class="nav__item" data-nav="om"><a href="om-meg.html">About</a>
-        <div class="nav__sub"><a href="om-meg.html?spor=design">As a designer</a><a href="om-meg.html?spor=foto">As a photographer</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">About</a></div>
       <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blog</a></div>
       <div class="nav__item" data-nav="priser"><a href="priser.html">Prices</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="../index.html" data-lang hreflang="nb" aria-label="Bytt til norsk"><span class="">NO</span><span class="is-on">EN</span></a>
-      <a class="pill pill--korall hdr__cta" href="kontakt.html">Get in touch</a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>Get in touch</button>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -49,164 +48,143 @@
     <a href="blogg.html">Blog</a>
     <a href="priser.html">Prices</a>
   </nav>
-  <div class="menu__foot">
-    <a class="pill pill--korall" href="kontakt.html">Get in touch <span class="arw" aria-hidden="true"></span></a>
-    <a class="lang" href="../index.html" data-lang><span class="">NO</span><span class="is-on">EN</span></a>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="../assets/img/elisabet.webp" alt=""><span><b>Book a chat with me</b>No obligation, 15–20 minutes →</span></a>
+    <a class="lang" href="../index.html" data-lang style="justify-self:start"><span class="">NO</span><span class="is-on">EN</span></a>
   </div>
 </div>
 
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="Get in touch">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="Close"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">Let's have a <span class="s">chat</span></h2>
+    <p style="color:rgba(249,242,234,.8)">Tell me briefly what you need, and we'll have a no-obligation chat about how I can help.</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">Book a chat <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>
+
 <main id="main">
-<section class="panel panel--olive hero" data-hero>
-  <div class="hero__bg" aria-hidden="true">
-    <img data-set="design" src="../assets/work/bolgen-2.webp" alt="" class="is-on">
-    <img data-set="design" src="../assets/work/jaerenkaffiglede-1.webp" alt="" decoding="async">
-    <img data-set="design" src="../assets/work/sandnes-havneterminal-1.webp" alt="" decoding="async">
-    <img data-set="foto" src="../assets/work/havneterminalen-1.webp" alt="" decoding="async">
-    <img data-set="foto" src="../assets/work/benedicte-isak-3.webp" alt="" decoding="async">
-    <img data-set="foto" src="../assets/work/electrocompaniet-1.webp" alt="" decoding="async">
+<section class="panel hero is-dark" data-hero>
+  <div class="hero__slides" aria-hidden="true">
+    <div class="hero__slide" data-set="design" data-name="Bølgen, visual identity"><img src="../assets/work/bolgen-2.webp" alt="" fetchpriority="high"></div>
+    <div class="hero__slide" data-set="foto" data-name="Sandnes Harbour Terminal, environmental"><img src="../assets/work/havneterminalen-1.webp" alt="" decoding="async"></div>
+    <div class="hero__slide" data-set="design" data-name="Jærenkaffiglede, packaging"><img src="../assets/work/jaerenkaffiglede-1.webp" alt="" decoding="async"></div>
+    <div class="hero__slide" data-set="foto" data-name="Benedicte and Isak, wedding"><img src="../assets/work/benedicte-isak-3.webp" alt="" decoding="async"></div>
+    <div class="hero__slide" data-set="design" data-name="Sandnes Harbour Terminal, identity"><img src="../assets/work/sandnes-havneterminal-1.webp" alt="" decoding="async"></div>
+    <div class="hero__slide" data-set="foto" data-name="Electrocompaniet, product"><img src="../assets/work/electrocompaniet-1.webp" alt="" decoding="async"></div>
   </div>
   <div class="wrap hero__inner">
-    <h1 class="h-xl">Everyone has a story worth telling. I help <span class="s">you</span> tell yours.</h1>
-    <p class="lead">As a graphic designer and photographer in Sandnes and Stavanger, I help you and your business be seen, understood and remembered. Where shall we start?</p>
-    <div class="hero__btns">
-      <a class="pill" href="design.html" data-hero-set="design">Design <span class="arw" aria-hidden="true"></span></a>
-      <a class="pill pill--sand" href="foto.html" data-hero-set="foto">Photo <span class="arw" aria-hidden="true"></span></a>
+    <h1 class="h-xxl pop" data-pop>Everyone has a story worth telling. I help <span class="s">you</span> tell yours.</h1>
+    <p class="lead" data-reveal style="--d:300ms">Graphic designer and photographer in Sandnes and Stavanger. Where would you like to start?</p>
+    <div class="hero__btns" data-reveal style="--d:420ms">
+      <a class="pill pill--lg pill--light" href="design.html" data-hero-set="design">Design <span class="arw" aria-hidden="true"></span></a>
+      <a class="pill pill--lg pill--korall" href="foto.html" data-hero-set="foto">Photo <span class="arw" aria-hidden="true"></span></a>
     </div>
-    <p class="hero__hint" data-hero-hint>Hover Design or Photo to preview work</p>
   </div>
+  <div class="hero__meta"><span data-hero-cap></span><span class="hero__bars" data-hero-bars></span></div>
 </section>
 
-<section class="panel panel--skog">
-  <div class="wrap split">
+<section class="panel panel--skog is-dark">
+  <div class="wrap stmt">
     <div>
       <p class="eyebrow">Services</p>
-      <h2 class="h-xl">I help your business with
-        <span class="swap" data-swap><span class="s">visual communication</span><span class="s">photography</span><span class="s">graphic design</span><span class="s">exhibition design</span></span></h2>
-      <a class="pill pill--korall" href="kontakt.html">Let's talk</a>
-    </div>
-    <div class="body" style="padding-top:2.6rem">
-      <p>Good pictures and good design should do more than look nice. They should show who you are, spark interest and build trust. So I start by getting to know you and what you want to say.</p>
-      <p>With a background in visual communication, I combine a creative eye with an understanding of how images carry a message. I look for the people, the details and the real moments that bring out what makes your business unique.</p>
+      <h2 class="h-xl" style="margin-top:.8rem">I help your business with
+        <span class="swap" data-swap><span class="s">photography</span><span class="s">visual communication</span><span class="s">storytelling</span><span class="s">branding</span><span class="s">design</span></span></h2>
       <a class="textlink" href="#tilbud" style="margin-top:1.6rem">See what I can offer you <span class="circ"><span class="arw arw--down"></span></span></a>
     </div>
+    <div class="stmt__cta"><a class="pill pill--korall pill--lg" href="kontakt.html">Get started! <span class="arw" aria-hidden="true"></span></a></div>
   </div>
 </section>
 
-<section class="panel panel--sage" id="tilbud" data-svc>
-  <div class="wrap">
-    <div class="svc__head">
-      <div>
-        <p class="eyebrow">Services <i></i> <span data-svc-label>Design</span></p>
-        <h2 class="h-xl" style="margin-top:.4rem">What I can<br><span class="s">help</span> you with</h2>
-      </div>
-      <div class="seg" role="group" aria-label="Choose service"><button class="pill" type="button" data-svc-grp="design" aria-pressed="true">Design</button><button class="pill" type="button" data-svc-grp="foto" aria-pressed="false">Photo</button></div>
-    </div>
-    <div class="svc">
-      <div>
-        <div class="svc__list" role="tablist" data-grp="design">
-          <button class="svc__item" role="tab" aria-selected="true" data-k="d1">Visual identity</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="d2">Graphic design</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="d3">Packaging</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="d4">Exhibition design</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="d5">Awareness design</button>
-        </div>
-        <div class="svc__list" role="tablist" data-grp="foto" hidden>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="f1">Environmental</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="f2">Portraits</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="f3">Campaigns</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="f4">Events</button>
-          <button class="svc__item" role="tab" aria-selected="false" data-k="f5">Product</button>
-        </div>
-      </div>
-      <div>
-        <div class="svc__copy" data-k="d1" data-img="assets/work/bolgen-3.webp"><p>A consistent identity is about more than a logo. It is how a company shows who it is. I work closely with you to shape an identity that expresses your personality and values.</p><a class="pill pill--korall" href="kontakt.html?tema=design">Let's talk</a></div>
-        <div class="svc__copy" data-k="d2" data-img="assets/work/fomo-works-3.webp" hidden><p>Brochures, prospectuses, presentations and social templates, designed to be easy to keep using.</p><a class="pill pill--korall" href="kontakt.html?tema=design">Let's talk</a></div>
-        <div class="svc__copy" data-k="d3" data-img="assets/work/jaerenkaffiglede-3.webp" hidden><p>Boxes and labels that tell a story before they are opened.</p><a class="pill pill--korall" href="kontakt.html?tema=design">Let's talk</a></div>
-        <div class="svc__copy" data-k="d4" data-img="assets/work/otd-energy-2.webp" hidden><p>Stands and exhibitions that tell a story in the room and draw people in.</p><a class="pill pill--korall" href="kontakt.html?tema=design">Let's talk</a></div>
-        <div class="svc__copy" data-k="d5" data-img="assets/work/beyond-sight-1.webp" hidden><p>Inclusive design that raises awareness of social issues, like the Beyond Sight exhibition.</p><a class="pill pill--korall" href="kontakt.html?tema=design">Let's talk</a></div>
-        <div class="svc__copy" data-k="f1" data-img="assets/work/objektsikring-2.webp" hidden><p>The people, the place and the work as it really is. Real pictures that show what you stand for.</p><a class="pill pill--korall" href="kontakt.html?tema=foto">Let's talk</a></div>
-        <div class="svc__copy" data-k="f2" data-img="assets/work/portretter-2.webp" hidden><p>A good portrait is about more than a nice smile. It should show personality and professionalism and build trust.</p><a class="pill pill--korall" href="kontakt.html?tema=foto">Let's talk</a></div>
-        <div class="svc__copy" data-k="f3" data-img="assets/work/bondenes-1.webp" hidden><p>Planned pictures with a clear message, made to stand out in the feed and in print.</p><a class="pill pill--korall" href="kontakt.html?tema=foto">Let's talk</a></div>
-        <div class="svc__copy" data-k="f4" data-img="assets/work/accenture-ons-1.webp" hidden><p>The atmosphere, the speakers and the moments in between, captured discreetly and delivered fast.</p><a class="pill pill--korall" href="kontakt.html?tema=foto">Let's talk</a></div>
-        <div class="svc__copy" data-k="f5" data-img="assets/work/electrocompaniet-4.webp" hidden><p>Your product in use, in the right setting, with the details that make it unique.</p><a class="pill pill--korall" href="kontakt.html?tema=foto">Let's talk</a></div>
-      </div>
-      <figure class="svc__img"><img src="../assets/work/bolgen-3.webp" alt="" data-svc-img></figure>
+<section class="wrap section" id="tilbud" data-wid>
+  <div class="head">
+    <div><p class="eyebrow">What I do</p><h2 class="h-xl" style="margin-top:.8rem">What I can <span class="s">help</span> you with</h2></div>
+    <div class="seg2 seg2--design" role="group"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-wid-grp="design" aria-pressed="true">Design</button><button type="button" data-wid-grp="foto" aria-pressed="false">Photo</button></div>
+  </div>
+  <div class="wid">
+    <figure class="wid__media" data-wid-media><img class="is-on" src="../assets/work/sandnes-havneterminal-4.webp" alt="" loading="lazy"></figure>
+    <div>
+      <div class="wid__list" data-grp="design"><div class="wid__row is-on" data-img="assets/work/sandnes-havneterminal-4.webp"><button class="wid__btn" type="button" aria-expanded="true"><span class="wid__n">01</span><span class="wid__t">Brand and strategy</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>We start with a workshop and find the core: values, audience and tone. The foundation for everything that follows. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/bolgen-3.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">02</span><span class="wid__t">Logo and visual identity</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Logo, colours, typography and guidelines. A system as clear on a jacket as on a website. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/fomo-works-3.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">03</span><span class="wid__t">Graphic design and print</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Brochures, prospectuses, presentations and social templates, made to be easy to keep using. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/jaerenkaffiglede-3.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">04</span><span class="wid__t">Packaging</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Boxes and labels that tell a story before they're opened. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/otd-energy-2.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">05</span><span class="wid__t">Exhibitions and stands</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Spaces that draw people in, from trade-fair stands to exhibitions. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/tilbring-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">06</span><span class="wid__t">Website and app</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Digital touchpoints that match the rest of your brand. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/beyond-sight-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">07</span><span class="wid__t">Awareness design</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Inclusive design and campaigns that raise awareness of social issues. <a href="arbeid.html?spor=design">See projects →</a></p></div></div></div></div><div class="wid__list" data-grp="foto" hidden><div class="wid__row is-on" data-img="assets/work/portretter-2.webp"><button class="wid__btn" type="button" aria-expanded="true"><span class="wid__n">01</span><span class="wid__t">Staff portraits</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>A good portrait is about more than a nice smile. It should show personality and professionalism and build trust, in the studio or at your workplace. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/objektsikring-2.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">02</span><span class="wid__t">Environmental</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>The people, the place and the work as it really is. Real pictures that show what you stand for. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/electrocompaniet-4.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">03</span><span class="wid__t">Product</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Your product in use, in the right setting, with the details that make it unique. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/accenture-ons-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">04</span><span class="wid__t">Events and conferences</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>The atmosphere, the speakers and the moments in between, captured discreetly and delivered fast. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/bondenes-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">05</span><span class="wid__t">Campaigns</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Planned pictures with a clear message, made to stand out in the feed and in print. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/kompaniet-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">06</span><span class="wid__t">Interiors</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Spaces, light and atmosphere, photographed so guests want to visit. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div><div class="wid__row" data-img="assets/work/benedicte-isak-3.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">07</span><span class="wid__t">Weddings</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Your day, told through real moments, details and feelings. <a href="arbeid.html?spor=foto">See projects →</a></p></div></div></div></div>
+      <div class="wid__foot"><a class="textlink" href="design.html">Explore more <span class="circ"><span class="arw"></span></span></a><a class="pill pill--korall" href="kontakt.html">Let's talk</a></div>
     </div>
   </div>
 </section>
 
-<section class="wrap section" data-car data-world="foto" data-maxtabs="5" aria-label="Relevant projects">
-  <p class="eyebrow" style="margin-bottom:1rem">Relevant projects</p>
-  <div class="trow">
-    <div class="tabs" data-tabs></div>
-    <div class="ctrl"><div class="dots" data-dots></div><button class="circ" type="button" data-prev aria-label="Previous"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="Next"><span class="arw"></span></button></div>
-  </div>
-  <div class="car__track" data-track></div>
-</section>
 
-<hr class="hr">
-<section class="wrap clients" aria-label="Some of the clients I've worked with">
-  <p class="clients__label">Some of the clients I've worked with:</p>
-  <div class="clients__mq"><div class="clients__row"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span><span style="display:contents" aria-hidden="true"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span></span></div></div>
-</section>
-
-
-<section class="panel panel--stein2" data-slider aria-label="Client reviews">
+<section class="panel panel--surface" data-wg data-limit="3" data-world="design" data-pick="design:bolgen,jaerenkaffiglede,sandnes-havneterminal;foto:havneterminalen,electrocompaniet,benedicte-isak">
   <div class="wrap">
-    <div class="testi__head"><h2 class="h-sm">What previous clients say:</h2>
-      <div class="ctrl"><div class="dots" data-dots></div><button class="circ" type="button" data-prev aria-label="Previous"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="Next"><span class="arw"></span></button></div></div>
-    <div class="testi__track" data-track tabindex="0"><figure class="quote"><blockquote>«The goal is to build something that feels recognisable, relevant and your own, so your brand stands out and stands strong in the market.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Client name<span class="example">Example</span></b><small>Visual identity</small></span></figcaption></figure><figure class="quote"><blockquote>«A relaxed, easy shoot. Even the camera-shy got pictures they're proud of.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Client name<span class="example">Example</span></b><small>Staff portraits</small></span></figcaption></figure><figure class="quote"><blockquote>«Design and photography from the same person, and it all fits together. One common thread from the start.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Client name<span class="example">Example</span></b><small>Design and photo</small></span></figcaption></figure><figure class="quote"><blockquote>«Our wedding photos are real and warm. We get goosebumps every time we see them.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Client name<span class="example">Example</span></b><small>Wedding</small></span></figcaption></figure></div>
+    <div class="head">
+      <div><p class="eyebrow">Selected work</p><h2 class="h-xl" style="margin-top:.8rem">Stories I've <span class="s">helped</span> tell</h2></div>
+      <div class="filters__l"><div class="seg2 seg2--design" role="group"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-w="design" aria-pressed="true">Design</button><button type="button" data-w="foto" aria-pressed="false">Photo</button></div></div>
+    </div>
+    <div class="wg" data-track></div>
+    <a class="pill pill--lg more" href="arbeid.html">See all work <span class="arw" aria-hidden="true"></span></a>
+  </div>
+</section>
+
+<section class="clients" aria-label="Clients">
+  <div class="wrap"><p class="eyebrow">Some of the clients I've worked with</p></div>
+  <div class="clients__mq"><div class="clients__row"><span>Equinor</span><span>Accenture</span><span>Sandnes Havneterminal</span><span>NorSea</span><span>Electrocompaniet</span><span>Bølgen Media</span><span>ScanTech</span><span>Neodrill</span><span>FOMO Works</span><span>Woodling</span><span>Objektsikring</span><span>Bøndenes Innkjøpslag</span><span>Jærenkaffiglede</span><span>Pluggi</span><span style="display:contents" aria-hidden="true"><span>Equinor</span><span>Accenture</span><span>Sandnes Havneterminal</span><span>NorSea</span><span>Electrocompaniet</span><span>Bølgen Media</span><span>ScanTech</span><span>Neodrill</span><span>FOMO Works</span><span>Woodling</span><span>Objektsikring</span><span>Bøndenes Innkjøpslag</span><span>Jærenkaffiglede</span><span>Pluggi</span></span></div></div>
+</section>
+
+
+<section class="panel panel--stein2 is-light" data-slider aria-label="Client reviews">
+  <div class="wrap testi">
+    <div class="testi__orn" data-reveal><div class="orn orn--xl" aria-hidden="true" style="color:var(--brun)"><span></span><span></span><span></span><span></span></div></div>
+    <div>
+      <div class="testi__head"><p class="eyebrow">What clients say</p>
+        <div class="ctrl"><div class="dots" data-dots></div><button class="circ" type="button" data-prev aria-label="Previous"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="Next"><span class="arw"></span></button></div></div>
+      <div class="testi__track" data-track tabindex="0"><figure class="quote"><blockquote>“The goal is to build something that feels recognisable, relevant and your own, so your brand stands out.”</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Client name<span class="example">Example</span></b><small>Visual identity</small></span></figcaption></figure><figure class="quote"><blockquote>“A relaxed, easy shoot. Even the camera-shy got pictures they're proud of.”</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Client name<span class="example">Example</span></b><small>Staff portraits</small></span></figcaption></figure><figure class="quote"><blockquote>“Design and photography from the same person, and it all fits together. One common thread from the start.”</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Client name<span class="example">Example</span></b><small>Design and photo</small></span></figcaption></figure><figure class="quote"><blockquote>“Our wedding photos are real and warm. We get goosebumps every time we see them.”</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Client name<span class="example">Example</span></b><small>Wedding</small></span></figcaption></figure></div>
+    </div>
   </div>
 </section>
 
 
 <section class="wrap section">
   <div class="pillars">
-    <div class="pillar" data-reveal><h3 class="h-md">One common thread</h3><p>With skills in both design and photography, I create a consistent, recognisable look that shows who you are, clearly and credibly.</p></div>
-    <div class="pillar" data-reveal style="--d:80ms"><h3 class="h-md">5 disciplines</h3><p>Experience in stand design, graphic design, brand strategy and photography, plus inclusive design that raises awareness of social issues.</p></div>
-    <div class="pillar" data-reveal style="--d:160ms"><h3 class="h-md">One contact</h3><p>I handle both design and photography, so you don't have to coordinate several suppliers. You deal with one person throughout.</p></div>
+    <div class="pillar" data-reveal><h3 class="h-md">One common thread</h3><p>With skills in both design and photography, I create a consistent, recognisable look that shows who you are.</p></div>
+    <div class="pillar" data-reveal style="--d:90ms"><h3 class="h-md">5 disciplines</h3><p>Brand strategy, graphic design, photography, exhibition design and awareness design.</p></div>
+    <div class="pillar" data-reveal style="--d:180ms"><h3 class="h-md">One contact</h3><p>No need to coordinate several suppliers. You deal with one person all the way.</p></div>
   </div>
 </section>
 
-<hr class="hr">
-
-<section class="wrap section" data-car data-world="design" data-mode="grid" data-limit="6" data-maxtabs="5" aria-label="Other services">
-  <p class="eyebrow" style="margin-bottom:1rem">Other services</p>
-  <div class="trow">
-    <div class="tabs" data-tabs></div>
-    <a class="pill pill--peach" href="arbeid.html?spor=design" data-more>Explore more</a>
-  </div>
-  <div class="grid3" data-track></div>
-</section>
-
-<section class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
-  <div class="ctacard" data-reveal>
-    <figure class="ctacard__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
-    <div class="ctacard__body">
-      <h2 class="h-xl">It all starts<br>with a <span class="s">conversation</span></h2>
-      <div class="ctacard__row">
-        <p>Starting up, or does your current look no longer feel right? The Foundation package brings together a strategy workshop, logo and visual identity: the base everything else builds on. From NOK 49,900.</p>
-        <a class="pill pill--korall" href="kontakt.html?tema=design">Get in touch</a>
-      </div>
+<section class="wrap gs" data-gs>
+  <div class="gs__card">
+    <div class="gs__body">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h-xl">Ready to tell your <span class="s">story?</span></h2>
+      <p>Tell me briefly about your business and what you need, and we'll have a no-obligation chat about how to get you seen, understood and remembered.</p>
+      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html">Let's talk <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg" href="priser.html">See prices</a></div>
     </div>
+    <figure class="gs__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
   </div>
 </section>
+
 </main>
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__grid">
-      <div class="ftr__brand">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="h-md">It all starts<br>with a <span class="s">conversation</span></p>
-        <a class="pill pill--korall" href="kontakt.html">Let's talk</a>
+    <figure class="ftr__review">
+      <div>
+        <blockquote>“Elisabet quickly understood who we are. The new identity feels recognisable, relevant and our own.”</blockquote>
+        <figcaption><span class="stars" aria-label="5 out of 5">★★★★★</span>Client name, Google <span class="example">Example</span></figcaption>
       </div>
-      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Digital presence</a></li><li><a href="foto.html">Photography</a></li></ul></div>
-      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="design.html">Services</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
-        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+      <div class="ftr__cta">
+        <p class="h-md">Got a story to tell?</p>
+        <button class="pill pill--korall pill--lg" type="button" data-drawer-open>Let's talk <span class="arw" aria-hidden="true"></span></button>
+      </div>
+    </figure>
+    <div class="ftr__grid">
+      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Exhibition design</a></li><li><a href="foto.html">Photography</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li>Sandnes &amp; Stavanger</li></ul></div>
+      <div><h4>Follow</h4><div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Your creative brand partner</span><span>© <span data-year>2026</span></span></div>
+    <div class="ftr__mark" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="ftr__bottom"><span>© <span data-year>2026</span> EE Studio · Elisabet Edvardsen · Org. nr. 922 966 192</span><a href="vilkar.html">Terms and image use</a></div>
   </div>
 </footer>
 
@@ -220,6 +198,6 @@
 
 <script src="../assets/vendor/lenis.min.js?v=79e3a064" defer></script>
 <script src="../assets/js/data.js?v=10029ec2" defer></script>
-<script src="../assets/js/main.js?v=fd71e314" defer></script>
+<script src="../assets/js/main.js?v=9ebeeddb" defer></script>
 </body>
 </html>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foto | EE Studio</title>
-<meta name="description" content="Bedriftsfoto, portretter, miljø, produkt, event og bryllup. Fotograf i Sandnes og Stavanger.">
-<meta name="theme-color" content="#F9F2EA">
+<meta name="description" content="Bedriftsfoto, portretter, miljø, produkt, event og bryllup i Sandnes, Stavanger og hele Norge.">
+<meta name="theme-color" content="#211818">
 <link rel="alternate" hreflang="nb" href="foto.html">
 <link rel="alternate" hreflang="en" href="en/foto.html">
 <link rel="icon" href="assets/img/eemark.png" type="image/png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=32db3bb5">
+<link rel="stylesheet" href="assets/css/main.css?v=cd74f7f7">
 </head>
-<body data-page="tjenester" data-theme="foto" data-hdr="dark">
+<body data-page="tjenester" data-theme="foto" data-hdr="light" data-tone="brun">
 <a class="skip" href="#main">Hopp til innhold</a>
 
-<header class="hdr" data-hdr>
+<header class="hdr">
   <div class="hdr__bar">
     <div class="hdr__start">
-      <a class="hdr__logo" href="index.html" aria-label="EE Studio, forsiden"><span class="mark" aria-hidden="true"></span></a>
+      <a class="hdr__logo" href="index.html" aria-label="EE Studio, forsiden"><span class="wordmark" aria-hidden="true"></span></a>
       <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Tilbake</a>
     </div>
     <nav class="nav" aria-label="Hovedmeny">
@@ -26,14 +26,13 @@
         <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Foto</a></div></div>
       <div class="nav__item" data-nav="tjenester" aria-current="page"><a href="design.html">Tjenester</a>
         <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Foto</a></div></div>
-      <div class="nav__item" data-nav="om"><a href="om-meg.html">Om meg</a>
-        <div class="nav__sub"><a href="om-meg.html?spor=design">Som designer</a><a href="om-meg.html?spor=foto">Som fotograf</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">Om meg</a></div>
       <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blogg</a></div>
       <div class="nav__item" data-nav="priser"><a href="priser.html">Priser</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="en/foto.html" data-lang hreflang="en" aria-label="Switch to English"><span class="is-on">NO</span><span class="">EN</span></a>
-      <a class="pill pill--korall hdr__cta" href="kontakt.html">Ta kontakt</a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>Ta kontakt</button>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
   </div>
@@ -49,249 +48,140 @@
     <a href="blogg.html">Blogg</a>
     <a href="priser.html">Priser</a>
   </nav>
-  <div class="menu__foot">
-    <a class="pill pill--korall" href="kontakt.html">Ta kontakt <span class="arw" aria-hidden="true"></span></a>
-    <a class="lang" href="en/foto.html" data-lang><span class="is-on">NO</span><span class="">EN</span></a>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="assets/img/elisabet.webp" alt=""><span><b>Book en prat med meg</b>Uforpliktende, 15–20 minutter →</span></a>
+    <a class="lang" href="en/foto.html" data-lang style="justify-self:start"><span class="is-on">NO</span><span class="">EN</span></a>
   </div>
 </div>
 
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="Ta kontakt">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="Lukk"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">La oss ta en <span class="s">prat</span></h2>
+    <p style="color:rgba(249,242,234,.8)">Fortell kort hva du trenger, så tar vi en uforpliktende prat om hvordan jeg kan hjelpe deg.</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">Book en prat <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>
+
 <main id="main">
-<section class="panel panel--stein hero" style="min-height:min(78svh,720px)">
-  <div class="wrap hero__inner" style="color:var(--brun)">
-    <h1 class="sr-only">EE Studio Foto, bilder som forteller hvem du er</h1>
-    <span class="wordmark" aria-hidden="true" style="width:min(820px,82vw)"></span>
-    <p class="lead" style="color:var(--ink-2)">Fotografi for bedrifter og privatpersoner i Sandnes, Stavanger og hele Norge.</p>
-    <div class="hero__btns"><a class="pill" href="#tilbud" data-grp-link="privat">Privat</a><a class="pill pill--sand" href="#tilbud" data-grp-link="bedrift">Bedrift</a></div>
+<section class="panel shero is-dark">
+  <div class="wrap shero__grid">
+    <div class="shero__copy">
+      <p class="eyebrow">Tjenester · Foto</p>
+      <h1 class="h-xxl pop" data-pop>Bilder som forteller <span class="s">hvem</span> du er</h1>
+      <p class="lead" data-reveal style="--d:250ms">Fotografi for bedrifter og privatpersoner: portretter, miljø, produkt, event og bryllup.</p>
+      <div class="shero__btns" data-reveal style="--d:350ms"><a class="pill pill--lg pill--korall" href="#tilbud">Se tjenester <span class="arw arw--down" aria-hidden="true"></span></a><button class="pill pill--lg pill--ghost" type="button" data-drawer-open>Ta kontakt</button></div>
+    </div>
+    <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="imq" data-imq="foto" aria-hidden="true"><div class="imq__row"></div></div>
+</section>
+
+<section class="wrap section" id="tilbud" data-wid>
+  <div class="head">
+    <div><p class="eyebrow">Hva jeg gjør</p><h2 class="h-xl" style="margin-top:.8rem">Tjenester jeg kan <span class="s">tilby</span> deg</h2></div>
+    <div class="seg2 seg2--design" role="group"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-wid-grp="bedrift" aria-pressed="true">Bedrift</button><button type="button" data-wid-grp="privat" aria-pressed="false">Privat</button></div>
+  </div>
+  <div class="wid">
+    <figure class="wid__media" data-wid-media><img class="is-on" src="assets/work/portretter-2.webp" alt="" loading="lazy"></figure>
+    <div>
+      <div class="wid__list" data-grp="bedrift"><div class="wid__row is-on" data-img="assets/work/portretter-2.webp"><button class="wid__btn" type="button" aria-expanded="true"><span class="wid__n">01</span><span class="wid__t">Ansattfoto</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit, i studio eller på arbeidsplassen. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/objektsikring-2.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">02</span><span class="wid__t">Miljøfoto</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Menneskene, stedet og arbeidet slik det faktisk er. Ekte bilder som viser hva dere står for. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/electrocompaniet-4.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">03</span><span class="wid__t">Produktfoto</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Produktet i bruk, i riktige omgivelser og med detaljene som gjør det unikt. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/accenture-ons-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">04</span><span class="wid__t">Event og konferanse</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Stemningen, talerne og øyeblikkene mellom programpostene, dokumentert diskret og levert raskt. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/bondenes-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">05</span><span class="wid__t">Kampanjebilder</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Planlagte bilder med et tydelig budskap, laget for å skille seg ut i feeden og på trykk. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/kompaniet-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">06</span><span class="wid__t">Interiør</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Rom, lys og atmosfære, fotografert slik at gjestene får lyst til å komme. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div></div><div class="wid__list" data-grp="privat" hidden><div class="wid__row is-on" data-img="assets/work/benedicte-isak-3.webp"><button class="wid__btn" type="button" aria-expanded="true"><span class="wid__n">01</span><span class="wid__t">Bryllup</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Dagen deres, fortalt med ekte øyeblikk, detaljer og følelser. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/par-1.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">02</span><span class="wid__t">Par og familie</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Naturlige bilder av dem som betyr mest, på et sted som betyr noe. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div><div class="wid__row" data-img="assets/work/portretter-5.webp"><button class="wid__btn" type="button" aria-expanded="false"><span class="wid__n">03</span><span class="wid__t">Portrett</span><span class="wid__go"><span class="arw"></span></span></button><div class="wid__desc"><div><p>Et personlig portrett i en trygg og avslappet setting. <a href="arbeid.html?spor=foto">Se prosjekter →</a></p></div></div></div></div>
+      <div class="wid__foot"><a class="textlink" href="arbeid.html?spor=foto">Utforsk mer <span class="circ"><span class="arw"></span></span></a><a class="pill pill--korall" href="kontakt.html?tema=foto">La oss ta en prat</a></div>
+    </div>
   </div>
 </section>
 
-<section class="panel panel--brun on-dark slant-b" id="tilbud" data-svc>
+
+<section class="wrap section" aria-label="Arbeidsprosess">
+  <div class="proc">
+    <div class="proc__head">
+      <p class="eyebrow">Prosess</p>
+      <h2 class="h-xl">Slik er min <span class="s">arbeidsprosess</span></h2>
+      <p class="body">Fire tydelige steg, og én person å forholde seg til hele veien.</p>
+    </div>
+    <div class="proc__list">
+      <div class="step" style="--i:0"><span class="step__n">01</span><h3 class="step__t">Vi blir kjent</h3><p>Vi starter med en samtale om hvem du er, hva du ønsker å formidle og hva det skal brukes til.</p></div>
+      <div class="step" style="--i:1"><span class="step__n">02</span><h3 class="step__t">Planlegging</h3><p>Sammen avklarer vi uttrykk, sted, tidspunkt og detaljene som legger grunnlaget.</p></div>
+      <div class="step" style="--i:2"><span class="step__n">03</span><h3 class="step__t">Gjennomføring</h3><p>Jeg legger til rette for en trygg og avslappet prosess, slik at vi fanger det som er ekte.</p></div>
+      <div class="step" style="--i:3"><span class="step__n">04</span><h3 class="step__t">Ferdigstilling</h3><p>Jeg velger ut og bearbeider, slik at du får et helhetlig og profesjonelt resultat.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="panel panel--surface" data-wg data-world="foto" data-limit="4" data-cols="2">
   <div class="wrap">
-    <div class="svc__head">
-      <div>
-        <p class="eyebrow">Tjenester <i></i> Foto</p>
-        <h2 class="h-xl" style="margin-top:.4rem">Tjenester jeg<br>kan <span class="s">tilby</span> deg</h2>
-      </div>
-      <div class="seg" role="group" aria-label="Velg kundetype"><button class="pill" type="button" data-svc-grp="bedrift" aria-pressed="true">Bedrift</button><button class="pill" type="button" data-svc-grp="privat" aria-pressed="false">Privat</button></div>
+    <div class="head">
+      <div><p class="eyebrow">Relevante prosjekter</p><h2 class="h-xl" style="margin-top:.8rem">Utvalgte <span class="s">fotooppdrag</span></h2></div>
+      <a class="textlink" href="arbeid.html?spor=foto">Se alt <span class="circ"><span class="arw"></span></span></a>
     </div>
-    <div class="svc">
-      <div><div class="svc__list" role="tablist" data-grp="bedrift"><button class="svc__item" role="tab" aria-selected="true" data-k="b1">Ansattfoto</button><button class="svc__item" role="tab" aria-selected="false" data-k="b2">Miljøfoto</button><button class="svc__item" role="tab" aria-selected="false" data-k="b3">Produktfoto</button><button class="svc__item" role="tab" aria-selected="false" data-k="b4">Event/konferanse</button></div><div class="svc__list" role="tablist" data-grp="privat" hidden><button class="svc__item" role="tab" aria-selected="false" data-k="p1">Bryllup</button><button class="svc__item" role="tab" aria-selected="false" data-k="p2">Familie og par</button><button class="svc__item" role="tab" aria-selected="false" data-k="p3">Portrett</button></div></div>
-      <div><div class="svc__copy" data-k="b1" data-img="assets/work/portretter-2.webp"><p>Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit. Fotografering i studio eller på arbeidsplassen, tilpasset bedriftens visuelle profil.</p><p><b>Perfekt til:</b>Nettside, LinkedIn, pressemateriell &amp; signaturer</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="b2" data-img="assets/work/objektsikring-2.webp" hidden><p>Menneskene, stedet og arbeidet slik det faktisk er. Ekte bilder som viser hva dere står for.</p><p><b>Perfekt til:</b>Nettside, rekruttering &amp; sosiale medier</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="b3" data-img="assets/work/electrocompaniet-4.webp" hidden><p>Produktet i bruk, i riktige omgivelser og med detaljene som gjør det unikt.</p><p><b>Perfekt til:</b>Nettbutikk, kampanjer &amp; salgsmateriell</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="b4" data-img="assets/work/accenture-ons-1.webp" hidden><p>Stemningen, talerne og øyeblikkene mellom programpostene, dokumentert diskret og levert raskt.</p><p><b>Perfekt til:</b>Pressemeldinger, oppsummering &amp; markedsføring</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="p1" data-img="assets/work/benedicte-isak-3.webp" hidden><p>Dagen deres, fortalt med ekte øyeblikk, detaljer og følelser.</p><p><b>Perfekt til:</b>Album, takkekort &amp; nettgalleri</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="p2" data-img="assets/work/par-1.webp" hidden><p>Naturlige bilder av dem som betyr mest, på et sted som betyr noe.</p><p><b>Perfekt til:</b>Hjemmet, julekort &amp; album</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div><div class="svc__copy" data-k="p3" data-img="assets/work/portretter-5.webp" hidden><p>Et personlig portrett i en trygg og avslappet setting.</p><p><b>Perfekt til:</b>Profilbilder &amp; gaver</p><a class="pill pill--peach" href="kontakt.html?tema=foto">La oss ta en prat</a></div></div>
-      <figure class="svc__img"><img src="assets/work/portretter-2.webp" alt="" data-svc-img loading="lazy"></figure>
-    </div>
+    <div class="wg wg--2" data-track></div>
   </div>
 </section>
 
-<div class="orn orn-sep" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
-
-<section class="wrap section" data-car data-world="foto" data-mode="grid" data-limit="6" data-maxtabs="5" aria-label="Arbeid">
-  <div class="center" style="margin-bottom:clamp(30px,5vw,60px)">
-    <p class="eyebrow">Arbeid</p>
-    <h2 class="h-xl" style="margin:.4rem 0 1rem">Ta en titt på mine<br>tidligere <span class="s" style="color:var(--mokka)">fotooppdrag</span></h2>
-    <p class="lead">Fotografier som synliggjør identitet og verdier, bygger tillit og styrker merkevaren i markedet.</p>
-  </div>
-  <div class="trow">
-    <div class="tabs" data-tabs></div>
-    <a class="pill" href="arbeid.html?spor=foto">Se alle <span class="arw" aria-hidden="true"></span></a>
-  </div>
-  <div class="grid3" data-track></div>
-</section>
-
-<section class="panel panel--stein2" data-slider aria-label="Kundeomtaler">
-  <div class="wrap">
-    <div class="testi__head"><h2 class="h-sm">Hva sier tidligere kunder:</h2>
-      <div class="ctrl"><div class="dots" data-dots></div><button class="circ" type="button" data-prev aria-label="Forrige"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="Neste"><span class="arw"></span></button></div></div>
-    <div class="testi__track" data-track tabindex="0"><figure class="quote"><blockquote>«Målet er å bygge noe som føles gjenkjennelig, relevant og deres eget, og som sørger for at merket skiller seg ut og står sterkt i markedet.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Visuell identitet</small></span></figcaption></figure><figure class="quote"><blockquote>«Trygg og avslappet fotografering. Selv de som ikke liker kamera, fikk bilder de er stolte av.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Ansattfoto</small></span></figcaption></figure><figure class="quote"><blockquote>«Design og foto fra samme person, og alt henger sammen. Én rød tråd helt fra start.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Design og foto</small></span></figcaption></figure><figure class="quote"><blockquote>«Bildene fra bryllupet vårt er ekte og varme. Vi får frysninger hver gang vi ser dem.»</blockquote><figcaption><span class="avatar"><span class="mark" style="width:1.6rem"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Bryllup</small></span></figcaption></figure></div>
-  </div>
-</section>
-
-
-<section class="wrap clients" aria-label="Noen av de jeg har jobbet for">
-  <p class="clients__label">Noen av de jeg har jobbet for:</p>
-  <div class="clients__mq"><div class="clients__row"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span><span style="display:contents" aria-hidden="true"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span></span></div></div>
-</section>
-
-
-<section class="panel panel--brun process slant-b" aria-label="Arbeidsprosess">
-  <div class="process__bg" aria-hidden="true"><img src="assets/work/sandnes-havneterminal-3.webp" alt="" loading="lazy"></div>
-  <div class="wrap">
-    <h2 class="h-xl">Slik er min<br><span class="s">arbeidsprosess</span></h2>
-    <div class="steps" data-steps>
-      <div class="step is-on" data-reveal><div class="step__top"><span class="step__n">01</span><span class="step__t">Vi blir kjent</span></div><p>Vi starter med en samtale om hvem du er, hva du ønsker å formidle, og hva det skal brukes til.</p></div>
-      <div class="step" data-reveal style="--d:80ms"><div class="step__top"><span class="step__n">02</span><span class="step__t">Planlegging</span></div><p>Sammen avklarer vi ønsket uttrykk, sted, tidspunkt og andre detaljer som legger grunnlaget.</p></div>
-      <div class="step" data-reveal style="--d:160ms"><div class="step__top"><span class="step__n">03</span><span class="step__t">Gjennomføring</span></div><p>Jeg legger til rette for en trygg og avslappet prosess, slik at vi fanger det ekte.</p></div>
-      <div class="step" data-reveal style="--d:240ms"><div class="step__top"><span class="step__n">04</span><span class="step__t">Ferdigstilling</span></div><p>Jeg velger ut og bearbeider, slik at du får et helhetlig og profesjonelt uttrykk.</p></div>
+<section class="panel panel--stein2 is-light" data-slider aria-label="Kundeomtaler">
+  <div class="wrap testi">
+    <div class="testi__orn" data-reveal><div class="orn orn--xl" aria-hidden="true" style="color:var(--brun)"><span></span><span></span><span></span><span></span></div></div>
+    <div>
+      <div class="testi__head"><p class="eyebrow">Hva sier tidligere kunder</p>
+        <div class="ctrl"><div class="dots" data-dots></div><button class="circ" type="button" data-prev aria-label="Forrige"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="Neste"><span class="arw"></span></button></div></div>
+      <div class="testi__track" data-track tabindex="0"><figure class="quote"><blockquote>«Målet er å bygge noe som føles gjenkjennelig, relevant og deres eget, og som får merket til å skille seg ut.»</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Visuell identitet</small></span></figcaption></figure><figure class="quote"><blockquote>«Trygg og avslappet fotografering. Selv de som ikke liker kamera, fikk bilder de er stolte av.»</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Ansattfoto</small></span></figcaption></figure><figure class="quote"><blockquote>«Design og foto fra samme person, og alt henger sammen. Én rød tråd helt fra start.»</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Design og foto</small></span></figcaption></figure><figure class="quote"><blockquote>«Bildene fra bryllupet vårt er ekte og varme. Vi får frysninger hver gang vi ser dem.»</blockquote><figcaption><span class="avatar"><span class="mark"></span></span><span><b>Kundenavn<span class="example">Eksempel</span></b><small>Bryllup</small></span></figcaption></figure></div>
     </div>
   </div>
 </section>
 
 
-<section class="panel panel--stein slant-b" id="priser" data-pricing aria-label="Priser">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow">Pakker &amp; prisoversikt</p>
-      <h2 class="h-xl" style="color:var(--mokka);margin-top:.4rem">Pakker tilpasset dine<br>ønsker og behov</h2>
-    </div>
-    <div class="ptoggles">
-      <div class="seg2 seg2--main" role="group" aria-label="Velg tjeneste"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-type="foto">Foto</button><button type="button" data-type="design">Grafisk design</button></div>
-      <div class="seg2 seg2--sub" role="group" aria-label="Velg kundetype"><span class="seg2__pill" aria-hidden="true"></span><button type="button" data-kunde="bedrift">Bedrift</button><button type="button" data-kunde="privat">Privat</button></div>
-    </div>
-    <div class="pkgs" data-panel="foto-bedrift" hidden>
-      <article class="pkg" data-reveal style="--d:0ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Portrettpakke</p>
-          <h3 class="pkg__n">Første inntrykket</h3>
-          <p class="pkg__desc">For bedrifter som ønsker profesjonelle portrettbilder av ansatte.</p>
-          <div class="pkg__price"><small>fra</small><b>7 900</b><small>kr</small></div>
-          <ul><li>Planlegging</li><li>Portrettbilder</li><li>Enkel lyssetting</li><li>Levering av bilder i høy kvalitet</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
-          <p class="pkg__k">Bedriftspakke</p>
-          <h3 class="pkg__n">Historien</h3>
-          <p class="pkg__desc">Mest populære pakke. Du får en solid bildebank for bedriften.</p>
-          <div class="pkg__price"><small>fra</small><b>20 900</b><small>kr</small></div>
-          <ul><li>Planleggingsmøte</li><li>4 timers fotografering</li><li>Portretter &amp; miljøbilder</li><li>Innhold til nettsider &amp; SoMe</li></ul>
-          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg" data-reveal style="--d:160ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Bedriftspakke</p>
-          <h3 class="pkg__n">Merkevare i full blomst</h3>
-          <p class="pkg__desc">Komplett visuell bildebank til nettside, markedsføring og SoMe.</p>
-          <div class="pkg__price"><small>fra</small><b>39 900</b><small>kr</small></div>
-          <ul><li>Kreativ planlegging</li><li>Heldags fotografering</li><li>Portretter, miljø &amp; produktfoto</li><li>Prioritert levering</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article>
-    </div>
-    <div class="pkgs" data-panel="foto-privat" hidden>
-      <article class="pkg" data-reveal style="--d:0ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Portrett</p>
-          <h3 class="pkg__n">Bare deg</h3>
-          <p class="pkg__desc">Profilbilde eller personlig portrett, i studio eller ute.</p>
-          <div class="pkg__price"><small>fra</small><b>2 900</b><small>kr</small></div>
-          <ul><li>Planlegging</li><li>Opptil 30 min fotografering</li><li>5 redigerte bilder</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
-          <p class="pkg__k">Bryllup</p>
-          <h3 class="pkg__n">Begynnelsen</h3>
-          <p class="pkg__desc">Vielse, portretter og de viktigste øyeblikkene på den store dagen.</p>
-          <div class="pkg__price"><small>fra</small><b>14 900</b><small>kr</small></div>
-          <ul><li>Planleggingsmøte</li><li>Vielse og portretter</li><li>Nettgalleri å dele</li></ul>
-          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg" data-reveal style="--d:160ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Par og familie</p>
-          <h3 class="pkg__n">Sammen</h3>
-          <p class="pkg__desc">Naturlige bilder av dem som betyr mest, på et sted som betyr noe.</p>
-          <div class="pkg__price"><small>fra</small><b>3 900</b><small>kr</small></div>
-          <ul><li>Opptil 1 time</li><li>Valgfri lokasjon</li><li>15 redigerte bilder</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=foto">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article>
-    </div>
-    <div class="pkgs" data-panel="design-bedrift" hidden>
-      <article class="pkg" data-reveal style="--d:0ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Logo</p>
-          <h3 class="pkg__n">Merket ditt</h3>
-          <p class="pkg__desc">Et tydelig og tidløst merke, levert i alle formater.</p>
-          <div class="pkg__price"><small>fra</small><b>14 900</b><small>kr</small></div>
-          <ul><li>Konsept og skisser</li><li>Logo i alle formater</li><li>Enkel bruksveiledning</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
-          <p class="pkg__k">Grunnmur-pakken</p>
-          <h3 class="pkg__n">Hele fundamentet</h3>
-          <p class="pkg__desc">Strategiworkshop, logo og visuell identitet: fundamentet alt annet bygger på.</p>
-          <div class="pkg__price"><small>fra</small><b>49 900</b><small>kr</small></div>
-          <ul><li>Strategiworkshop</li><li>Logo</li><li>Visuell identitet &amp; profilmanual</li><li>Maler til SoMe</li></ul>
-          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg" data-reveal style="--d:160ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Enkeltoppdrag</p>
-          <h3 class="pkg__n">Grafisk design</h3>
-          <p class="pkg__desc">Trykksaker, presentasjoner, maler og oppdateringer.</p>
-          <div class="pkg__price"><small>fra</small><b>1 100</b><small>kr/t</small></div>
-          <ul><li>Brosjyrer og plakater</li><li>Presentasjoner</li><li>SoMe-maler</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article>
-    </div>
-    <div class="pkgs" data-panel="design-privat" hidden>
-      <article class="pkg" data-reveal style="--d:0ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Til den store dagen</p>
-          <h3 class="pkg__n">Bryllupstrykk</h3>
-          <p class="pkg__desc">Invitasjon, meny og bordkort i samme uttrykk.</p>
-          <div class="pkg__price"><small>fra</small><b>4 900</b><small>kr</small></div>
-          <ul><li>Invitasjon og save the date</li><li>Meny og bordkort</li><li>Klar til trykk</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg pkg--pop" data-reveal style="--d:80ms">
-        <div class="pkg__card"><span class="pkg__badge">Mest valgt</span>
-          <p class="pkg__k">Personlig profil</p>
-          <h3 class="pkg__n">Ditt eget merke</h3>
-          <p class="pkg__desc">Personlig logo eller monogram, med farger og typografi.</p>
-          <div class="pkg__price"><small>fra</small><b>6 900</b><small>kr</small></div>
-          <ul><li>Personlig logo</li><li>Farger og typografi</li><li>Visittkort eller CV-mal</li></ul>
-          <a class="pill pill--korall pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article><article class="pkg" data-reveal style="--d:160ms">
-        <div class="pkg__card">
-          <p class="pkg__k">Gave</p>
-          <h3 class="pkg__n">Plakat og illustrasjon</h3>
-          <p class="pkg__desc">En personlig plakat eller illustrasjon til veggen.</p>
-          <div class="pkg__price"><small>fra</small><b>2 500</b><small>kr</small></div>
-          <ul><li>Personlig motiv</li><li>Én runde med justeringer</li><li>Høyoppløselig fil</li></ul>
-          <a class="pill pill--dark pkg__btn" href="kontakt.html?tema=design">Velg pakken <span class="arw" aria-hidden="true"></span></a>
-        </div>
-      </article>
-    </div>
-    <div class="pcustom" data-reveal>
-      <div><p class="pcustom__k">Skreddersydd</p><p class="pcustom__t">Finner du ikke helt riktig pakke? Jeg setter sammen en som passer deg.</p></div>
-      <a class="pill pill--korall" href="kontakt.html">Be om tilbud <span class="arw" aria-hidden="true"></span></a>
-    </div>
-    <p class="pvat">Prisene er startpriser. Bedriftspriser eks. mva, privatpriser inkl. mva.</p>
+<section class="clients" aria-label="Kunder">
+  <div class="wrap"><p class="eyebrow">Noen av dem jeg har jobbet for</p></div>
+  <div class="clients__mq"><div class="clients__row"><span>Equinor</span><span>Accenture</span><span>Sandnes Havneterminal</span><span>NorSea</span><span>Electrocompaniet</span><span>Bølgen Media</span><span>ScanTech</span><span>Neodrill</span><span>FOMO Works</span><span>Woodling</span><span>Objektsikring</span><span>Bøndenes Innkjøpslag</span><span>Jærenkaffiglede</span><span>Pluggi</span><span style="display:contents" aria-hidden="true"><span>Equinor</span><span>Accenture</span><span>Sandnes Havneterminal</span><span>NorSea</span><span>Electrocompaniet</span><span>Bølgen Media</span><span>ScanTech</span><span>Neodrill</span><span>FOMO Works</span><span>Woodling</span><span>Objektsikring</span><span>Bøndenes Innkjøpslag</span><span>Jærenkaffiglede</span><span>Pluggi</span></span></div></div>
+</section>
+
+
+<section class="wrap section" aria-label="Spørsmål">
+  <div class="faqwrap">
+    <div><p class="eyebrow">FAQ</p><h2 class="h-xl" style="margin-top:.8rem">Ofte stilte <span class="s">spørsmål</span></h2></div>
+    <div class="faq" data-faq><div class="faq__item is-open"><button class="faq__q" type="button" aria-expanded="true">Hva tilbyr EE Studio?</button><div class="faq__a"><div><p>Jeg tilbyr design og foto for bedrifter og private, fra merkevarebygging, kampanjer og redaksjonelle prosjekter til bryllup, familie og livets største milepæler. Med fokus på naturlige uttrykk, sterke historier og bilder med varig verdi.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Hvor mye koster det?</button><div class="faq__a"><div><p>Prisene starter fra beløpene på prissiden. Alle oppdrag er forskjellige, så du får alltid et tilbud tilpasset deg før vi setter i gang.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Hvordan booker jeg en fotografering?</button><div class="faq__a"><div><p>Send en melding via kontaktskjemaet eller ring meg, så tar vi en uforpliktende prat om behov, sted og tidspunkt.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Kan vi foreslå lokasjoner selv?</button><div class="faq__a"><div><p>Ja, gjerne. I studio, på arbeidsplassen eller et sted som betyr noe for deg.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Når får vi bildene?</button><div class="faq__a"><div><p>Normalt innen to uker. Med prioritert levering går det raskere.</p></div></div></div></div>
   </div>
 </section>
 
 
-<section class="wrap section">
-  <div class="cta2">
-    <figure class="cta2__img" data-reveal><img src="assets/work/havneterminalen-4.webp" alt="" loading="lazy"></figure>
-    <div class="cta2__body" data-reveal>
-      <h2 class="h-xl">En spirende <span class="s">idé</span> starter med en <span class="s">samtale</span></h2>
-      <p>Trenger du nye bilder til nettsiden, har du fått nye ansatte, eller trenger du en bildebank til sosiale medier? La oss ta en prat.</p>
-      <a class="pill pill--korall" href="kontakt.html?tema=foto">Ta kontakt</a>
+<section class="wrap gs" data-gs>
+  <div class="gs__card">
+    <div class="gs__body">
+      <p class="eyebrow">Kom i gang</p>
+      <h2 class="h-xl">Klar for å fortelle din <span class="s">historie?</span></h2>
+      <p>Fortell meg kort om bedriften din og hva du trenger, så tar vi en uforpliktende prat om hvordan vi kan få deg sett, forstått og husket.</p>
+      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html">La oss ta en prat <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg" href="priser.html">Se priser</a></div>
     </div>
+    <figure class="gs__img"><img src="assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
   </div>
 </section>
+
 </main>
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__grid">
-      <div class="ftr__brand">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="h-md">Grunnmuren starter<br>med en <span class="s">samtale</span></p>
-        <a class="pill pill--korall" href="kontakt.html">La oss ta en prat</a>
+    <figure class="ftr__review">
+      <div>
+        <blockquote>«Elisabet forsto raskt hvem vi er. Den nye profilen føles gjenkjennelig, relevant og vår egen.»</blockquote>
+        <figcaption><span class="stars" aria-label="5 av 5">★★★★★</span>Kundenavn, Google <span class="example">Eksempel</span></figcaption>
       </div>
-      <div><h4>Tjenester</h4><ul><li><a href="design.html">Merkevare &amp; strategi</a></li><li><a href="design.html">Grafisk design</a></li><li><a href="design.html">Digital synlighet</a></li><li><a href="foto.html">Foto</a></li></ul></div>
-      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Arbeid</a></li><li><a href="om-meg.html">Om meg</a></li><li><a href="design.html">Tjenester</a></li><li><a href="priser.html">Priser</a></li><li><a href="blogg.html">Blogg</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
-        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+      <div class="ftr__cta">
+        <p class="h-md">Har du en historie å fortelle?</p>
+        <button class="pill pill--korall pill--lg" type="button" data-drawer-open>La oss ta en prat <span class="arw" aria-hidden="true"></span></button>
+      </div>
+    </figure>
+    <div class="ftr__grid">
+      <div><h4>Tjenester</h4><ul><li><a href="design.html">Merkevare &amp; strategi</a></li><li><a href="design.html">Grafisk design</a></li><li><a href="design.html">Utstillingsdesign</a></li><li><a href="foto.html">Fotografi</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Arbeid</a></li><li><a href="om-meg.html">Om meg</a></li><li><a href="priser.html">Priser</a></li><li><a href="blogg.html">Blogg</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li>Sandnes &amp; Stavanger</li></ul></div>
+      <div><h4>Følg meg</h4><div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Din kreative merkevarepartner</span><span>© <span data-year>2026</span></span></div>
+    <div class="ftr__mark" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="ftr__bottom"><span>© <span data-year>2026</span> EE Studio · Elisabet Edvardsen · Org. nr. 922 966 192</span><a href="vilkar.html">Vilkår og bruk av bilder</a></div>
   </div>
 </footer>
 
@@ -305,6 +195,6 @@
 
 <script src="assets/vendor/lenis.min.js?v=79e3a064" defer></script>
 <script src="assets/js/data.js?v=10029ec2" defer></script>
-<script src="assets/js/main.js?v=fd71e314" defer></script>
+<script src="assets/js/main.js?v=9ebeeddb" defer></script>
 </body>
 </html>

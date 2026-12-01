@@ -20,7 +20,8 @@ header = (SRC / "partials/header.html").read_text(encoding="utf-8")
 footer = (SRC / "partials/footer.html").read_text(encoding="utf-8")
 
 BI = re.compile(r"\[\[(.*?)\|\|(.*?)\]\]", re.S)
-PARENT = {"prosjekt": "arbeid.html"}  # where "Back" goes when there is no history
+NAVKEY = {"prosjekt": "arbeid", "innlegg": "blogg"}
+PARENT = {"prosjekt": "arbeid.html", "innlegg": "blogg.html"}  # where "Back" goes when there is no history
 
 HEAD = """<!doctype html>
 <html lang="{lang}" data-base="{base}">
@@ -36,7 +37,7 @@ HEAD = """<!doctype html>
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body data-page="{key}" data-theme="{theme}" data-hdr="{hdr}">
+<body data-page="{key}" data-theme="{theme}" data-hdr="{hdr}" data-tone="{tone}">
 """
 
 
@@ -70,12 +71,12 @@ for page in sorted((SRC / "pages").glob("*.html")):
 
         title = tx(meta.get("title", "EE Studio"))
         title = "EE Studio" if title == "EE Studio" else f"{title} | EE Studio"
-        hdr = header.replace(f'data-nav="{meta["key"]}"', f'data-nav="{meta["key"]}" aria-current="page"')
+        hdr = header.replace(f'data-nav="{NAVKEY.get(meta["key"], meta["key"])}"', f'data-nav="{NAVKEY.get(meta["key"], meta["key"])}" aria-current="page"')
         hdr = hdr.replace("{{lang_href}}", ("../" if en else "en/") + page.name)
         hdr = hdr.replace("{{back_href}}", PARENT.get(meta["key"], "index.html"))
         html = (
             HEAD.format(lang=lang, base="../" if en else "", title=title, desc=tx(meta.get("desc", "")),
-                        key=meta["key"], theme=theme, hdr=meta.get("hdr", "dark"), color="#F9F2EA",
+                        key=meta["key"], theme=theme, hdr=meta.get("hdr", "dark"), tone=meta.get("tone", "stein"), color="#211818" if theme == "foto" else "#F9F2EA",
                         href_no=("../" if en else "") + page.name, href_en=("" if en else "en/") + page.name)
             + hdr + '\n<main id="main">\n' + body + "\n</main>\n\n" + footer + "</body>\n</html>\n"
         )

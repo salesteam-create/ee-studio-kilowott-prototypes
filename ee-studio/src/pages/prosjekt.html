@@ -1,28 +1,26 @@
-<!-- key: prosjekt | title: Prosjekt~Project | desc: Prosjekt fra EE Studio.~A project by EE Studio. -->
+<!-- key: prosjekt | tone: stein | title: Prosjekt~Project | desc: Prosjekt fra EE Studio.~A project by EE Studio. -->
 
-<section class="panel panel--hero" style="padding-top:calc(var(--header) + 60px)" data-proj>
-  <div class="wrap split split--center">
-    <div>
-      <p class="eyebrow"><a href="arbeid.html">[[Arbeid||Work]]</a> <i></i> <span data-p="world"></span> <i></i> <span data-p="cat"></span></p>
-      <h1 class="h-xl" data-p="title" style="margin-top:.5rem"></h1>
-    </div>
-    <div class="body">
+<article class="pj" data-proj>
+  <div class="wrap pj__grid">
+    <aside class="pj__info">
+      <div class="pj__top"><p class="eyebrow"><a href="arbeid.html">[[Arbeid||Work]]</a>&nbsp;·&nbsp;<span data-p="world"></span></p><span class="pj__count" data-p-count></span></div>
+      <h1 class="h-xl" data-p="title"></h1>
       <p class="lead" data-p="desc"></p>
-      <div class="proj__meta"><span><b>[[Kunde||Client]]</b><span data-p="client"></span></span><span><b>[[År||Year]]</b><span data-p="year"></span></span></div>
-      <div class="tags" data-p="tags" style="margin-top:1rem"></div>
-    </div>
+      <div class="pj__long" data-p-long><div><p data-p="long"></p></div></div>
+      <button class="pj__more" type="button" data-p-more hidden><span>[[Les mer||Read more]]</span> <span class="arw arw--down" aria-hidden="true"></span></button>
+      <dl class="pj__meta"><dt>[[Kunde||Client]]</dt><dd data-p="client"></dd><dt>[[Tjenester||Services]]</dt><dd data-p="services"></dd></dl>
+      <div class="pj__svc" data-p-svc role="group" aria-label="[[Vis bilder for tjeneste||Show images for service]]"></div>
+      <a class="pill pill--korall" data-p-cta href="kontakt.html" style="justify-self:start">[[Vil du ha noe lignende?||Want something similar?]] <span class="arw" aria-hidden="true"></span></a>
+    </aside>
+    <div class="pj__media" data-p-media></div>
+  </div>
+</article>
+
+<section class="panel panel--surface" data-wg data-related data-limit="3">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">[[Relaterte prosjekter||Related projects]]</p><h2 class="h-xl" style="margin-top:.8rem">[[Mer fra samme <span class="s">verden</span>||More from the same <span class="s">world</span>]]</h2></div><a class="textlink" href="arbeid.html" data-rel-all>[[Se alt||See all]] <span class="circ"><span class="arw"></span></span></a></div>
+    <div class="wg" data-track></div>
   </div>
 </section>
-<section class="wrap section">
-  <div class="gal" data-gal></div>
-</section>
-<section class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
-  <div class="ctacard">
-    <figure class="ctacard__img"><img src="assets/work/elisabet.webp" alt="" loading="lazy"></figure>
-    <div class="ctacard__body">
-      <h2 class="h-xl">[[Vil du ha noe <span class="s">lignende?</span>||Want something <span class="s">similar?</span>]]</h2>
-      <div class="ctacard__row"><p>[[Fortell meg om prosjektet ditt, så finner vi ut av resten sammen.||Tell me about your project and we'll figure out the rest together.]]</p><a class="pill pill--korall" href="kontakt.html" data-p-cta>[[Ta kontakt||Get in touch]]</a></div>
-      <a class="textlink" href="arbeid.html" data-p-next>[[Neste prosjekt||Next project]]: <span data-p-next-title></span> <span class="circ"><span class="arw"></span></span></a>
-    </div>
-  </div>
-</section>
+
+{{> gs}}
