@@ -1,45 +1,41 @@
 <a class="skip" href="#main">[[Hopp til innhold||Skip to content]]</a>
-<div class="veil" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="hdr" data-hdr>
-  <div class="hdr__in">
+  <div class="hdr__bar">
     <div class="hdr__start">
       <a class="hdr__logo" href="index.html" aria-label="[[EE Studio, forsiden||EE Studio, home]]"><span class="mark" aria-hidden="true"></span></a>
-      <a class="back" href="{{back_href}}" data-back><span class="back__arr" aria-hidden="true"></span><span class="back__txt">[[Tilbake||Back]]</span></a>
+      <a class="back" href="{{back_href}}" data-back><span class="arw arw--back" aria-hidden="true"></span>[[Tilbake||Back]]</a>
     </div>
-    <nav class="hdr__nav" aria-label="[[Hovedmeny||Main menu]]">
-      <div class="hdr__item" data-nav="arbeid"><a class="link" href="arbeid.html">[[Arbeid||Work]]</a>
-        <div class="hdr__sub"><a class="link" href="arbeid.html?spor=design">Design</a><a class="link" href="arbeid.html?spor=foto">[[Foto||Photo]]</a><a class="link" href="arbeid.html">[[Alt arbeid||All work]]</a></div>
-      </div>
-      <div class="hdr__item" data-nav="tjenester"><a class="link" href="design.html">[[Tjenester||Services]]</a>
-        <div class="hdr__sub"><a class="link" href="design.html">Design</a><a class="link" href="foto.html">[[Foto||Photo]]</a></div>
-      </div>
-      <div class="hdr__item" data-nav="om"><a class="link" href="om-meg.html">[[Om meg||About]]</a>
-        <div class="hdr__sub"><a class="link" href="om-meg.html?spor=design">[[Som designer||As a designer]]</a><a class="link" href="om-meg.html?spor=foto">[[Som fotograf||As a photographer]]</a></div>
-      </div>
-      <div class="hdr__item" data-nav="blogg"><a class="link" href="blogg.html">[[Blogg||Journal]]</a></div>
-      <div class="hdr__item" data-nav="priser"><a class="link" href="priser.html">[[Priser||Prices]]</a></div>
+    <nav class="nav" aria-label="[[Hovedmeny||Main menu]]">
+      <div class="nav__item" data-nav="arbeid"><a href="arbeid.html">[[Arbeid||Work]]</a>
+        <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">[[Foto||Photo]]</a></div></div>
+      <div class="nav__item" data-nav="tjenester"><a href="design.html">[[Tjenester||Services]]</a>
+        <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">[[Foto||Photo]]</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">[[Om meg||About]]</a>
+        <div class="nav__sub"><a href="om-meg.html?spor=design">[[Som designer||As a designer]]</a><a href="om-meg.html?spor=foto">[[Som fotograf||As a photographer]]</a></div></div>
+      <div class="nav__item" data-nav="blogg"><a href="blogg.html">[[Blogg||Blog]]</a></div>
+      <div class="nav__item" data-nav="priser"><a href="priser.html">[[Priser||Prices]]</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="{{lang_href}}" data-lang hreflang="[[en||nb]]" aria-label="[[Switch to English||Bytt til norsk]]"><span class="[[is-on||]]">NO</span><span class="[[||is-on]]">EN</span></a>
-      <a class="cta-pill hdr__cta" href="kontakt.html">[[Ta kontakt||Get in touch]]</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr-only">[[Meny||Menu]]</b></button>
+      <a class="pill pill--korall hdr__cta" href="kontakt.html">[[Ta kontakt||Get in touch]]</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="[[Åpne meny||Open menu]]"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <nav aria-label="[[Meny||Menu]]">
-    <a class="menu__big" href="design.html"><i>01</i>Design</a>
-    <a class="menu__big" href="foto.html"><i>02</i>[[Foto||Photo]]</a>
-    <a class="menu__big" href="arbeid.html"><i>03</i>[[Arbeid||Work]]</a>
-    <a class="menu__big" href="om-meg.html"><i>04</i>[[Om meg||About]]</a>
-    <a class="menu__big" href="priser.html"><i>05</i>[[Priser||Prices]]</a>
-    <a class="menu__big" href="blogg.html"><i>06</i>[[Blogg||Journal]]</a>
+  <nav class="menu__nav" aria-label="[[Meny||Menu]]">
+    <a href="arbeid.html">[[Arbeid||Work]]</a>
+    <small><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">[[Foto||Photo]]</a></small>
+    <a href="design.html">[[Tjenester||Services]]</a>
+    <small><a href="design.html">Design</a><a href="foto.html">[[Foto||Photo]]</a></small>
+    <a href="om-meg.html">[[Om meg||About]]</a>
+    <a href="blogg.html">[[Blogg||Blog]]</a>
+    <a href="priser.html">[[Priser||Prices]]</a>
   </nav>
   <div class="menu__foot">
-    <a class="cta-pill cta-pill--big" href="kontakt.html">[[Ta kontakt||Get in touch]] <span class="arrow" aria-hidden="true"></span></a>
+    <a class="pill pill--korall" href="kontakt.html">[[Ta kontakt||Get in touch]] <span class="arw" aria-hidden="true"></span></a>
     <a class="lang" href="{{lang_href}}" data-lang><span class="[[is-on||]]">NO</span><span class="[[||is-on]]">EN</span></a>
   </div>
 </div>

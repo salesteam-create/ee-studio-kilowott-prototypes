@@ -36,7 +36,7 @@ HEAD = """<!doctype html>
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body data-page="{key}" data-theme="{theme}" class="is-loading">
+<body data-page="{key}" data-theme="{theme}" data-hdr="{hdr}">
 """
 
 
@@ -58,7 +58,9 @@ for page in sorted((SRC / "pages").glob("*.html")):
             k, v = part.split(":", 1)
             meta[k.strip()] = v.strip()
     body = raw[m.end():].strip()
-    theme = meta.get("theme", "light")
+    # {{> name}} includes src/partials/name.html (shared blocks: reviews, clients, pricing ...)
+    body = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda mm: (SRC / "partials" / f"{mm.group(1)}.html").read_text(encoding="utf-8"), body)
+    theme = meta.get("theme", "design")
     for i, lang in enumerate(("nb", "en")):
         en = i == 1
 
@@ -73,7 +75,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
         hdr = hdr.replace("{{back_href}}", PARENT.get(meta["key"], "index.html"))
         html = (
             HEAD.format(lang=lang, base="../" if en else "", title=title, desc=tx(meta.get("desc", "")),
-                        key=meta["key"], theme=theme, color="#171112" if theme == "dark" else "#FAF8F5",
+                        key=meta["key"], theme=theme, hdr=meta.get("hdr", "dark"), color="#F9F2EA",
                         href_no=("../" if en else "") + page.name, href_en=("" if en else "en/") + page.name)
             + hdr + '\n<main id="main">\n' + body + "\n</main>\n\n" + footer + "</body>\n</html>\n"
         )

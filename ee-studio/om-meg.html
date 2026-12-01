@@ -5,126 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Om meg | EE Studio</title>
 <meta name="description" content="Elisabet Edvardsen er grafisk designer og fotograf med master i Situated Design. Basert i Sandnes.">
-<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#F9F2EA">
 <link rel="alternate" hreflang="nb" href="om-meg.html">
 <link rel="alternate" hreflang="en" href="en/om-meg.html">
 <link rel="icon" href="assets/img/eemark.png" type="image/png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=700314f4">
+<link rel="stylesheet" href="assets/css/main.css?v=065850a1">
 </head>
-<body data-page="om" data-theme="light" class="is-loading">
+<body data-page="om" data-theme="foto" data-hdr="dark">
 <a class="skip" href="#main">Hopp til innhold</a>
-<div class="veil" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="hdr" data-hdr>
-  <div class="hdr__in">
+  <div class="hdr__bar">
     <div class="hdr__start">
       <a class="hdr__logo" href="index.html" aria-label="EE Studio, forsiden"><span class="mark" aria-hidden="true"></span></a>
-      <a class="back" href="index.html" data-back><span class="back__arr" aria-hidden="true"></span><span class="back__txt">Tilbake</span></a>
+      <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Tilbake</a>
     </div>
-    <nav class="hdr__nav" aria-label="Hovedmeny">
-      <div class="hdr__item" data-nav="arbeid"><a class="link" href="arbeid.html">Arbeid</a>
-        <div class="hdr__sub"><a class="link" href="arbeid.html?spor=design">Design</a><a class="link" href="arbeid.html?spor=foto">Foto</a><a class="link" href="arbeid.html">Alt arbeid</a></div>
-      </div>
-      <div class="hdr__item" data-nav="tjenester"><a class="link" href="design.html">Tjenester</a>
-        <div class="hdr__sub"><a class="link" href="design.html">Design</a><a class="link" href="foto.html">Foto</a></div>
-      </div>
-      <div class="hdr__item" data-nav="om" aria-current="page"><a class="link" href="om-meg.html">Om meg</a>
-        <div class="hdr__sub"><a class="link" href="om-meg.html?spor=design">Som designer</a><a class="link" href="om-meg.html?spor=foto">Som fotograf</a></div>
-      </div>
-      <div class="hdr__item" data-nav="blogg"><a class="link" href="blogg.html">Blogg</a></div>
-      <div class="hdr__item" data-nav="priser"><a class="link" href="priser.html">Priser</a></div>
+    <nav class="nav" aria-label="Hovedmeny">
+      <div class="nav__item" data-nav="arbeid"><a href="arbeid.html">Arbeid</a>
+        <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Foto</a></div></div>
+      <div class="nav__item" data-nav="tjenester"><a href="design.html">Tjenester</a>
+        <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Foto</a></div></div>
+      <div class="nav__item" data-nav="om" aria-current="page"><a href="om-meg.html">Om meg</a>
+        <div class="nav__sub"><a href="om-meg.html?spor=design">Som designer</a><a href="om-meg.html?spor=foto">Som fotograf</a></div></div>
+      <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blogg</a></div>
+      <div class="nav__item" data-nav="priser"><a href="priser.html">Priser</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="en/om-meg.html" data-lang hreflang="en" aria-label="Switch to English"><span class="is-on">NO</span><span class="">EN</span></a>
-      <a class="cta-pill hdr__cta" href="kontakt.html">Ta kontakt</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr-only">Meny</b></button>
+      <a class="pill pill--korall hdr__cta" href="kontakt.html">Ta kontakt</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <nav aria-label="Meny">
-    <a class="menu__big" href="design.html"><i>01</i>Design</a>
-    <a class="menu__big" href="foto.html"><i>02</i>Foto</a>
-    <a class="menu__big" href="arbeid.html"><i>03</i>Arbeid</a>
-    <a class="menu__big" href="om-meg.html"><i>04</i>Om meg</a>
-    <a class="menu__big" href="priser.html"><i>05</i>Priser</a>
-    <a class="menu__big" href="blogg.html"><i>06</i>Blogg</a>
+  <nav class="menu__nav" aria-label="Meny">
+    <a href="arbeid.html">Arbeid</a>
+    <small><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Foto</a></small>
+    <a href="design.html">Tjenester</a>
+    <small><a href="design.html">Design</a><a href="foto.html">Foto</a></small>
+    <a href="om-meg.html">Om meg</a>
+    <a href="blogg.html">Blogg</a>
+    <a href="priser.html">Priser</a>
   </nav>
   <div class="menu__foot">
-    <a class="cta-pill cta-pill--big" href="kontakt.html">Ta kontakt <span class="arrow" aria-hidden="true"></span></a>
+    <a class="pill pill--korall" href="kontakt.html">Ta kontakt <span class="arw" aria-hidden="true"></span></a>
     <a class="lang" href="en/om-meg.html" data-lang><span class="is-on">NO</span><span class="">EN</span></a>
   </div>
 </div>
 
 <main id="main">
-<section class="about-hero">
-  <figure class="img" data-clip><img src="assets/work/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high"></figure>
-  <div class="about-hero__txt">
-    <p class="kicker"><span class="dot"></span>Om meg</p>
-    <h1 class="t-xl" data-split>Hei, jeg er <em>Elisabet.</em></h1>
-    <p class="prose" data-reveal>Grafisk designer, fotograf og historieforteller. Basert i Sandnes, med oppdrag i hele Norge.</p>
-  </div>
+<section class="panel ahero">
+  <div class="ahero__mark" aria-hidden="true"><span class="wordmark"></span></div>
+  <img class="ahero__person" src="assets/img/elisabet.webp" alt="Elisabet Edvardsen" fetchpriority="high">
+  <p class="ahero__line" data-bio-line>Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit.</p>
 </section>
 
-<section class="wrap" data-bio style="padding-bottom:var(--s-4)">
-  <div class="phead__grid" style="align-items:start">
-    <div style="display:grid;gap:var(--s-2)">
-      <div class="tabs" role="group" aria-label="Les om meg som">
-        <button type="button" data-v="foto" aria-pressed="true">Som fotograf</button>
-        <button type="button" data-v="design" aria-pressed="false">Som designer</button>
+<section class="panel panel--sand slant-b" data-bio>
+  <div class="wrap">
+    <div class="atabs" role="group" aria-label="Les om meg som"><button class="pill" type="button" data-v="foto">Fotograf</button><button class="pill" type="button" data-v="design">Designer</button></div>
+    <div class="aintro">
+      <h1 class="h-xl"><span data-bio-v="foto">Fotograf &amp;<br>historieforteller</span><span data-bio-v="design" hidden>Designer &amp;<br>visuell kommunikatør</span></h1>
+      <figure class="aintro__img"><img src="assets/work/elisabet.webp" alt="" loading="lazy"></figure>
+      <div><p class="h-sm" style="font-family:var(--f-text);font-weight:300;color:var(--mokka)">Hei, jeg er</p><p class="h-lg">Elisabet<br>Edvardsen</p></div>
+    </div>
+    <div class="cols2">
+      <div>
+        <h3>Min kompetanse &amp; erfaring</h3>
+        <p>Jeg er fotograf og designer med bachelorgrad i visuell kommunikasjon fra UiB og mastergrad i Situated Design fra St. Joost School of Art &amp; Design i Nederland, der jeg fullførte med utmerkelsen With Honour.</p>
+        <p data-bio-v="foto">Med min kompetanse innen <b>grafisk design, fotografi</b> og <b>visuell kommunikasjon</b> ser jeg helheten mellom bilder, innhold og identitet. Bak hvert bilde ligger det en tanke om hva det skal uttrykke, hvem det skal nå, og hvilken følelse det skal gi.</p>
+        <p data-bio-v="design" hidden>Jeg ser helheten mellom bilder, innhold og identitet, og forstår hvordan elementene skal fungere sammen i markedsføringen. Jeg arbeider bevisst med <b>strategi, komposisjon</b> og tydelige budskap.</p>
+        <p><b>Basert i Sandnes, men tilgjengelig for oppdrag i hele Norge.</b></p>
       </div>
-      <p class="t-lg" data-bio-v="foto">Et godt bilde handler om menneskene, følelsene og øyeblikkene som gjør en historie ekte.</p>
-      <p class="t-lg" data-bio-v="design" hidden>En god identitet viser hvem du er, hva du står for, og hvorfor noen skal velge deg.</p>
-    </div>
-    <div class="prose">
-      <p data-bio-v="foto">Jeg fikk mitt første kamera som tolvåring, og har siden vært nysgjerrig på fotografiets evne til å fange øyeblikk. I dag fotograferer jeg bedrifter, arrangementer, bryllup og familier, og starter alltid med å bli kjent med deg.</p>
-      <p data-bio-v="design" hidden>Med bakgrunn i visuell kommunikasjon ser jeg helheten mellom bilder, innhold og identitet. Jeg jobber bevisst med strategi, komposisjon og tydelige budskap, fra logo til utstilling.</p>
-      <p>Jeg jobber mest med små og mellomstore bedrifter som ønsker tydelig, profesjonell og troverdig visuell kommunikasjon. Fordi jeg gjør både design og foto, får du én rød tråd og én person å forholde deg til.</p>
+      <div>
+        <h3>Min målgruppe</h3>
+        <p>Jeg jobber hovedsakelig med små og mellomstore <b>bedrifter</b> som ønsker tydelig, profesjonell og troverdig visuell kommunikasjon. Jeg hjelper bedrifter med å vise hvem de er, hva de står for og hva de tilbyr, gjennom et helhetlig visuelt uttrykk som <b>bygger tillit og gjenspeiler kvaliteten i virksomheten</b>.</p>
+        <p data-bio-v="foto">Enten jeg fotograferer mennesker, produkter, bedrifter, bryllup, familier eller arrangementer, er målet å skape bilder med en tydelig hensikt.</p>
+        <p data-bio-v="design" hidden>Målet er å skape visuelt innhold som ikke bare ser bra ut, men som har en tydelig hensikt og styrker merkevaren.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="bleed"><div class="bleed__frame"><img src="assets/work/sart-1.webp" alt="Fra bacheloroppgaven SART" loading="lazy"></div></section>
+<div class="orn orn-sep" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-<section class="wrap">
-  <div class="facts" data-stagger style="padding-top:var(--s-4)">
-    <div data-reveal><span class="label">Master</span><span class="t-md">Situated Design</span><span class="small muted">St. Joost School of Art &amp; Design, Nederland. Fullført med utmerkelsen With Honour.</span></div>
-    <div data-reveal><span class="label">Bachelor</span><span class="t-md">Visuell kommunikasjon</span><span class="small muted">Universitetet i Bergen.</span></div>
-    <div data-reveal><span class="label">I dag</span><span class="t-md">EE Studio</span><span class="small muted">Design og foto for bedrifter og privatpersoner.</span></div>
+
+<section class="wrap section">
+  <h2 class="h-xl center" style="margin-bottom:clamp(36px,5vw,70px)">Bli kjent med hva som <span class="s">former</span><br>arbeidet mitt og min <span class="s">historie</span></h2>
+  <div class="three">
+    <div class="three__item" data-reveal><span class="three__n">01</span><figure class="three__img"><img src="assets/work/sart-1.webp" alt="" loading="lazy"></figure><h3 class="h-md">Min historie</h3><p>Jeg fikk mitt første kamera som tolvåring, og har siden vært nysgjerrig på fotografiets evne til å fange og dokumentere øyeblikk. I dag kombinerer jeg denne interessen med bakgrunnen min innen visuell kommunikasjon og design.</p></div>
+    <div class="three__item" data-reveal style="--d:90ms"><span class="three__n">02</span><figure class="three__img"><img src="assets/work/portretter-3.webp" alt="" loading="lazy"></figure><h3 class="h-md">Bilder som forteller</h3><p>Et godt bilde handler om å formidle menneskene, følelsene og øyeblikkene som gjør hver historie unik, ekte og troverdig.</p></div>
+    <div class="three__item" data-reveal style="--d:180ms"><span class="three__n">03</span><figure class="three__img"><img src="assets/work/mossiges-minde-2.webp" alt="" loading="lazy"></figure><h3 class="h-md">Menneskene først</h3><p>Enten jeg fotograferer en bedrift, et bryllup eller en familie, starter prosessen på samme måte: med å bli kjent med deg og din virksomhet.</p></div>
+  </div>
+</section>
+
+<div class="orn orn-sep" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+
+<section class="section" style="padding-bottom:0" data-car data-world="foto" data-mode="grid" data-limit="3">
+  <div class="wrap center" style="margin-bottom:-40px;position:relative;z-index:2">
+    <p class="eyebrow">Nysgjerrig på hva jeg tilbyr?</p>
+    <h2 class="h-xl" style="margin-top:.4rem">Ta en titt på mine<br>tidligere <span class="s" style="color:var(--mokka)">oppdrag</span></h2>
+  </div>
+  <div class="panel panel--fersken slant-t">
+    <div class="wrap">
+      <div class="trow"><div class="tabs" data-tabs></div><a class="pill" href="arbeid.html">Se alle</a></div>
+      <div class="grid3" data-track></div>
+    </div>
+  </div>
+  <div class="panel panel--aprikos">
+    <div class="wrap cta2">
+      <figure class="cta2__img"><img src="assets/work/benedicte-isak-1.webp" alt="" loading="lazy"></figure>
+      <div class="cta2__body">
+        <h2 class="h-xl">En spirende <span class="s">idé</span> starter med en <span class="s">samtale</span></h2>
+        <p>Trenger du nye bilder til nettsiden, har du fått nye ansatte, eller har du en idé du trenger hjelp til å dokumentere? La oss ta en prat.</p>
+        <a class="pill pill--korall" href="kontakt.html">Ta kontakt</a>
+      </div>
+    </div>
   </div>
 </section>
 </main>
 
-<section class="ctaband" aria-label="Kontakt">
-  <div class="ctaband__marquee" aria-hidden="true"><div class="ctaband__track"><span>La oss ta en prat ✦ Har du en historie å fortelle? ✦ </span><span>La oss ta en prat ✦ Har du en historie å fortelle? ✦ </span></div></div>
-  <div class="wrap ctaband__in">
-    <p class="ctaband__lead">Har du en historie å fortelle? Fortell meg om prosjektet, så tar vi det derfra.</p>
-    <a class="ctaband__btn" href="kontakt.html" data-magnet><span>La oss ta<br>en prat</span><span class="arrow" aria-hidden="true"></span></a>
-  </div>
-</section>
-<footer class="ftr" data-dark>
-  <div class="wrap ftr__top">
-    <div>
-      <span class="mark ftr__logo" aria-hidden="true"></span>
-      <p class="ftr__tag">Grafisk design og fotografi i Sandnes og Stavanger.</p>
-      <a class="ftr__mail link" href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <span class="mark" aria-hidden="true"></span>
+        <p class="h-md">Grunnmuren starter<br>med en <span class="s">samtale</span></p>
+        <a class="pill pill--korall" href="kontakt.html">La oss ta en prat</a>
+      </div>
+      <div><h4>Tjenester</h4><ul><li><a href="design.html">Merkevare &amp; strategi</a></li><li><a href="design.html">Grafisk design</a></li><li><a href="design.html">Digital synlighet</a></li><li><a href="foto.html">Foto</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Arbeid</a></li><li><a href="om-meg.html">Om meg</a></li><li><a href="design.html">Tjenester</a></li><li><a href="priser.html">Priser</a></li><li><a href="blogg.html">Blogg</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
+        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__cols">
-      <div><span class="label">Tjenester</span><ul><li><a class="link" href="design.html">Design</a></li><li><a class="link" href="foto.html">Foto</a></li><li><a class="link" href="priser.html">Priser</a></li></ul></div>
-      <div><span class="label">Studio</span><ul><li><a class="link" href="arbeid.html">Arbeid</a></li><li><a class="link" href="om-meg.html">Om meg</a></li><li><a class="link" href="blogg.html">Blogg</a></li></ul></div>
-      <div><span class="label">Kontakt</span><ul><li><a class="link" href="tel:+4748117215">+47 48 11 72 15</a></li><li><a class="link" href="#">Instagram</a></li><li><a class="link" href="#">LinkedIn</a></li></ul></div>
-    </div>
+    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Din kreative merkevarepartner</span><span>© <span data-year>2026</span></span></div>
   </div>
-  <div class="ftr__bottom"><span>EE Studio, Elisabet Edvardsen. Org. nr. 922 966 192</span><span>© <span data-year>2026</span></span></div>
 </footer>
 
-<script src="assets/vendor/gsap.min.js?v=47da594c" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
+<div class="lb" data-lb aria-hidden="true" role="dialog" aria-label="Bildevisning">
+  <button class="circ lb__close" type="button" data-lb-close aria-label="Lukk"><span class="lb__x">×</span></button>
+  <button class="circ lb__prev" type="button" data-lb-prev aria-label="Forrige"><span class="arw arw--back"></span></button>
+  <img alt="">
+  <button class="circ lb__next" type="button" data-lb-next aria-label="Neste"><span class="arw"></span></button>
+  <span class="lb__count" data-lb-count></span>
+</div>
+
 <script src="assets/vendor/lenis.min.js?v=79e3a064" defer></script>
-<script src="assets/js/data.js?v=63f5fdc5" defer></script>
-<script src="assets/js/main.js?v=d36e621c" defer></script>
+<script src="assets/js/data.js?v=10029ec2" defer></script>
+<script src="assets/js/main.js?v=b0fa8db9" defer></script>
 </body>
 </html>

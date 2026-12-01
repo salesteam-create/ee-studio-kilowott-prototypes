@@ -56,7 +56,8 @@ window.EE_PROJECTS = [
   "cat_en": "Visual identity",
   "title_en": "Bølgen",
   "client_en": "Bølgen Media",
-  "desc_en": "A visual identity as lively as the waves it is named after. Logo, colours, templates and vehicle wrap in one system."
+  "desc_en": "A visual identity as lively as the waves it is named after. Logo, colours, templates and vehicle wrap in one system.",
+  "kunde": "bedrift"
  },
  {
   "slug": "jaerenkaffiglede",
@@ -113,7 +114,8 @@ window.EE_PROJECTS = [
   "cat_en": "Packaging",
   "title_en": "Advent calendar",
   "client_en": "Jærenkaffiglede",
-  "desc_en": "An advent calendar with hand-drawn illustrations, where every door is a small story about coffee and Christmas."
+  "desc_en": "An advent calendar with hand-drawn illustrations, where every door is a small story about coffee and Christmas.",
+  "kunde": "bedrift"
  },
  {
   "slug": "sandnes-havneterminal",
@@ -170,7 +172,8 @@ window.EE_PROJECTS = [
   "cat_en": "Visual identity",
   "title_en": "Sandnes Havneterminal",
   "client_en": "Sandnes Havneterminal",
-  "desc_en": "A new identity for the harbour: a robust symbol that works as well on a work jacket as on a cruise ship."
+  "desc_en": "A new identity for the harbour: a robust symbol that works as well on a work jacket as on a cruise ship.",
+  "kunde": "bedrift"
  },
  {
   "slug": "not-so-far",
@@ -221,7 +224,8 @@ window.EE_PROJECTS = [
   "cat_en": "Exhibition design",
   "title_en": "Not so far from around us",
   "client_en": "Exhibition",
-  "desc_en": "Exhibition and print for a project about the near and the global. Yellow, green and loud."
+  "desc_en": "Exhibition and print for a project about the near and the global. Yellow, green and loud.",
+  "kunde": "bedrift"
  },
  {
   "slug": "ma-exhibition",
@@ -266,7 +270,8 @@ window.EE_PROJECTS = [
   "cat_en": "Exhibition design",
   "title_en": "MA Design Exhibition",
   "client_en": "University of Bergen",
-  "desc_en": "Graphic identity and spatial design for the master's exhibition at the University of Bergen."
+  "desc_en": "Graphic identity and spatial design for the master's exhibition at the University of Bergen.",
+  "kunde": "bedrift"
  },
  {
   "slug": "otd-energy",
@@ -305,7 +310,8 @@ window.EE_PROJECTS = [
   "cat_en": "Stand design",
   "title_en": "OTD Energy",
   "client_en": "Stahl Tranberg",
-  "desc_en": "Stand design for Offshore Technology Days. An open space that invites conversation."
+  "desc_en": "Stand design for Offshore Technology Days. An open space that invites conversation.",
+  "kunde": "bedrift"
  },
  {
   "slug": "beyond-sight",
@@ -338,7 +344,8 @@ window.EE_PROJECTS = [
   "cat_en": "Exhibition design",
   "title_en": "Beyond Sight",
   "client_en": "Exhibition",
-  "desc_en": "Exhibition design about experiencing the world without sight."
+  "desc_en": "Exhibition design about experiencing the world without sight.",
+  "kunde": "bedrift"
  },
  {
   "slug": "fomo-works",
@@ -395,7 +402,8 @@ window.EE_PROJECTS = [
   "cat_en": "Print",
   "title_en": "FOMO Works",
   "client_en": "FOMO Works",
-  "desc_en": "Prospectuses and print for FOMO Works, with a calm, dark and exclusive feel."
+  "desc_en": "Prospectuses and print for FOMO Works, with a calm, dark and exclusive feel.",
+  "kunde": "bedrift"
  },
  {
   "slug": "sart",
@@ -452,7 +460,8 @@ window.EE_PROJECTS = [
   "cat_en": "Material design",
   "title_en": "SART",
   "client_en": "Bachelor thesis",
-  "desc_en": "Bachelor thesis: paper made from fruit and vegetable waste, with its own identity and packaging."
+  "desc_en": "Bachelor thesis: paper made from fruit and vegetable waste, with its own identity and packaging.",
+  "kunde": "bedrift"
  },
  {
   "slug": "pluggi",
@@ -485,7 +494,8 @@ window.EE_PROJECTS = [
   "cat_en": "App and identity",
   "title_en": "Pluggi",
   "client_en": "Pluggi",
-  "desc_en": "Identity and app design for Pluggi. Warm orange, clear and friendly."
+  "desc_en": "Identity and app design for Pluggi. Warm orange, clear and friendly.",
+  "kunde": "bedrift"
  },
  {
   "slug": "tyee",
@@ -518,7 +528,8 @@ window.EE_PROJECTS = [
   "cat_en": "Logo",
   "title_en": "Tyee Fishing Co.",
   "client_en": "Tyee",
-  "desc_en": "Logo for Tyee Fishing Co., made to live on clothing, boats and YouTube."
+  "desc_en": "Logo for Tyee Fishing Co., made to live on clothing, boats and YouTube.",
+  "kunde": "bedrift"
  },
  {
   "slug": "ung-kreft",
@@ -551,7 +562,8 @@ window.EE_PROJECTS = [
   "cat_en": "Packaging",
   "title_en": "Ung Kreft",
   "client_en": "Ung Kreft",
-  "desc_en": "Gift box and packaging for Ung Kreft."
+  "desc_en": "Gift box and packaging for Ung Kreft.",
+  "kunde": "bedrift"
  },
  {
   "slug": "fjordxplore",
@@ -584,7 +596,8 @@ window.EE_PROJECTS = [
   "cat_en": "Visual identity",
   "title_en": "FjordXplore",
   "client_en": "FjordXplore",
-  "desc_en": "Logo, identity and brochures for a travel company in Western Norway."
+  "desc_en": "Logo, identity and brochures for a travel company in Western Norway.",
+  "kunde": "bedrift"
  },
  {
   "slug": "kombucha-leather",
@@ -617,7 +630,8 @@ window.EE_PROJECTS = [
   "cat_en": "Material design",
   "title_en": "Kombucha Leather",
   "client_en": "Material study",
-  "desc_en": "Material study: bags and shapes made from kombucha leather."
+  "desc_en": "Material study: bags and shapes made from kombucha leather.",
+  "kunde": "bedrift"
  },
  {
   "slug": "tilbring",
@@ -644,7 +658,8 @@ window.EE_PROJECTS = [
   "cat_en": "Website",
   "title_en": "Tilbring",
   "client_en": "Tilbring",
-  "desc_en": "Website and visual identity for Tilbring."
+  "desc_en": "Website and visual identity for Tilbring.",
+  "kunde": "bedrift"
  },
  {
   "slug": "aud-horpestad",
@@ -677,7 +692,8 @@ window.EE_PROJECTS = [
   "cat_en": "Logo",
   "title_en": "Aud Horpestad",
   "client_en": "Aud Horpestad",
-  "desc_en": "Personal logo and business cards for Aud Horpestad."
+  "desc_en": "Personal logo and business cards for Aud Horpestad.",
+  "kunde": "bedrift"
  },
  {
   "slug": "bemba",
@@ -704,7 +720,8 @@ window.EE_PROJECTS = [
   "cat_en": "Logo",
   "title_en": "BEMBA",
   "client_en": "BEMBA",
-  "desc_en": "A logo with a handmade, graphic character."
+  "desc_en": "A logo with a handmade, graphic character.",
+  "kunde": "bedrift"
  },
  {
   "slug": "catharina",
@@ -731,7 +748,8 @@ window.EE_PROJECTS = [
   "cat_en": "Logo",
   "title_en": "Catharina Designs",
   "client_en": "Catharina Designs",
-  "desc_en": "Logo and pattern for Catharina Designs."
+  "desc_en": "Logo and pattern for Catharina Designs.",
+  "kunde": "bedrift"
  },
  {
   "slug": "knut-roertveit",
@@ -758,7 +776,8 @@ window.EE_PROJECTS = [
   "cat_en": "Album cover",
   "title_en": "Knut Roertveit",
   "client_en": "Knut Roertveit",
-  "desc_en": "Album cover featuring the artist's own paintings."
+  "desc_en": "Album cover featuring the artist's own paintings.",
+  "kunde": "bedrift"
  },
  {
   "slug": "diego-barretta",
@@ -785,7 +804,8 @@ window.EE_PROJECTS = [
   "cat_en": "Logo",
   "title_en": "Diego Barretta",
   "client_en": "Diego Barretta",
-  "desc_en": "Logo for a professional cyclist."
+  "desc_en": "Logo for a professional cyclist.",
+  "kunde": "bedrift"
  },
  {
   "slug": "havneterminalen",
@@ -848,7 +868,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "The harbour",
   "client_en": "Sandnes Havneterminal",
-  "desc_en": "The people, the cranes and the cruise ships. A year of photographs from Sandnes Harbour Terminal."
+  "desc_en": "The people, the cranes and the cruise ships. A year of photographs from Sandnes Harbour Terminal.",
+  "kunde": "bedrift"
  },
  {
   "slug": "norsea",
@@ -899,7 +920,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "NorSea",
   "client_en": "NorSea",
-  "desc_en": "Environmental photography from the bases in Tananger and around."
+  "desc_en": "Environmental photography from the bases in Tananger and around.",
+  "kunde": "bedrift"
  },
  {
   "slug": "objektsikring",
@@ -950,7 +972,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "Objektsikring",
   "client_en": "Objektsikring",
-  "desc_en": "Professionals at work, in real weather and real light."
+  "desc_en": "Professionals at work, in real weather and real light.",
+  "kunde": "bedrift"
  },
  {
   "slug": "mossiges-minde",
@@ -1007,7 +1030,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "Mossiges Minde",
   "client_en": "Mossiges Minde",
-  "desc_en": "Everyday life at Mossiges Minde: warmth, food and community."
+  "desc_en": "Everyday life at Mossiges Minde: warmth, food and community.",
+  "kunde": "bedrift"
  },
  {
   "slug": "smiaa",
@@ -1052,7 +1076,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "SMIAA",
   "client_en": "SMIAA",
-  "desc_en": "Precision and production, photographed for SMIAA."
+  "desc_en": "Precision and production, photographed for SMIAA.",
+  "kunde": "bedrift"
  },
  {
   "slug": "scantech",
@@ -1097,7 +1122,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "ScanTech",
   "client_en": "ScanTech",
-  "desc_en": "Technology and people for ScanTech."
+  "desc_en": "Technology and people for ScanTech.",
+  "kunde": "bedrift"
  },
  {
   "slug": "private-cruise",
@@ -1136,7 +1162,8 @@ window.EE_PROJECTS = [
   "cat_en": "Environmental",
   "title_en": "Private Cruise",
   "client_en": "Private Cruise",
-  "desc_en": "A summer day on the fjord."
+  "desc_en": "A summer day on the fjord.",
+  "kunde": "bedrift"
  },
  {
   "slug": "electrocompaniet",
@@ -1193,7 +1220,8 @@ window.EE_PROJECTS = [
   "cat_en": "Product",
   "title_en": "Electrocompaniet",
   "client_en": "Electrocompaniet",
-  "desc_en": "Product photography of Norwegian hi-fi: details, studio and setting."
+  "desc_en": "Product photography of Norwegian hi-fi: details, studio and setting.",
+  "kunde": "bedrift"
  },
  {
   "slug": "bondenes",
@@ -1250,7 +1278,8 @@ window.EE_PROJECTS = [
   "cat_en": "Product",
   "title_en": "Bøndenes Innkjøpslag",
   "client_en": "Bøndenes Innkjøpslag",
-  "desc_en": "Seasonal campaign for Bøndenes Innkjøpslag, photographed in full bloom."
+  "desc_en": "Seasonal campaign for Bøndenes Innkjøpslag, photographed in full bloom.",
+  "kunde": "bedrift"
  },
  {
   "slug": "woodling",
@@ -1307,7 +1336,8 @@ window.EE_PROJECTS = [
   "cat_en": "Product",
   "title_en": "Woodling",
   "client_en": "Woodling",
-  "desc_en": "Collection imagery for Woodling, from beach to showroom."
+  "desc_en": "Collection imagery for Woodling, from beach to showroom.",
+  "kunde": "bedrift"
  },
  {
   "slug": "enigma",
@@ -1346,7 +1376,8 @@ window.EE_PROJECTS = [
   "cat_en": "Product",
   "title_en": "Enigma",
   "client_en": "Enigma",
-  "desc_en": "Food and setting photography for restaurant Enigma."
+  "desc_en": "Food and setting photography for restaurant Enigma.",
+  "kunde": "bedrift"
  },
  {
   "slug": "surfd",
@@ -1385,7 +1416,8 @@ window.EE_PROJECTS = [
   "cat_en": "Product",
   "title_en": "Surfd",
   "client_en": "Surfd",
-  "desc_en": "Product and people in the surf shop."
+  "desc_en": "Product and people in the surf shop.",
+  "kunde": "bedrift"
  },
  {
   "slug": "accenture-ons",
@@ -1442,7 +1474,8 @@ window.EE_PROJECTS = [
   "cat_en": "Event",
   "title_en": "Accenture at ONS",
   "client_en": "Accenture",
-  "desc_en": "Accenture's pavilion at ONS: conversations, stage and atmosphere."
+  "desc_en": "Accenture's pavilion at ONS: conversations, stage and atmosphere.",
+  "kunde": "bedrift"
  },
  {
   "slug": "ons-afterparty",
@@ -1493,7 +1526,8 @@ window.EE_PROJECTS = [
   "cat_en": "Event",
   "title_en": "ONS Afterparty",
   "client_en": "Xait and Neodrill",
-  "desc_en": "Afterparty for Xait and Neodrill during ONS."
+  "desc_en": "Afterparty for Xait and Neodrill during ONS.",
+  "kunde": "bedrift"
  },
  {
   "slug": "serviceforum",
@@ -1538,7 +1572,8 @@ window.EE_PROJECTS = [
   "cat_en": "Event",
   "title_en": "ServiceForum",
   "client_en": "ServiceForum",
-  "desc_en": "Conference coverage for ServiceForum."
+  "desc_en": "Conference coverage for ServiceForum.",
+  "kunde": "bedrift"
  },
  {
   "slug": "otd25",
@@ -1583,7 +1618,8 @@ window.EE_PROJECTS = [
   "cat_en": "Event",
   "title_en": "OTD 2025",
   "client_en": "Offshore Technology Days",
-  "desc_en": "Stands and people at Offshore Technology Days 2025."
+  "desc_en": "Stands and people at Offshore Technology Days 2025.",
+  "kunde": "bedrift"
  },
  {
   "slug": "fomo-interior",
@@ -1628,7 +1664,8 @@ window.EE_PROJECTS = [
   "cat_en": "Interior",
   "title_en": "FOMO",
   "client_en": "FOMO Works",
-  "desc_en": "Interior photography of the FOMO Works premises."
+  "desc_en": "Interior photography of the FOMO Works premises.",
+  "kunde": "bedrift"
  },
  {
   "slug": "kompaniet",
@@ -1673,7 +1710,8 @@ window.EE_PROJECTS = [
   "cat_en": "Interior",
   "title_en": "Kompaniet",
   "client_en": "Kompaniet",
-  "desc_en": "Interior and atmosphere at Kompaniet."
+  "desc_en": "Interior and atmosphere at Kompaniet.",
+  "kunde": "bedrift"
  },
  {
   "slug": "portretter",
@@ -1736,7 +1774,8 @@ window.EE_PROJECTS = [
   "cat_en": "Portrait",
   "title_en": "Portraits",
   "client_en": "Equinor, Inspirit365 and others",
-  "desc_en": "Staff and profile portraits with personality, professionalism and trust."
+  "desc_en": "Staff and profile portraits with personality, professionalism and trust.",
+  "kunde": "bedrift"
  },
  {
   "slug": "benedicte-isak",
@@ -1793,7 +1832,8 @@ window.EE_PROJECTS = [
   "cat_en": "Wedding",
   "title_en": "Benedicte and Isak",
   "client_en": "Wedding",
-  "desc_en": "A wedding among the cherry blossoms."
+  "desc_en": "A wedding among the cherry blossoms.",
+  "kunde": "privat"
  },
  {
   "slug": "max-eileen",
@@ -1850,7 +1890,8 @@ window.EE_PROJECTS = [
   "cat_en": "Wedding",
   "title_en": "Max and Eileen",
   "client_en": "Wedding",
-  "desc_en": "A wedding in a white wooden church, told through real moments."
+  "desc_en": "A wedding in a white wooden church, told through real moments.",
+  "kunde": "privat"
  },
  {
   "slug": "par",
@@ -1883,6 +1924,7 @@ window.EE_PROJECTS = [
   "cat_en": "Portrait",
   "title_en": "Couples",
   "client_en": "Couple portrait",
-  "desc_en": "Couple portraits in light and silhouette."
+  "desc_en": "Couple portraits in light and silhouette.",
+  "kunde": "privat"
  }
 ];

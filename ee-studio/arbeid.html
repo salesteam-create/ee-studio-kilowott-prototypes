@@ -5,109 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arbeid | EE Studio</title>
 <meta name="description" content="Utvalgte prosjekter innen grafisk design og fotografi.">
-<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#F9F2EA">
 <link rel="alternate" hreflang="nb" href="arbeid.html">
 <link rel="alternate" hreflang="en" href="en/arbeid.html">
 <link rel="icon" href="assets/img/eemark.png" type="image/png">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=700314f4">
+<link rel="stylesheet" href="assets/css/main.css?v=065850a1">
 </head>
-<body data-page="arbeid" data-theme="light" class="is-loading">
+<body data-page="arbeid" data-theme="design" data-hdr="dark">
 <a class="skip" href="#main">Hopp til innhold</a>
-<div class="veil" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="hdr" data-hdr>
-  <div class="hdr__in">
+  <div class="hdr__bar">
     <div class="hdr__start">
       <a class="hdr__logo" href="index.html" aria-label="EE Studio, forsiden"><span class="mark" aria-hidden="true"></span></a>
-      <a class="back" href="index.html" data-back><span class="back__arr" aria-hidden="true"></span><span class="back__txt">Tilbake</span></a>
+      <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Tilbake</a>
     </div>
-    <nav class="hdr__nav" aria-label="Hovedmeny">
-      <div class="hdr__item" data-nav="arbeid" aria-current="page"><a class="link" href="arbeid.html">Arbeid</a>
-        <div class="hdr__sub"><a class="link" href="arbeid.html?spor=design">Design</a><a class="link" href="arbeid.html?spor=foto">Foto</a><a class="link" href="arbeid.html">Alt arbeid</a></div>
-      </div>
-      <div class="hdr__item" data-nav="tjenester"><a class="link" href="design.html">Tjenester</a>
-        <div class="hdr__sub"><a class="link" href="design.html">Design</a><a class="link" href="foto.html">Foto</a></div>
-      </div>
-      <div class="hdr__item" data-nav="om"><a class="link" href="om-meg.html">Om meg</a>
-        <div class="hdr__sub"><a class="link" href="om-meg.html?spor=design">Som designer</a><a class="link" href="om-meg.html?spor=foto">Som fotograf</a></div>
-      </div>
-      <div class="hdr__item" data-nav="blogg"><a class="link" href="blogg.html">Blogg</a></div>
-      <div class="hdr__item" data-nav="priser"><a class="link" href="priser.html">Priser</a></div>
+    <nav class="nav" aria-label="Hovedmeny">
+      <div class="nav__item" data-nav="arbeid" aria-current="page"><a href="arbeid.html">Arbeid</a>
+        <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Foto</a></div></div>
+      <div class="nav__item" data-nav="tjenester"><a href="design.html">Tjenester</a>
+        <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Foto</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">Om meg</a>
+        <div class="nav__sub"><a href="om-meg.html?spor=design">Som designer</a><a href="om-meg.html?spor=foto">Som fotograf</a></div></div>
+      <div class="nav__item" data-nav="blogg"><a href="blogg.html">Blogg</a></div>
+      <div class="nav__item" data-nav="priser"><a href="priser.html">Priser</a></div>
     </nav>
     <div class="hdr__end">
       <a class="lang" href="en/arbeid.html" data-lang hreflang="en" aria-label="Switch to English"><span class="is-on">NO</span><span class="">EN</span></a>
-      <a class="cta-pill hdr__cta" href="kontakt.html">Ta kontakt</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr-only">Meny</b></button>
+      <a class="pill pill--korall hdr__cta" href="kontakt.html">Ta kontakt</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åpne meny"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <nav aria-label="Meny">
-    <a class="menu__big" href="design.html"><i>01</i>Design</a>
-    <a class="menu__big" href="foto.html"><i>02</i>Foto</a>
-    <a class="menu__big" href="arbeid.html"><i>03</i>Arbeid</a>
-    <a class="menu__big" href="om-meg.html"><i>04</i>Om meg</a>
-    <a class="menu__big" href="priser.html"><i>05</i>Priser</a>
-    <a class="menu__big" href="blogg.html"><i>06</i>Blogg</a>
+  <nav class="menu__nav" aria-label="Meny">
+    <a href="arbeid.html">Arbeid</a>
+    <small><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Foto</a></small>
+    <a href="design.html">Tjenester</a>
+    <small><a href="design.html">Design</a><a href="foto.html">Foto</a></small>
+    <a href="om-meg.html">Om meg</a>
+    <a href="blogg.html">Blogg</a>
+    <a href="priser.html">Priser</a>
   </nav>
   <div class="menu__foot">
-    <a class="cta-pill cta-pill--big" href="kontakt.html">Ta kontakt <span class="arrow" aria-hidden="true"></span></a>
+    <a class="pill pill--korall" href="kontakt.html">Ta kontakt <span class="arw" aria-hidden="true"></span></a>
     <a class="lang" href="en/arbeid.html" data-lang><span class="is-on">NO</span><span class="">EN</span></a>
   </div>
 </div>
 
 <main id="main">
-<header class="wrap phead">
-  <div class="phead__grid">
-    <h1 class="t-xl" data-split>Arbeid, <em>historier fortalt</em></h1>
-    <p class="prose" data-reveal>Et utvalg prosjekter fra begge spor, design og foto.</p>
-  </div>
-</header>
-
-<section class="wrap" style="padding-bottom:var(--s-5)">
-  <div class="toolbar">
-    <div class="filter" data-filter="#work" data-key="world">
-      <button type="button" data-v="" aria-pressed="true">Alle</button>
-      <button type="button" data-v="design" aria-pressed="false">Design</button>
-      <button type="button" data-v="foto" aria-pressed="false">Foto</button>
+<section class="panel whero">
+  <div class="wrap center" style="display:grid;justify-items:center;gap:1.2rem">
+    <div class="orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h1 class="h-xl">Ta en titt på mine<br>tidligere <span class="s" style="color:var(--korall)">oppdrag</span></h1>
+    <div class="seg" role="group" aria-label="Velg spor" data-worldseg>
+      <button class="pill" type="button" data-w="">Alle</button><button class="pill" type="button" data-w="design">Design</button><button class="pill" type="button" data-w="foto">Foto</button>
     </div>
-    <span class="small muted" data-count></span>
-    <div class="filter filter--cats" data-filter="#work" data-key="cat" data-auto style="flex-basis:100%"></div>
+    <p class="lead">Bilder og design som synliggjør identitet og verdier, bygger tillit og styrker merkevaren i markedet.</p>
   </div>
-  <div class="grid2" id="work" data-grid="all"></div>
 </section>
+
+<section class="panel panel--fersken slant-t" data-car data-world="" data-mode="grid" data-all data-maxtabs="7" aria-label="Alle prosjekter" style="margin-top:-80px">
+  <div class="wrap">
+    <div class="trow"><div class="tabs" data-tabs></div><span class="eyebrow" data-count></span></div>
+    <div class="grid3" data-track></div>
+  </div>
+</section>
+
+<section class="wrap clients" aria-label="Noen av de jeg har jobbet for">
+  <p class="clients__label">Noen av de jeg har jobbet for:</p>
+  <div class="clients__mq"><div class="clients__row"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span><span style="display:contents" aria-hidden="true"><span class="logo" data-name="Equinor" title="Equinor">EQ</span><span class="logo" data-name="Accenture" title="Accenture">ACN</span><span class="logo" data-name="Sandnes Havneterminal" title="Sandnes Havneterminal">SHT</span><span class="logo" data-name="NorSea" title="NorSea">NS</span><span class="logo" data-name="Electrocompaniet" title="Electrocompaniet">EC</span><span class="logo" data-name="Bølgen" title="Bølgen">BØ</span><span class="logo" data-name="ScanTech" title="ScanTech">ST</span><span class="logo" data-name="Neodrill" title="Neodrill">ND</span><span class="logo" data-name="FOMO Works" title="FOMO Works">FO</span><span class="logo" data-name="Woodling" title="Woodling">WO</span><span class="logo" data-name="Objektsikring" title="Objektsikring">OS</span><span class="logo" data-name="Bøndenes Innkjøpslag" title="Bøndenes Innkjøpslag">BI</span></span></div></div>
+</section>
+
+
+<section class="panel panel--aprikos slant-b" aria-label="Spørsmål">
+  <div class="wrap">
+    <h2 class="h-xl">Flest stilte<br><span class="s">spørsmål</span></h2>
+    <div class="faq" data-faq><div class="faq__item is-open"><button class="faq__q" type="button" aria-expanded="true">Hva tilbyr EE Studio?</button><div class="faq__a"><div><p>Jeg tilbyr design og foto for bedrifter og private, fra merkevarebygging, kampanjer og redaksjonelle prosjekter til bryllup, familie og livets største milepæler. Med fokus på naturlige uttrykk, sterke historier og bilder med varig verdi.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Hvor mye koster det?</button><div class="faq__a"><div><p>Prisene starter fra beløpene på prissiden. Alle oppdrag er forskjellige, så du får alltid et tilbud tilpasset deg før vi setter i gang.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Hvordan booker jeg en fotografering?</button><div class="faq__a"><div><p>Send en melding via kontaktskjemaet eller ring meg, så tar vi en uforpliktende prat om behov, sted og tidspunkt.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Kan vi foreslå lokasjoner selv?</button><div class="faq__a"><div><p>Ja, gjerne. I studio, på arbeidsplassen eller et sted som betyr noe for deg.</p></div></div></div><div class="faq__item"><button class="faq__q" type="button" aria-expanded="false">Når får vi bildene?</button><div class="faq__a"><div><p>Normalt innen to uker. Med prioritert levering går det raskere.</p></div></div></div></div>
+  </div>
+</section>
+
 </main>
 
-<section class="ctaband" aria-label="Kontakt">
-  <div class="ctaband__marquee" aria-hidden="true"><div class="ctaband__track"><span>La oss ta en prat ✦ Har du en historie å fortelle? ✦ </span><span>La oss ta en prat ✦ Har du en historie å fortelle? ✦ </span></div></div>
-  <div class="wrap ctaband__in">
-    <p class="ctaband__lead">Har du en historie å fortelle? Fortell meg om prosjektet, så tar vi det derfra.</p>
-    <a class="ctaband__btn" href="kontakt.html" data-magnet><span>La oss ta<br>en prat</span><span class="arrow" aria-hidden="true"></span></a>
-  </div>
-</section>
-<footer class="ftr" data-dark>
-  <div class="wrap ftr__top">
-    <div>
-      <span class="mark ftr__logo" aria-hidden="true"></span>
-      <p class="ftr__tag">Grafisk design og fotografi i Sandnes og Stavanger.</p>
-      <a class="ftr__mail link" href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <span class="mark" aria-hidden="true"></span>
+        <p class="h-md">Grunnmuren starter<br>med en <span class="s">samtale</span></p>
+        <a class="pill pill--korall" href="kontakt.html">La oss ta en prat</a>
+      </div>
+      <div><h4>Tjenester</h4><ul><li><a href="design.html">Merkevare &amp; strategi</a></li><li><a href="design.html">Grafisk design</a></li><li><a href="design.html">Digital synlighet</a></li><li><a href="foto.html">Foto</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Arbeid</a></li><li><a href="om-meg.html">Om meg</a></li><li><a href="design.html">Tjenester</a></li><li><a href="priser.html">Priser</a></li><li><a href="blogg.html">Blogg</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li>Org. nr: 922966192</li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li></ul>
+        <div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
     </div>
-    <div class="ftr__cols">
-      <div><span class="label">Tjenester</span><ul><li><a class="link" href="design.html">Design</a></li><li><a class="link" href="foto.html">Foto</a></li><li><a class="link" href="priser.html">Priser</a></li></ul></div>
-      <div><span class="label">Studio</span><ul><li><a class="link" href="arbeid.html">Arbeid</a></li><li><a class="link" href="om-meg.html">Om meg</a></li><li><a class="link" href="blogg.html">Blogg</a></li></ul></div>
-      <div><span class="label">Kontakt</span><ul><li><a class="link" href="tel:+4748117215">+47 48 11 72 15</a></li><li><a class="link" href="#">Instagram</a></li><li><a class="link" href="#">LinkedIn</a></li></ul></div>
-    </div>
+    <div class="ftr__bottom"><span>EE Studio<i></i>Elisabet Edvardsen<i></i>Din kreative merkevarepartner</span><span>© <span data-year>2026</span></span></div>
   </div>
-  <div class="ftr__bottom"><span>EE Studio, Elisabet Edvardsen. Org. nr. 922 966 192</span><span>© <span data-year>2026</span></span></div>
 </footer>
 
-<script src="assets/vendor/gsap.min.js?v=47da594c" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
+<div class="lb" data-lb aria-hidden="true" role="dialog" aria-label="Bildevisning">
+  <button class="circ lb__close" type="button" data-lb-close aria-label="Lukk"><span class="lb__x">×</span></button>
+  <button class="circ lb__prev" type="button" data-lb-prev aria-label="Forrige"><span class="arw arw--back"></span></button>
+  <img alt="">
+  <button class="circ lb__next" type="button" data-lb-next aria-label="Neste"><span class="arw"></span></button>
+  <span class="lb__count" data-lb-count></span>
+</div>
+
 <script src="assets/vendor/lenis.min.js?v=79e3a064" defer></script>
-<script src="assets/js/data.js?v=63f5fdc5" defer></script>
-<script src="assets/js/main.js?v=d36e621c" defer></script>
+<script src="assets/js/data.js?v=10029ec2" defer></script>
+<script src="assets/js/main.js?v=b0fa8db9" defer></script>
 </body>
 </html>
