@@ -331,6 +331,68 @@
     }
   }
 
+  /* ---------- Blog: listing + single post ---------- */
+  const POSTS = (window.EE_POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const PL = (v) => (EN ? v[1] : v[0]);
+  const accent = (t) => esc(t).replace(/\*(.+?)\*/g, '<span class="s">$1</span>');
+  const plain = (t) => t.replace(/\*/g, "");
+  const CATS = { foto: ["Foto", "Photo"], design: ["Design", "Design"], tips: ["Tips og råd", "Tips"] };
+  const fdate = (d) => new Date(d + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "nb-NO", { day: "numeric", month: "short", year: "numeric" });
+  const mins = (p) => Math.max(2, Math.round(p.body.reduce((n, b) => n + PL(b.p || b.h || b.q).split(/\s+/).length, 0) / 200));
+  const meta = (p) => `${PL(CATS[p.cat])} · ${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}`;
+  const pimg = (p, i, small) => U(`assets/work/${p.img}-${i}${small ? "-s" : ""}.webp`);
+  const postCard = (p) => `<a class="wcard post" href="innlegg.html?p=${p.slug}" data-reveal>
+      <div class="wcard__img"><span class="wcard__badge">${PL(CATS[p.cat])}</span><img src="${pimg(p, 1, 1)}" alt="" loading="lazy" decoding="async"><img src="${pimg(p, 2, 1)}" alt="" loading="lazy" decoding="async"><span class="wcard__go"><span class="arw arw--up"></span></span></div>
+      <small class="post__meta">${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}</small>
+      <span class="wcard__name">${esc(plain(PL(p.title)))}</span>
+      <span class="post__ex">${esc(PL(p.lead))}</span></a>`;
+
+  $$("[data-blog]").forEach((box) => {
+    const feat = $("[data-feat]", box), track = $("[data-track]", box);
+    let cat = params.get("kategori") || "";
+    const f = POSTS[0];
+    if (f && feat) {
+      feat.href = `innlegg.html?p=${f.slug}`;
+      feat.innerHTML = `<div class="feat__img"><img src="${pimg(f, 1)}" alt="" fetchpriority="high"></div>
+        <div class="feat__body"><p class="eyebrow">${T("Siste innlegg", "Latest post")}</p><small class="post__meta">${meta(f)}</small>
+        <h2 class="h-lg">${accent(PL(f.title))}</h2><p class="body">${esc(PL(f.lead))}</p>
+        <span class="textlink">${T("Les innlegget", "Read the post")} <span class="circ"><span class="arw"></span></span></span></div>`;
+    }
+    const render = () => {
+      const list = POSTS.filter((p) => p !== f || cat).filter((p) => !cat || p.cat === cat);
+      track.innerHTML = list.length ? list.map(postCard).join("") : `<p class="empty">${T("Ingen innlegg her ennå.", "No posts here yet.")}</p>`;
+      $$("[data-bc]", box).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.bc === cat)); $("i", b).textContent = POSTS.filter((p) => !b.dataset.bc || p.cat === b.dataset.bc).length; });
+      if (feat) feat.hidden = !!cat;
+      reveal(box);
+    };
+    $$("[data-bc]", box).forEach((b) => b.addEventListener("click", () => {
+      cat = b.dataset.bc; render();
+      const url = new URL(location.href); cat ? url.searchParams.set("kategori", cat) : url.searchParams.delete("kategori"); history.replaceState(null, "", url);
+    }));
+    render();
+  });
+
+  const art = $("[data-post]");
+  if (art && POSTS.length) {
+    const i = Math.max(0, POSTS.findIndex((p) => p.slug === params.get("p")));
+    const p = POSTS[i];
+    document.title = `${plain(PL(p.title))} | EE Studio`;
+    $$("[data-crumb-cur]").forEach((el) => { el.textContent = plain(PL(p.title)); });
+    $("[data-post-meta]", art).textContent = meta(p);
+    $("[data-post-title]", art).innerHTML = accent(PL(p.title));
+    $("[data-post-lead]", art).textContent = PL(p.lead);
+    $("[data-post-gallery]", art).innerHTML = Array.from({ length: p.n }, (_, k) => `<figure><img src="${pimg(p, k + 1)}" alt="${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k + 1}" ${k > 1 ? 'loading="lazy"' : ""}></figure>`).join("");
+    $("[data-post-body]", art).innerHTML = p.body.map((b) => b.h ? `<h2>${esc(PL(b.h))}</h2>` : b.q ? `<blockquote>${esc(PL(b.q))}</blockquote>` : `<p>${esc(PL(b.p))}</p>`).join("");
+    const prev = POSTS[i + 1], next = POSTS[i - 1];
+    $("[data-post-nav]", art).innerHTML =
+      (prev ? `<a class="pnav__a" href="innlegg.html?p=${prev.slug}"><small><span class="arw arw--back"></span> ${T("Forrige innlegg", "Previous post")}</small><b>${esc(plain(PL(prev.title)))}</b></a>` : "<span></span>") +
+      (next ? `<a class="pnav__a pnav__a--next" href="innlegg.html?p=${next.slug}"><small>${T("Neste innlegg", "Next post")} <span class="arw"></span></small><b>${esc(plain(PL(next.title)))}</b></a>` : "<span></span>");
+    const rel = POSTS.filter((q) => q !== p).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 3);
+    $("[data-post-related]").innerHTML = rel.map(postCard).join("");
+    $("[data-post-gallery]", art).addEventListener("click", (e) => { const fig = e.target.closest("figure"); if (!fig) return; const figs = $$("figure", e.currentTarget); lbList = figs.map((x) => $("img", x).src); openLb(figs.indexOf(fig)); });
+    reveal(document);
+  }
+
   /* ---------- Blog gallery arrows ---------- */
   $$("[data-bgal]").forEach((g) => {
     const t = $("[data-track]", g), step = () => Math.max(300, t.clientWidth * 0.6);

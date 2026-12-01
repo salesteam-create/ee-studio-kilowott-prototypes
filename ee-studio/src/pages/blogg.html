@@ -1,17 +1,25 @@
-<!-- key: blogg | tone: salvie | title: Blogg~Blog | desc: Tanker om bilder, design og historiefortelling.~Thoughts on pictures, design and storytelling. -->
+<!-- key: blogg | tone: salvie | title: Blogg~Blog | desc: Tanker om bilder, design og historiefortelling fra EE Studio.~Thoughts on pictures, design and storytelling from EE Studio. -->
 
 <section class="panel phero is-light">
   <div class="wrap phero__in">
     <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
     <p class="eyebrow">[[Blogg||Blog]]</p>
     <h1 class="h-xxl pop" data-pop>[[Tanker om bilder og <span class="s">historier</span>||Thoughts on pictures and <span class="s">stories</span>]]</h1>
+    <p class="lead" data-reveal style="--d:250ms">[[Erfaringer fra oppdrag, tips til bedre bilder og tanker om hvordan design og foto kan løfte bedriften din.||Stories from assignments, tips for better pictures and thoughts on how design and photography can lift your business.]]</p>
   </div>
 </section>
-<section class="wrap section">
-  <div class="posts">
-    <a class="wcard post" href="innlegg.html" data-reveal><div class="wcard__img"><img src="assets/work/accenture-ons-1-s.webp" alt="" loading="lazy"><img src="assets/work/accenture-ons-3-s.webp" alt="" loading="lazy"></div><small>Nov 2026 · [[Foto||Photo]]</small><span class="wcard__name">[[Bak kamera på ONS||Behind the camera at ONS]]</span></a>
-    <a class="wcard post" href="innlegg.html" data-reveal style="--d:80ms"><div class="wcard__img"><img src="assets/work/portretter-3-s.webp" alt="" loading="lazy"><img src="assets/work/portretter-1-s.webp" alt="" loading="lazy"></div><small>[[Okt||Oct]] 2026 · [[Foto||Photo]]</small><span class="wcard__name">[[Fem tips til bedre ansattportretter||Five tips for better staff portraits]]</span></a>
-    <a class="wcard post" href="innlegg.html" data-reveal style="--d:160ms"><div class="wcard__img"><img src="assets/work/bolgen-3-s.webp" alt="" loading="lazy"><img src="assets/work/bolgen-1-s.webp" alt="" loading="lazy"></div><small>Sep 2026 · Design</small><span class="wcard__name">[[Hva er egentlig en visuell identitet?||What is a visual identity, really?]]</span></a>
+
+<section class="wrap section" data-blog>
+  <a class="feat" data-feat href="innlegg.html"></a>
+  <div class="wfilter blogbar">
+    <div class="wtabs" role="group" aria-label="[[Kategori||Category]]">
+      <button type="button" data-bc="">[[Alle innlegg||All posts]]<i></i></button>
+      <button type="button" data-bc="foto">[[Foto||Photo]]<i></i></button>
+      <button type="button" data-bc="design">Design<i></i></button>
+      <button type="button" data-bc="tips">[[Tips og råd||Tips]]<i></i></button>
+    </div>
   </div>
+  <div class="posts" data-track></div>
 </section>
+
 {{> gs}}
