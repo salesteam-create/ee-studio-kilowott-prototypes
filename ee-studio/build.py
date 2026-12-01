@@ -68,6 +68,20 @@ for page in sorted((SRC / "pages").glob("*.html")):
                 return f'<span class="cl cl--img" data-logo="{mm.group(1)}"><img src="assets/clients/{mm.group(1)}.{ext}" alt="{mm.group(2)}" loading="lazy"></span>'
         return mm.group(0)
     body = re.sub(r'<span class="cl" data-logo="([\w-]+)">([^<]+)</span>', logo, body)
+    # Breadcrumbs on every page except the home page (project and post names are filled in by main.js).
+    TRAIL = {
+        "tjenester": [("[[Tjenester||Services]]", None)],
+        "prosjekt": [("[[Arbeid||Work]]", "arbeid.html")],
+        "innlegg": [("[[Blogg||Blog]]", "blogg.html")],
+    }
+    if meta["key"] != "index":
+        cur = meta.get("title", "").replace("~", "||")
+        cur = f"[[{cur}]]" if "||" in cur else cur
+        items = [("[[Hjem||Home]]", "index.html")] + TRAIL.get(meta["key"], [])
+        lis = "".join(f'<li><a href="{h}">{t}</a></li>' if h else f"<li><span>{t}</span></li>" for t, h in items)
+        lis += f'<li><span aria-current="page" data-crumb-cur>{cur}</span></li>'
+        nav = f'<div class="crumbs wrap"><nav aria-label="[[Brødsmulesti||Breadcrumb]]"><ol>{lis}</ol></nav></div>'
+        body = re.sub(r"^(\s*<(?:section|article|div)\b[^>]*>)", lambda mm: mm.group(1) + "\n  " + nav, body, count=1)
     theme = meta.get("theme", "design")
     for i, lang in enumerate(("nb", "en")):
         en = i == 1

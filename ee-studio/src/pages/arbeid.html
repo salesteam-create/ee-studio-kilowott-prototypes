@@ -10,13 +10,18 @@
 </section>
 
 <section class="wrap section" data-wg data-all data-step="9">
-  <div class="filters">
-    <div class="filters__l">
-      <div class="chips" role="group" aria-label="[[Spor||Path]]"><button class="chip" type="button" data-w="">[[Alle||All]]</button><button class="chip" type="button" data-w="design">Design</button><button class="chip" type="button" data-w="foto">[[Foto||Photo]]</button></div>
-      <div class="chips" role="group" aria-label="[[Kunde||Client type]]"><button class="chip" type="button" data-k="">[[Alle kunder||All clients]]</button><button class="chip" type="button" data-k="bedrift">[[Bedrift||Business]]</button><button class="chip" type="button" data-k="privat">[[Privat||Private]]</button></div>
+  <div class="wfilter">
+    <div class="wtabs" role="group" aria-label="[[Type arbeid||Type of work]]">
+      <button type="button" data-w="">[[Alt arbeid||All work]]<i></i></button>
+      <button type="button" data-w="design">Design<i></i></button>
+      <button type="button" data-w="foto">[[Foto||Photo]]<i></i></button>
     </div>
-    <span class="count" data-count></span>
+    <div class="wfilter__r">
+      <span class="wfilter__lbl" id="kl">[[Kunde||Client]]</span>
+      <div class="seg3" role="group" aria-labelledby="kl"><span class="seg3__pill" aria-hidden="true"></span><button type="button" data-k="">[[Alle||All]]</button><button type="button" data-k="bedrift">[[Bedrift||Business]]</button><button type="button" data-k="privat">[[Privat||Private]]</button></div>
+    </div>
   </div>
+  <p class="count" data-count aria-live="polite"></p>
   <div class="wg" data-track></div>
 </section>
 

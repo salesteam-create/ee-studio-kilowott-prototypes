@@ -156,6 +156,13 @@
     const k = params.get("kunde"); const kb = k && $(`[data-wid-grp='${k}']`, w); if (kb) kb.click();
   });
 
+  /* ---------- Sliding segmented control ---------- */
+  const seg = (scope) => $$(".seg3", scope).forEach((g) => {
+    const a = $("[aria-pressed='true']", g), pill = $(".seg3__pill", g);
+    if (a && pill) { pill.style.width = a.offsetWidth + "px"; pill.style.transform = `translateX(${a.offsetLeft}px)`; }
+  });
+  addEventListener("resize", () => seg(document));
+
   /* ---------- Project cards ---------- */
   const realSiblings = (p) => P.filter((q) => q.client === p.client && q.slug !== p.slug && q.cat !== p.cat);
   const services = (p) => [p, ...realSiblings(p)].map((q) => L(q, "cat")).filter((v, i, a) => a.indexOf(v) === i);
@@ -184,10 +191,12 @@
       const total = list.length;
       if (step) list = list.slice(0, shown);
       track.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
-      if (count) count.textContent = list.length < total ? `${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}` : `${total} ${T("prosjekter", "projects")}`;
+      if (count) count.textContent = `${T("Viser", "Showing")} ${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}`;
       if (moreBtn) { moreBtn.hidden = shown >= total; moreBtn.textContent = `${T("Vis flere", "Show more")} (${total - list.length})`; }
       $$("[data-w]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
       $$("[data-k]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kunde)));
+      $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => (!w || p.world === w) && (!kunde || p.kunde === kunde)).length; });
+      seg(box);
       reveal(track);
     }
     const sync = () => { if (!box.hasAttribute("data-all")) return; const url = new URL(location.href); world ? url.searchParams.set("spor", world) : url.searchParams.delete("spor"); kunde ? url.searchParams.set("kunde", kunde) : url.searchParams.delete("kunde"); history.replaceState(null, "", url); };
@@ -274,6 +283,7 @@
     const p = bySlug(params.get("p")) || P[0];
     const sib = realSiblings(p);
     document.title = `${L(p, "title")} | EE Studio`;
+    $$("[data-crumb-cur]").forEach((el) => { el.textContent = L(p, "title"); });
     body.dataset.theme = p.world === "foto" ? "foto" : "design";
     const set = (k, v) => $$(`[data-p='${k}']`, pj).forEach((el) => { el.innerHTML = v; });
     set("title", esc(L(p, "title"))); set("desc", esc(L(p, "desc"))); set("client", esc(L(p, "client")));
