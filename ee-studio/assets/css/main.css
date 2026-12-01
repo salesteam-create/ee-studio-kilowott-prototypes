@@ -478,18 +478,29 @@ main > :first-child { position: relative; }
 .ptoggles { display: flex; flex-direction: column; align-items: center; gap: .8rem; margin: 2rem 0 clamp(40px, 5vw, 64px); }
 .pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); max-width: 1220px; margin-inline: auto; }
 .pkg { display: flex; }
-.pkg__card { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: clamp(26px, 2.6vw, 38px); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 1px 0 rgba(42,35,33,.05), 0 26px 50px -36px rgba(52,37,38,.55); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.pkg__card { --c: var(--salvie); --c-ink: var(--brun); --acc: var(--korall); flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 0 clamp(24px, 2.4vw, 34px) clamp(24px, 2.4vw, 34px); border-radius: var(--r); background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: 0 1px 0 rgba(42,35,33,.05), 0 26px 50px -36px rgba(52,37,38,.55); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.pkgs > .pkg:nth-child(2) .pkg__card { --c: var(--fersken); }
+.pkgs > .pkg:nth-child(3) .pkg__card { --c: var(--skog); --c-ink: var(--krem); --acc: var(--salvie); }
 @media (hover: hover) { .pkg__card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(42,35,33,.05), 0 38px 60px -34px rgba(52,37,38,.65); } }
-.pkg__k { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mokka); }
+.pkg__top { position: relative; isolation: isolate; display: grid; gap: .8rem; margin: 0 calc(-1 * clamp(24px, 2.4vw, 34px)); padding: clamp(26px, 2.6vw, 36px) clamp(24px, 2.4vw, 34px) clamp(24px, 2.4vw, 32px); background: var(--c); color: var(--c-ink); border-radius: 0 0 calc(var(--r) - 6px) calc(var(--r) - 6px); }
+.pkg__orn { position: absolute; z-index: -1; right: -26px; top: -22px; width: 150px; aspect-ratio: 1.279; display: grid; grid-template-columns: 1fr 1fr; opacity: .16; transition: transform 1.2s var(--ease); }
+.pkg__orn::before, .pkg__orn::after { content: ""; grid-column: span 2; background: currentColor; -webkit-mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; }
+.pkg__orn::before { transform: scaleY(-1); }
+@media (hover: hover) { .pkg__card:hover .pkg__orn { transform: rotate(-12deg) scale(1.06); } }
+.pkg__k { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--c-ink) 72%, transparent); }
 .pkg__n { font-family: var(--f-head); font-weight: 400; font-size: clamp(1.8rem, 2.4vw, 2.4rem); line-height: 1; margin-top: -.3rem; }
-.pkg__desc { color: var(--ink-2); min-height: 3.2em; }
-.pkg__price { display: flex; align-items: baseline; gap: .45rem; padding: 1.1rem 0; border-block: 1px solid var(--line); }
+.pkg__desc { color: color-mix(in srgb, var(--c-ink) 80%, transparent); min-height: 3.2em; }
+.pkg__price { display: flex; align-items: baseline; gap: .45rem; padding: .6rem 0 1.1rem; border-bottom: 1px solid var(--line); }
 .pkg__price b { font-family: var(--f-head); font-weight: 400; font-size: clamp(3rem, 4.2vw, 4.2rem); line-height: .9; }
 .pkg__price small { font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.pkg__price small:last-child { color: var(--korall); }
 .pkg ul { display: grid; gap: .6rem; flex: 1; align-content: start; }
 .pkg li { display: flex; gap: .7rem; align-items: baseline; }
 .pkg li::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--korall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/70% no-repeat; transform: translateY(.2rem); }
+.pkgs > .pkg:nth-child(3) li::before { background-color: var(--skog); }
 .pkg .pill { width: 100%; justify-content: space-between; margin-top: .4rem; }
+.pkgs > .pkg:nth-child(2) .pill { background: var(--korall); border-color: var(--korall); color: #fff; }
+.pkgs > .pkg:nth-child(3) .pill { background: var(--skog); border-color: var(--skog); color: var(--krem); }
 .pvat { text-align: center; margin-top: 1.4rem; font-size: .9rem; color: var(--ink-2); }
 
 /* Not sure which package (text aligned with a short form) */
