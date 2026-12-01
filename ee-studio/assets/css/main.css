@@ -548,12 +548,13 @@ main > :first-child { position: relative; }
 .contact__img img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- About ---------- */
-.ahero { padding: calc(var(--header) + clamp(30px, 4vw, 60px)) 0 0; overflow: hidden; background: linear-gradient(180deg, var(--stein-2) 0%, var(--stein) 55%, var(--sand) 100%); border-radius: var(--r) var(--r) 0 0; }
+.ahero { padding: calc(var(--header) + clamp(30px, 4vw, 60px)) 0 0; overflow: hidden; background: #FFFFFF; border-radius: var(--r) var(--r) 0 0; }
 .ahero__stage { position: relative; aspect-ratio: 2.15 / 1; }
 .ahero__mark { position: absolute; left: 0; right: 0; top: 34%; z-index: 3; color: var(--brun); }
 .ahero__person { position: absolute; z-index: 2; bottom: 0; left: 29.6%; translate: -50% 0; width: 31%; }
 .ahero__line { position: absolute; z-index: 4; right: 0; bottom: 8%; max-width: 20rem; font-size: 1.05rem; color: var(--ink-2); }
-.abio { background: var(--sand); margin-top: 0; border-radius: 0 0 var(--r) var(--r); }
+.abio { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #FBF3EC 100%); margin-top: 0; border-radius: 0 0 var(--r) var(--r); }
+.panel.abio { margin-top: 0; }
 .atabs { display: flex; justify-content: center; margin-bottom: clamp(30px, 4vw, 56px); }
 .aintro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: end; margin-bottom: clamp(40px, 6vw, 90px); }
 .aintro__img { aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; }
