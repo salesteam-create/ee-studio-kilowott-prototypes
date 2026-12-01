@@ -114,7 +114,7 @@ button:focus:not(:focus-visible) { outline: 0; }
 .h-md { font-size: clamp(1.6rem, 2.4vw, 2.4rem); line-height: 1.05; }
 .h-sm { font-size: clamp(1.25rem, 1.6vw, 1.55rem); line-height: 1.1; }
 /* Romance Eighties set visibly larger than Anton so they balance */
-.s { font-family: var(--f-script); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.3em; line-height: .7; padding-right: .04em; }
+.s { font-family: var(--f-script); font-style: italic; font-weight: 400; letter-spacing: -.03em; font-size: 1.16em; line-height: .7; margin-right: .04em; padding-right: .08em; display: inline-block; }
 .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--korall); flex: none; }
 .eyebrow--plain::before { display: none; }
