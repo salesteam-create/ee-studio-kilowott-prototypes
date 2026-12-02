@@ -156,10 +156,16 @@ main { position: relative; }
 @media (hover: hover) {
   .pill:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
   .pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); }
-  .is-dark .pill--korall:hover, [data-theme="foto"] .pill--korall:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .is-dark .pill--korall:hover, [data-theme="foto"] .pill--korall:hover, .drawer__panel .pill--korall:hover, .menu .pill--korall:hover, .ftr .pill--korall:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
   .pill--dark:hover { background: var(--korall); border-color: var(--korall); color: var(--on-korall); }
   .pill--light:hover, .pill--sand:hover { background: var(--korall); border-color: var(--korall); color: var(--on-korall); }
-  .is-dark .pill--ghost:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .is-dark .pill--ghost:hover, .drawer__panel .pill--ghost:hover, .menu .pill--ghost:hover, .ftr .pill--ghost:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .drawer__panel .pill:not(.pill--korall):hover, .menu .pill:not(.pill--korall):hover, .ftr .pill:not(.pill--korall):hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .is-light .pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); }
+  [data-theme="foto"] .is-light .pill:not(.pill--korall):not(.pill--dark):not(.pill--light):not(.pill--sand):hover { color: var(--krem); }
+  .pill--outline:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .panel--fersken .pill--dark:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+  .pkgs > .pkg:nth-child(3) .pill:hover { background: var(--korall); border-color: var(--korall); color: var(--on-korall); }
 }
 .arw { display: inline-block; width: 1.1rem; height: 1.1rem; background: currentColor; flex: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13M11 5l5 5-5 5' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13M11 5l5 5-5 5' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E") center/contain no-repeat; transition: transform .35s var(--ease); }
 .arw--down { transform: rotate(90deg); }
