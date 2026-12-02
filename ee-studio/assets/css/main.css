@@ -93,8 +93,10 @@ button:focus:not(:focus-visible) { outline: 0; }
 .panel { position: relative; margin: 0 var(--g); border-radius: var(--r); padding-block: var(--sec); }
 .panel + .panel { margin-top: var(--g); }
 main > .panel:first-child { margin-top: var(--g); }
-main > :first-child { position: relative; }
-.crumbs { position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--header) + 4px); font-size: .82rem; letter-spacing: .02em; }
+main { position: relative; }
+.crumbs.wrap { position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--g) + var(--header) - 4px); max-width: none; margin: 0; padding-inline: calc(var(--g) + 4px + max(16px, calc(var(--pad) - 4px))); font-size: .82rem; letter-spacing: .02em; pointer-events: none; }
+.crumbs a { pointer-events: auto; }
+.panel > .crumbs.wrap { top: calc(var(--header) - 4px); padding-inline: calc(4px + max(16px, calc(var(--pad) - 4px))); }
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; }
 .crumbs li { display: inline-flex; align-items: center; gap: .55rem; color: color-mix(in srgb, currentColor 60%, transparent); }
 .crumbs li + li::before { content: ""; width: 5px; height: 5px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .55; }
@@ -102,7 +104,6 @@ main > :first-child { position: relative; }
 .crumbs a:hover { color: var(--korall); }
 .crumbs [aria-current] { color: currentColor; font-weight: 600; opacity: 1; }
 .crumbs li:last-child { color: inherit; }
-[data-post] > .crumbs { padding-inline: calc(var(--pad) + var(--g)); max-width: calc(var(--max) + (var(--pad) + var(--g)) * 2); }
 .panel--tone { background: var(--tone); }
 .panel--skog { background: var(--skog); }
 .panel--brun { background: var(--brun); }
@@ -717,7 +718,8 @@ main > :first-child { position: relative; }
   .wtabs { width: 100%; border-bottom: 1px solid var(--line); justify-content: space-between; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; }
   .wtabs button { white-space: nowrap; font-size: 1.45rem; flex: none; }
   .wfilter__r { padding-bottom: 0; }
-  .crumbs { top: calc(var(--header) - 4px); }
+  .crumbs.wrap { top: calc(var(--g) + var(--header) - 4px); }
+  .panel > .crumbs.wrap { top: calc(var(--header) - 4px); }
   :root { --header: 74px; }
   .wg, .wg--2, .posts { grid-template-columns: 1fr; }
   .author { grid-template-columns: auto 1fr; }
