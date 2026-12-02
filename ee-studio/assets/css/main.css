@@ -496,10 +496,6 @@ main > :first-child { position: relative; }
 .pkgs > .pkg:nth-child(3) .pkg__card { --c: var(--skog); --c-ink: var(--krem); --acc: var(--salvie); }
 @media (hover: hover) { .pkg__card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(42,35,33,.05), 0 38px 60px -34px rgba(52,37,38,.65); } }
 .pkg__top { position: relative; isolation: isolate; display: grid; gap: .8rem; margin: 0 calc(-1 * clamp(24px, 2.4vw, 34px)); padding: clamp(26px, 2.6vw, 36px) clamp(24px, 2.4vw, 34px) clamp(24px, 2.4vw, 32px); background: var(--c); color: var(--c-ink); border-radius: 0 0 calc(var(--r) - 6px) calc(var(--r) - 6px); }
-.pkg__orn { position: absolute; z-index: -1; right: -26px; top: -22px; width: 110px; aspect-ratio: 1.279; display: grid; grid-template-columns: 1fr 1fr; opacity: .16; transition: transform 1.2s var(--ease); }
-.pkg__orn::before, .pkg__orn::after { content: ""; grid-column: span 2; background: currentColor; -webkit-mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; mask: url("../img/eemark-nodash.png") left/50% 100% no-repeat, url("../img/eemark-nodash.png") right/50% 100% no-repeat; }
-.pkg__orn::before { transform: scaleY(-1); }
-@media (hover: hover) { .pkg__card:hover .pkg__orn { transform: rotate(-12deg) scale(1.06); } }
 .pkg__k { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--c-ink) 72%, transparent); }
 .pkg__n { font-family: var(--f-head); font-weight: 400; font-size: clamp(1.8rem, 2.4vw, 2.4rem); line-height: 1; margin-top: -.3rem; }
 .pkg__desc { color: color-mix(in srgb, var(--c-ink) 80%, transparent); min-height: 3.2em; }
