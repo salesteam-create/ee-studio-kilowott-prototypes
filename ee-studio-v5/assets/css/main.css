@@ -1225,3 +1225,4 @@ html { font-size: 16px; }
   .ap ul { align-content: start; }
   .ap__btn { align-self: end; }
 }
+.rcard__frame img { transition: opacity .35s; }

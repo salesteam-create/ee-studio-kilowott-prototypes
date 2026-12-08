@@ -169,7 +169,7 @@
     let k = 0, iv = 0;
     const step = () => { ims[k].classList.remove("is-on"); k = (k + 1) % ims.length; ims[k].classList.add("is-on"); };
     const card = t.closest(".rcard");
-    card.addEventListener("mouseenter", () => { if (reduced) return; step(); iv = setInterval(step, 650); });
+    card.addEventListener("mouseenter", () => { if (reduced) return; iv = setInterval(step, 1000); });
     card.addEventListener("mouseleave", () => { clearInterval(iv); ims[k].classList.remove("is-on"); k = 0; ims[0].classList.add("is-on"); });
   });
 
