@@ -1204,3 +1204,4 @@ html { font-size: 16px; }
 [data-tone="fersken"] .phero .s, [data-tone="aprikos"] .phero .s, [data-tone="korall"] .phero .s,
 [data-tone="fersken"] .panel--tone .s, [data-tone="aprikos"] .panel--tone .s, [data-tone="korall"] .panel--tone .s,
 .panel--fersken .s, .panel--korall .s, .panel--aprikos .s, .storyband .s { color: var(--krem); }
+[data-tone="aprikos"] .phero .s, [data-tone="aprikos"] .panel--tone .s, .panel--aprikos .s { color: #E0584E; }
