@@ -952,3 +952,16 @@ html { font-size: 16px; }
 .hero__btns { justify-content: flex-end; }
 .hero__btns .pill--lg { height: clamp(3.4rem, 3.8vw, 4rem); font-size: clamp(1.2rem, 1.4vw, 1.45rem); }
 @media (max-width: 900px) { .hero__side { justify-self: start; justify-items: start; text-align: left; } .hero__btns { justify-content: flex-start; } }
+
+/* Hero: everything centred, slightly taller */
+.hero { min-height: min(100svh, 1060px); align-items: center; padding-bottom: clamp(90px, 9vw, 130px); }
+.hero__slides::after { background: radial-gradient(ellipse at 50% 50%, rgba(20,15,14,.55) 0%, rgba(20,15,14,.35) 60%, rgba(20,15,14,.25) 100%), linear-gradient(180deg, rgba(20,15,14,.45) 0%, transparent 30%, transparent 62%, rgba(20,15,14,.65) 100%); }
+.hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: clamp(1.6rem, 2.4vw, 2.4rem); }
+.hero__copy { justify-items: center; }
+.hero__copy .h-xxl { text-align: center; max-width: 18ch; }
+.hero__side, .hero__side p { justify-self: center; justify-items: center; text-align: center; max-width: none; }
+.hero__btns { justify-content: center; }
+.hero__meta { justify-content: center; }
+.hero__facts { justify-content: center; }
+.hero__bars { position: absolute; right: 0; }
+@media (max-width: 900px) { .hero__side { justify-self: center; justify-items: center; text-align: center; } .hero__btns { justify-content: center; } .hero__bars { position: static; } .hero__meta { justify-content: center; } }
