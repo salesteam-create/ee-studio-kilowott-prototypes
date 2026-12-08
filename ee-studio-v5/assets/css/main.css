@@ -1135,3 +1135,14 @@ html { font-size: 16px; }
 @media (max-width: 600px) { .pstage__cards { grid-template-columns: minmax(0, 1fr); } .pc { min-height: 220px; } }
 .pc__n { position: static; margin: clamp(18px, 3vh, 36px) 0 auto; align-self: flex-start; font-size: clamp(4.5rem, 7vw, 7.5rem); color: rgba(52,37,38,.16); } .pc__txt { margin-top: 1rem; }
 .pstage__intro { font-size: clamp(1.1rem, 1.3vw, 1.35rem); line-height: 1.5; } .pstage__intro b { color: var(--ink); font-weight: 600; }
+
+/* About hero: "ee" | person | "studio", nothing overlaps her */
+.ahero__mark--split { display: flex; align-items: center; justify-content: center; left: 2%; right: 2%; }
+.ahero__mark--split .wm-ee, .ahero__mark--split .wm-studio { display: block; background: currentColor; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
+.ahero__mark--split .wm-ee { --m: url("../img/wm-ee.png"); aspect-ratio: 845 / 661; width: 22%; }
+.ahero__mark--split .wm-studio { --m: url("../img/wm-studio.png"); aspect-ratio: 2197 / 661; width: 57%; }
+.ahero__mark--split .wm-gap { width: 33%; flex: none; }
+.ahero__person { width: 33%; left: 39.3%; }
+@media (max-width: 760px) { .ahero__mark--split .wm-gap { width: 30%; } .ahero__person { width: 34%; } }
+.ahero__mark--split .wm-ee { width: 21%; } .ahero__mark--split .wm-studio { width: 54%; } .ahero__mark--split .wm-gap { width: 37%; } .ahero__person { left: 38.8%; }
+@media (max-width: 1000px) { .ahero__line { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding-top: 1.2rem; max-width: none; } .ahero__stage { margin-bottom: 6.5rem; } .ahero { padding-bottom: 1rem; } }
