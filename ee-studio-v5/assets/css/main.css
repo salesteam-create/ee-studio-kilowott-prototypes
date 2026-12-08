@@ -1205,3 +1205,7 @@ html { font-size: 16px; }
 [data-tone="fersken"] .panel--tone .s, [data-tone="aprikos"] .panel--tone .s, [data-tone="korall"] .panel--tone .s,
 .panel--fersken .s, .panel--korall .s, .panel--aprikos .s, .storyband .s { color: var(--krem); }
 [data-tone="aprikos"] .phero .s, [data-tone="aprikos"] .panel--tone .s, .panel--aprikos .s { color: #E0584E; }
+/* Text links on dark backgrounds: white, coral fill on hover */
+.is-dark .textlink, [data-theme="foto"] .textlink, [data-theme="foto"] .wid__desc p a.textlink, .is-dark .wid__desc p a.textlink { color: #fff; }
+.is-dark .textlink .circ, [data-theme="foto"] .textlink .circ, .is-dark .wid__desc p a.textlink .circ { background: transparent; border-color: rgba(255,255,255,.7); color: #fff; }
+@media (hover: hover) { .is-dark .textlink:hover .circ, [data-theme="foto"] .textlink:hover .circ { background: var(--korall); border-color: var(--korall); color: #fff; } }
