@@ -1065,3 +1065,16 @@ html { font-size: 16px; }
 /* Single-colour logo on the home services edge (coral reads on both dark green and cream) */
 .diag--two .diag__orn span:nth-child(n) { background: currentColor; }
 .diag--two .diag__orn { color: var(--korall); }
+
+/* Clients strip, Stodio composition: mark + statement | divider | names marquee */
+.clients { padding: 0; margin: var(--g) 0 0; overflow: hidden; }
+.clients__in { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; border-block: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent); padding-inline: var(--pad); }
+.clients__lead { display: flex; align-items: center; gap: 1rem; padding: 1.4rem clamp(20px, 2.6vw, 44px) 1.4rem 0; border-right: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.clients__orn { width: 52px; margin: 0; color: var(--korall); flex: none; }
+.clients__lead p { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.55; color: var(--ink-2); white-space: nowrap; }
+.clients__mq { -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.clients__row { animation-duration: 60s; }
+.cl { font-family: var(--f-text); font-weight: 600; font-size: clamp(1.15rem, 1.5vw, 1.45rem); letter-spacing: -.01em; color: color-mix(in srgb, var(--ink) 62%, transparent); gap: clamp(1.4rem, 2.6vw, 2.6rem); padding-right: clamp(1.4rem, 2.6vw, 2.6rem); padding-block: 1.6rem; }
+.cl::after { width: 6px; height: 6px; background: var(--korall); opacity: 1; }
+.clients .eyebrow { display: none; }
+@media (max-width: 760px) { .clients__in { grid-template-columns: minmax(0, 1fr); } .clients__lead { border-right: 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent); padding-right: 0; } }
