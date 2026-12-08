@@ -1157,3 +1157,4 @@ html { font-size: 16px; }
 /* Service list numbers: one dark colour, slightly smaller */
 .wid__row .wid__n, .wid__row:nth-child(n) .wid__n { color: var(--brun); font-size: clamp(1.35rem, 2vw, 2.1rem); }
 [data-theme="foto"] .wid__row:nth-child(n) .wid__n { color: var(--krem); }
+.ftr__social a { width: 2.6rem; height: 2.6rem; } .ftr__social a:hover { color: var(--brun); }
