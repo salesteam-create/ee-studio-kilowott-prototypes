@@ -1226,3 +1226,8 @@ html { font-size: 16px; }
   .ap__btn { align-self: end; }
 }
 .rcard__frame img { transition: opacity .35s; }
+/* Project cards everywhere use the Work-page tile; other grids keep a subtitle line */
+.rcard__sub { display: block; margin-top: -.2rem; font-size: .98rem; color: var(--ink-2); }
+.is-dark .rcard__sub, [data-theme="foto"] .rcard__sub { color: color-mix(in srgb, var(--krem) 70%, transparent); }
+.curious .rcard__tile { background: color-mix(in srgb, var(--krem) 55%, transparent); }
+[data-theme="foto"] .rcard__tile { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }

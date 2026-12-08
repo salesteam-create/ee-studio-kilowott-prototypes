@@ -179,13 +179,13 @@
   const NOT_CO = /^(Bryllup|Utstilling|Bacheloroppgave|Materialstudie|Parportrett|Universitetet i Bergen|Equinor, Inspirit365 m\.fl\.)$/;
   const cname = (p) => (p.kunde === "privat" || NOT_CO.test(p.client) ? L(p, "title") : L(p, "client"));
   const TILES = ["salvie", "aprikos", "stein", "fersken", "sage", "sand"];
-  const rcard = (p, n) => {
+  const rcard = (p, n, sub) => {
     const imgs = p.images.slice(0, 6).map((im, k) => `<img src="${U(im.s)}" alt="${k ? "" : esc(L(p, "title"))}" class="${k ? "" : "is-on"}" loading="lazy" decoding="async">`).join("");
     const svc = services(p).map((v) => `<span>[${esc(v.toLowerCase())}]</span>`).join(" ");
     return `<a class="rcard" href="prosjekt.html?p=${p.slug}" data-reveal style="--d:${(n % 3) * 90}ms">
       <div class="rcard__tile rcard__tile--${TILES[n % TILES.length]}" data-cyc><div class="rcard__frame">${imgs}</div></div>
       <span class="rcard__name"><span class="roll" data-t="${esc(cname(p))}">${esc(cname(p))}</span></span>
-      <span class="rcard__svc">${svc}</span></a>`;
+      <span class="rcard__svc">${svc}</span>${sub ? `<span class="rcard__sub">${services(p).map(esc).join(" · ")}</span>` : ""}</a>`;
   };
   const card = (p) => {
     const second = p.images[1] ? `<img src="${U(p.images[1].s)}" alt="" loading="lazy" decoding="async">` : "";
@@ -221,9 +221,10 @@
       if (limit) list = list.slice(0, limit);
       const total = list.length;
       if (step) list = list.slice(0, shown);
-      const mk = box.hasAttribute("data-roud") ? rcard : card;
+      const roud = box.hasAttribute("data-roud"), mk = (q, n) => rcard(q, n, !roud);
+      track.classList.add("wg--roud");
       track.innerHTML = list.length ? list.map((q, n) => mk(q, n)).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
-      if (box.hasAttribute("data-roud")) cyc(track);
+      cyc(track);
       if (count) count.textContent = `${T("Viser", "Showing")} ${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}`;
       if (moreBtn) {
         const all = shown >= total, less = all && total > step;
