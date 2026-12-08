@@ -1217,3 +1217,11 @@ html { font-size: 16px; }
 @media (hover: hover) {
   .hero .pill--korall:hover, .hero .pill--outline:hover { background: #fff; border-color: #fff; color: var(--brun); }
 }
+/* Pricing cards: uniform rows across cards (label, name, text, price, list, button) */
+@media (min-width: 1001px) {
+  .aps { grid-template-rows: repeat(6, auto); }
+  .ap { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: .9rem; }
+  .ap__price { margin-top: 0; flex-wrap: wrap; align-content: flex-end; min-height: calc(clamp(3.4rem, 5.2vw, 5.6rem) * .9 + 1rem); }
+  .ap ul { align-content: start; }
+  .ap__btn { align-self: end; }
+}
