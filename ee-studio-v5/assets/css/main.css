@@ -1062,3 +1062,6 @@ html { font-size: 16px; }
 .stmt__h .swap > span.is-on { transform: none; opacity: 1; }
 .stmt__h .swap > span.is-up { transform: translateY(140%); opacity: 0; transition: transform .7s var(--ease), opacity .2s; }
 .diag--two { padding-bottom: clamp(40px, 4vw, 70px); }
+/* Single-colour logo on the home services edge (coral reads on both dark green and cream) */
+.diag--two .diag__orn span:nth-child(n) { background: currentColor; }
+.diag--two .diag__orn { color: var(--korall); }
