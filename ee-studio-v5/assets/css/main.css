@@ -1173,3 +1173,21 @@ html { font-size: 16px; }
 .roll::after { content: attr(data-t); position: absolute; left: 0; top: 100%; color: var(--korall); }
 @media (hover: hover) { .wcard:hover .roll { transform: translateY(-100%); } }
 .wcard__svc { display: block; margin-top: -.35rem; font-size: .98rem; color: var(--ink-2); }
+
+/* ===== Work grid, Roud style ===== */
+.wg--roud { gap: clamp(28px, 3vw, 48px) clamp(10px, 1vw, 16px); }
+.rcard { display: grid; gap: .55rem; align-content: start; color: inherit; }
+.rcard__tile { position: relative; aspect-ratio: 4 / 4.6; border-radius: 10px; overflow: hidden; display: grid; place-items: center; transition: background .4s; }
+.rcard__tile--salvie { background: #E6E7CC; } .rcard__tile--aprikos { background: #FBE3D1; } .rcard__tile--stein { background: #E4DDD2; }
+.rcard__tile--fersken { background: #F6C7B8; } .rcard__tile--sage { background: #D6D3C3; } .rcard__tile--sand { background: #DCCFBF; }
+[data-theme="foto"] .rcard__tile { background: #3E2E2F; }
+.rcard__frame { position: relative; width: 64%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 24px 40px -24px rgba(52,37,38,.55); transition: transform .8s var(--ease), width .8s var(--ease); }
+.rcard__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.rcard__frame img.is-on { opacity: 1; }
+@media (hover: hover) { .rcard:hover .rcard__frame { transform: scale(1.06); } }
+.rcard__name { display: block; overflow: hidden; margin-top: .45rem; font-family: var(--f-text); font-weight: 500; font-size: clamp(1.2rem, 1.5vw, 1.5rem); letter-spacing: -.01em; line-height: 1.2; }
+.rcard__svc { display: flex; flex-wrap: wrap; gap: .1rem .5rem; font-size: .95rem; color: var(--ink-2); }
+@media (hover: hover) { .rcard:hover .roll { transform: translateY(-100%); } }
+[data-roud] .more { margin-top: clamp(36px, 4vw, 56px); }
+[data-roud] .more .arw { margin-left: .4rem; }
+.rcard__tile { aspect-ratio: 4 / 3.5; } .rcard__frame { width: 66%; }

@@ -163,11 +163,30 @@
   });
   addEventListener("resize", () => seg(document));
 
+  /* ---------- Roud-style hover: images keep changing while hovered ---------- */
+  const cyc = (scope) => $$("[data-cyc]", scope).forEach((t) => {
+    const ims = $$("img", t); if (ims.length < 2) return;
+    let k = 0, iv = 0;
+    const step = () => { ims[k].classList.remove("is-on"); k = (k + 1) % ims.length; ims[k].classList.add("is-on"); };
+    const card = t.closest(".rcard");
+    card.addEventListener("mouseenter", () => { if (reduced) return; step(); iv = setInterval(step, 650); });
+    card.addEventListener("mouseleave", () => { clearInterval(iv); ims[k].classList.remove("is-on"); k = 0; ims[0].classList.add("is-on"); });
+  });
+
   /* ---------- Project cards ---------- */
   const realSiblings = (p) => P.filter((q) => q.client === p.client && q.slug !== p.slug && q.cat !== p.cat);
   const services = (p) => [p, ...realSiblings(p)].map((q) => L(q, "cat")).filter((v, i, a) => a.indexOf(v) === i);
   const NOT_CO = /^(Bryllup|Utstilling|Bacheloroppgave|Materialstudie|Parportrett|Universitetet i Bergen|Equinor, Inspirit365 m\.fl\.)$/;
   const cname = (p) => (p.kunde === "privat" || NOT_CO.test(p.client) ? L(p, "title") : L(p, "client"));
+  const TILES = ["salvie", "aprikos", "stein", "fersken", "sage", "sand"];
+  const rcard = (p, n) => {
+    const imgs = p.images.slice(0, 6).map((im, k) => `<img src="${U(im.s)}" alt="${k ? "" : esc(L(p, "title"))}" class="${k ? "" : "is-on"}" loading="lazy" decoding="async">`).join("");
+    const svc = services(p).map((v) => `<span>[${esc(v.toLowerCase())}]</span>`).join(" ");
+    return `<a class="rcard" href="prosjekt.html?p=${p.slug}" data-reveal style="--d:${(n % 3) * 90}ms">
+      <div class="rcard__tile rcard__tile--${TILES[n % TILES.length]}" data-cyc><div class="rcard__frame">${imgs}</div></div>
+      <span class="rcard__name"><span class="roll" data-t="${esc(cname(p))}">${esc(cname(p))}</span></span>
+      <span class="rcard__svc">${svc}</span></a>`;
+  };
   const card = (p) => {
     const second = p.images[1] ? `<img src="${U(p.images[1].s)}" alt="" loading="lazy" decoding="async">` : "";
     return `<a class="wcard" href="prosjekt.html?p=${p.slug}" data-world="${p.world}" data-kunde="${p.kunde}" data-reveal>
@@ -186,7 +205,7 @@
     if (box.hasAttribute("data-related")) { const p = bySlug(params.get("p")) || P[0]; world = p.world; exclude = p.slug; }
     const all = $("[data-rel-all]", box); if (all && world) all.href = `arbeid.html?spor=${world}`;
     let moreBtn = null;
-    if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill pill--lg more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { shown += step; render(); }); }
+    if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill pill--lg more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { if (moreBtn.dataset.mode === "less") { shown = step; render(); scrollToEl(box); } else { shown += step; render(); } }); }
     const catbar = $("[data-catbar]", box); let cat = "";
     function render() {
       let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => (!world || p.world === world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
@@ -202,9 +221,16 @@
       if (limit) list = list.slice(0, limit);
       const total = list.length;
       if (step) list = list.slice(0, shown);
-      track.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
+      const mk = box.hasAttribute("data-roud") ? rcard : card;
+      track.innerHTML = list.length ? list.map((q, n) => mk(q, n)).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
+      if (box.hasAttribute("data-roud")) cyc(track);
       if (count) count.textContent = `${T("Viser", "Showing")} ${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}`;
-      if (moreBtn) { moreBtn.hidden = shown >= total; moreBtn.textContent = `${T("Vis flere", "Show more")} (${total - list.length})`; }
+      if (moreBtn) {
+        const all = shown >= total, less = all && total > step;
+        moreBtn.hidden = total <= step;
+        moreBtn.dataset.mode = less ? "less" : "more";
+        moreBtn.innerHTML = less ? `${T("Vis færre", "Show fewer")} <span class="arw arw--up" aria-hidden="true"></span>` : `${T("Vis 3 til", "Show 3 more")} <span class="arw arw--down" aria-hidden="true"></span>`;
+      }
       $$("[data-w]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
       $$("[data-k]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kunde)));
       $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => (!w || p.world === w) && (!kunde || p.kunde === kunde)).length; });
