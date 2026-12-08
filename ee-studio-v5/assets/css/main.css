@@ -1209,3 +1209,8 @@ html { font-size: 16px; }
 .is-dark .textlink, [data-theme="foto"] .textlink, [data-theme="foto"] .wid__desc p a.textlink, .is-dark .wid__desc p a.textlink { color: #fff; }
 .is-dark .textlink .circ, [data-theme="foto"] .textlink .circ, .is-dark .wid__desc p a.textlink .circ { background: transparent; border-color: rgba(255,255,255,.7); color: #fff; }
 @media (hover: hover) { .is-dark .textlink:hover .circ, [data-theme="foto"] .textlink:hover .circ { background: var(--korall); border-color: var(--korall); color: #fff; } }
+/* Hero: Design solid coral (deepens on hover), Photo outline (fills cream on hover) */
+@media (hover: hover) {
+  .hero .pill--korall:hover { background: #C9473D; border-color: #C9473D; color: #fff; }
+  .hero .pill--outline:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
+}
