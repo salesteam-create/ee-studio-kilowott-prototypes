@@ -1104,3 +1104,5 @@ html { font-size: 16px; }
 .qx__bars .is-on i::after { transform: scaleX(.15); }
 .qx__bars.run .is-on i::after { animation: bar var(--dur, 7s) linear forwards; }
 @media (max-width: 640px) { .qx .quote figcaption { flex-wrap: wrap; border-radius: 22px; } .qx .quote .stars { flex-basis: 100%; text-align: center; margin: .2rem 0 0; } }
+.clients__in { border-block: 0; }
+@media (max-width: 760px) { .clients__lead { border-bottom: 0; } }
