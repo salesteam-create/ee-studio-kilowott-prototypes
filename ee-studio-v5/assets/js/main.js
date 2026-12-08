@@ -232,13 +232,16 @@
   $$("[data-slider]").forEach((sl) => {
     const track = $("[data-track]", sl), dots = $("[data-dots]", sl), items = Array.from(track.children);
     dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="${T("Omtale", "Review")} ${j + 1}"></button>`).join("");
-    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (n) => track.scrollTo({ left: ((n + items.length) % items.length) * track.clientWidth, behavior: "smooth" });
-    const sync = () => $$("button", dots).forEach((b, j) => b.classList.toggle("is-on", j === cur()));
+    let i = 0;
+    const cur = () => i;
+    const sync = () => {
+      items.forEach((q, j) => { q.classList.toggle("is-on", j === i); q.setAttribute("aria-hidden", String(j !== i)); });
+      $$("button", dots).forEach((b, j) => b.classList.toggle("is-on", j === i));
+    };
+    const go = (n) => { i = (n + items.length) % items.length; sync(); };
     $$("button", dots).forEach((b, j) => b.addEventListener("click", () => go(j)));
     $("[data-prev]", sl).addEventListener("click", () => go(cur() - 1));
     $("[data-next]", sl).addEventListener("click", () => go(cur() + 1));
-    track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
     let t = 0; const auto = () => { clearInterval(t); if (!reduced) t = setInterval(() => go(cur() + 1), 7000); };
     sl.addEventListener("mouseenter", () => clearInterval(t)); sl.addEventListener("mouseleave", auto);
     sync(); auto();

@@ -899,3 +899,16 @@ html { font-size: 16px; }
 @media (max-width: 640px) { .wid__t { font-size: clamp(1.5rem, 7vw, 2rem); } .wid__btn { grid-template-columns: 2.8rem minmax(0, 1fr) auto; } .wid__n { font-size: 1.7rem; } .wid__go { width: 2.2rem; height: 2.2rem; } }
 @media (max-width: 640px) { .wid__foot { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 1000px) { .wid, .shero__grid { grid-template-columns: minmax(0, 1fr); } .wid__media { aspect-ratio: 16 / 10; position: relative; top: 0; } }
+
+/* Testimonials: centred, one at a time, fade out / fade in */
+.testi { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; max-width: 62rem; margin-inline: auto; }
+.testi > div { width: 100%; }
+.testi__head { flex-direction: column; gap: 1.2rem; }
+.testi__track { display: grid; grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; clip-path: none; scroll-snap-type: none; }
+.testi__track > .quote { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); filter: blur(6px); transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease), visibility 0s .7s; padding: 0; justify-items: center; }
+.testi__track > .quote.is-on { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: .25s, .25s, .25s, 0s; }
+.quote blockquote { max-width: 30ch; margin-inline: auto; }
+.quote figcaption { justify-content: center; text-align: left; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .testi__track > .quote { transition: none; filter: none; transform: none; } }
+.testi__track > .quote { align-self: center; }
+.quote .stars { order: -1; flex-basis: 100%; text-align: center; margin: 0 0 .3rem; }
