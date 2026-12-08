@@ -309,8 +309,8 @@
     let kunde = params.get("kunde") === "privat" ? "privat" : "bedrift";
     let pcat = params.get("kategori") || "familie";
     const apply = () => {
-      const key = type === "design" ? "design" : kunde === "privat" ? `foto-privat-${pcat}` : "foto-bedrift";
-      const scope = type === "design" ? "design" : `foto-${kunde}`;
+      const key = type === "design" ? `design-${kunde}` : kunde === "privat" ? `foto-privat-${pcat}` : "foto-bedrift";
+      const scope = `${type}-${kunde}`;
       $$("[data-type]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
       $$("[data-kunde]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kunde === kunde)));
       $$("[data-pcat]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pcat === pcat)));
