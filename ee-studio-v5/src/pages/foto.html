@@ -1,29 +1,39 @@
-<!-- key: tjenester | theme: foto | hdr: light | tone: brun | title: Foto~Photo | desc: Bedriftsfoto, portretter, miljø, produkt, event og bryllup i Sandnes, Stavanger og hele Norge.~Business photography, portraits, environmental, product, events and weddings in Sandnes, Stavanger and across Norway. -->
+<!-- key: tjenester | theme: foto | hdr: light | tone: brun | title: Foto~Photo | desc: Ansattfoto, situasjonsbilder, kampanje, event, familie og bryllup i Sandnes, Stavanger og hele Norge.~Staff portraits, workplace, campaign, event, family and wedding photography in Sandnes, Stavanger and across Norway. -->
 
 <section class="panel shero is-dark">
   <div class="wrap shero__grid">
     <div class="shero__copy">
       <p class="eyebrow">[[Tjenester · Foto||Services · Photo]]</p>
-      <h1 class="h-xxl pop" data-pop>[[Bilder som forteller <span class="s">hvem</span> du er||Pictures that tell <span class="s">who</span> you are]]</h1>
-      <p class="lead" data-reveal style="--d:250ms">[[Fotografi for bedrifter og privatpersoner: portretter, miljø, produkt, event og bryllup.||Photography for businesses and individuals: portraits, environmental, product, events and weddings.]]</p>
-      <div class="shero__btns" data-reveal style="--d:350ms"><a class="pill pill--lg pill--korall" href="#tilbud">[[Se tjenester||See services]] <span class="arw arw--down" aria-hidden="true"></span></a><button class="pill pill--lg pill--ghost" type="button" data-drawer-open>[[Ta kontakt||Get in touch]]</button></div>
+      <h1 class="h-xxl pop" data-pop>[[Hva er historien du ønsker å <span class="s">fortelle?</span>||What is the story you want to <span class="s">tell?</span>]]</h1>
+      <p class="lead" data-reveal style="--d:250ms">[[Et godt bilde handler om mer enn lys, komposisjon og teknikk. Det handler om å formidle mennesker, følelser og historier på en måte som skaper tillit og blir husket.||A good photo is about more than light, composition and technique. It's about conveying people, feelings and stories in a way that builds trust and is remembered.]]</p>
+      <div class="shero__btns" data-reveal style="--d:350ms"><a class="pill pill--lg pill--korall" href="#bedrift">[[Bedrift||Business]] <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg pill--ghost" href="#privat">[[Privat||Private]] <span class="arw" aria-hidden="true"></span></a></div>
     </div>
-    <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
+    <div class="shero__media" data-reveal style="--d:200ms">
+      <div class="shero__frame" data-cycle>
+        <img class="is-on" src="assets/work/havneterminalen-1.webp" alt="" fetchpriority="high"><img src="assets/work/benedicte-isak-3.webp" alt="" loading="lazy"><img src="assets/work/portretter-2.webp" alt="" loading="lazy"><img src="assets/work/ons-afterparty-2.webp" alt="" loading="lazy"><img src="assets/work/electrocompaniet-1.webp" alt="" loading="lazy">
+      </div>
+      <div class="orn orn--xl shero__orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
   </div>
   <div class="imq" data-imq="foto" aria-hidden="true"><div class="imq__row"></div></div>
 </section>
 
-{{> wid-foto}}
+<section class="wrap section ftintro">
+  <p class="lead" data-reveal>[[Jeg hjelper bedrifter, organisasjoner og privatpersoner med profesjonell fotografering som dokumenterer mer enn et øyeblikk. Sammen skaper vi bilder med en tydelig hensikt, enten målet er å styrke merkevaren, bygge tillit, forevige en viktig livshendelse eller bevare minner for fremtiden.||I help businesses, organisations and individuals with professional photography that captures more than a moment. Together we create images with a clear purpose, whether that's strengthening your brand, building trust, capturing an important life event or keeping memories for the future.]]</p>
+</section>
 
-{{> process}}
+{{> svc-foto}}
 
-<section class="panel panel--surface" data-wg data-world="foto" data-limit="4" data-cols="2">
+{{> process-foto}}
+
+<section class="panel panel--surface" data-wg data-world="foto" data-limit="3" data-cats>
   <div class="wrap">
     <div class="head">
       <div><p class="eyebrow">[[Relevante prosjekter||Relevant projects]]</p><h2 class="h-xl" style="margin-top:.8rem">[[Utvalgte <span class="s">fotooppdrag</span>||Selected <span class="s">photo work</span>]]</h2></div>
-      <a class="textlink" href="arbeid.html?spor=foto">[[Se alt||See all]] <span class="circ"><span class="arw"></span></span></a>
+      <a class="textlink" href="arbeid.html?spor=foto" data-rel-all>[[Se alle prosjekter||See all projects]] <span class="circ"><span class="arw"></span></span></a>
     </div>
-    <div class="wg wg--2" data-track></div>
+    <div class="catbar" data-catbar role="group" aria-label="[[Kategori||Category]]"></div>
+    <div class="wg" data-track></div>
   </div>
 </section>
 
@@ -31,6 +41,6 @@
 
 {{> clients}}
 
-{{> faq}}
+{{> faq-foto}}
 
-{{> gs}}
+{{> gs-foto}}

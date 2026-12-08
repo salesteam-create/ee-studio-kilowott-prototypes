@@ -185,8 +185,18 @@
     const all = $("[data-rel-all]", box); if (all && world) all.href = `arbeid.html?spor=${world}`;
     let moreBtn = null;
     if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill pill--lg more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { shown += step; render(); }); }
+    const catbar = $("[data-catbar]", box); let cat = "";
     function render() {
       let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => (!world || p.world === world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
+      if (catbar) {
+        const G = (p) => (p.grp ? L(p, "grp") : L(p, "cat"));
+        const cats = list.map(G).filter((v, i, a) => a.indexOf(v) === i);
+        if (!cats.includes(cat)) cat = cats[0] || "";
+        catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+        $$("button", catbar).forEach((b, i) => b.addEventListener("click", () => { cat = cats[i]; render(); }));
+        list = list.filter((p) => G(p) === cat);
+        if (all) all.href = `arbeid.html?spor=${world}`;
+      }
       if (limit) list = list.slice(0, limit);
       const total = list.length;
       if (step) list = list.slice(0, shown);
@@ -203,6 +213,12 @@
     $$("[data-w]", box).forEach((b) => b.addEventListener("click", () => { world = b.dataset.w; shown = step; render(); sync(); }));
     $$("[data-k]", box).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.k; shown = step; render(); sync(); }));
     render();
+  });
+
+  /* ---------- Rotating framed images (service heroes) ---------- */
+  $$("[data-cycle]").forEach((f) => {
+    const ims = $$("img", f); let k = 0;
+    if (!reduced && ims.length > 1) setInterval(() => { ims[k].classList.remove("is-on"); k = (k + 1) % ims.length; ims[k].classList.add("is-on"); }, 3200);
   });
 
   /* ---------- Image marquee in service heroes ---------- */
@@ -232,14 +248,20 @@
   $$("[data-pricing]").forEach((pr) => {
     let type = params.get("spor") === "design" ? "design" : (params.get("spor") === "foto" ? "foto" : (path() || "foto"));
     let kunde = params.get("kunde") === "privat" ? "privat" : "bedrift";
+    let pcat = params.get("kategori") || "familie";
     const apply = () => {
+      const key = type === "design" ? "design" : kunde === "privat" ? `foto-privat-${pcat}` : "foto-bedrift";
+      const scope = type === "design" ? "design" : `foto-${kunde}`;
       $$("[data-type]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
       $$("[data-kunde]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kunde === kunde)));
-      $$("[data-panel]", pr).forEach((p) => { p.hidden = p.dataset.panel !== `${type}-${kunde}`; });
-      reveal(pr);
+      $$("[data-pcat]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pcat === pcat)));
+      $$("[data-panel]", pr).forEach((p) => { p.hidden = p.dataset.panel !== key; });
+      $$("[data-only]", pr).forEach((el) => { el.hidden = !(el.dataset.only === scope || el.dataset.only === type); });
+      reveal(pr); seg(pr);
     };
     $$("[data-type]", pr).forEach((b) => b.addEventListener("click", () => { type = b.dataset.type; apply(); }));
     $$("[data-kunde]", pr).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.kunde; apply(); }));
+    $$("[data-pcat]", pr).forEach((b) => b.addEventListener("click", () => { pcat = b.dataset.pcat; apply(); }));
     apply();
   });
 
@@ -289,12 +311,13 @@
     set("title", esc(L(p, "title"))); set("desc", esc(L(p, "desc"))); set("client", esc(L(p, "client")));
     set("world", worldName(p.world)); set("services", services(p).map(esc).join(", "));
     const long = L(p, "long");
-    if (long) { set("long", esc(long)); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); }); }
+    ["oppdrag", "bruk", "sted"].forEach((k) => { const v = L(p, k); $$(`[data-pm='${k}']`, pj).forEach((el) => { el.hidden = !v; }); if (v) set(k, esc(v)); });
+    if (long) { $("[data-p-long] > div", pj).innerHTML = long.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join(""); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); }); }
     $("[data-p-cta]", pj).href = `kontakt.html?tema=${p.world}`;
     const groups = [p, ...sib].map((q) => ({ cat: L(q, "cat"), world: q.world, imgs: q.images }));
     const imgs = groups.flatMap((g) => g.imgs.map((im) => ({ ...im, cat: g.cat })));
     const media = $("[data-p-media]", pj), count = $("[data-p-count]", pj);
-    const portraits = p.cat === "Portrett";
+    const portraits = p.cat === "Portretter" && p.kunde === "bedrift";
     if (portraits) {
       const n = 3, cards = Array.from({ length: n }, () => []);
       imgs.forEach((im, i) => cards[i % n].push(im));

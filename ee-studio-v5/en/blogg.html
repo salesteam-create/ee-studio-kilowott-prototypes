@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog | EE Studio</title>
+<meta name="description" content="Thoughts on pictures, design and storytelling from EE Studio.">
+<meta name="theme-color" content="#F9F2EA">
+<link rel="alternate" hreflang="nb" href="../blogg.html">
+<link rel="alternate" hreflang="en" href="blogg.html">
+<link rel="icon" href="../assets/img/eemark.png" type="image/png">
+<link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/main.css?v=f9a3c1ee">
+</head>
+<body data-page="blogg" data-theme="design" data-hdr="dark" data-tone="salvie">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="hdr__bar">
+    <div class="hdr__start">
+      <a class="hdr__logo" href="index.html" aria-label="EE Studio, home"><span class="wordmark" aria-hidden="true"></span></a>
+      <a class="back" href="index.html" data-back><span class="arw arw--back" aria-hidden="true"></span>Back</a>
+    </div>
+    <nav class="nav" aria-label="Main menu">
+      <div class="nav__item" data-nav="arbeid"><a href="arbeid.html">Work</a>
+        <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Photo</a></div></div>
+      <div class="nav__item" data-nav="tjenester"><a href="design.html">Services</a>
+        <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">Photo</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">About</a></div>
+      <div class="nav__item" data-nav="blogg" aria-current="page"><a href="blogg.html">Blog</a></div>
+      <div class="nav__item" data-nav="priser"><a href="priser.html">Prices</a></div>
+    </nav>
+    <div class="hdr__end">
+      <a class="lang" href="../blogg.html" data-lang hreflang="nb" aria-label="Bytt til norsk"><span class="">NO</span><span class="is-on">EN</span></a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>Get in touch</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Menu">
+    <a href="arbeid.html">Work</a>
+    <small><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">Photo</a></small>
+    <a href="design.html">Services</a>
+    <small><a href="design.html">Design</a><a href="foto.html">Photo</a></small>
+    <a href="om-meg.html">About</a>
+    <a href="blogg.html">Blog</a>
+    <a href="priser.html">Prices</a>
+  </nav>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="../assets/img/elisabet.webp" alt=""><span><b>Book a chat with me</b>No obligation, 15–20 minutes →</span></a>
+    <a class="lang" href="../blogg.html" data-lang style="justify-self:start"><span class="">NO</span><span class="is-on">EN</span></a>
+  </div>
+</div>
+
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="Get in touch">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="Close"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">Let's have a <span class="s">chat</span></h2>
+    <p style="color:rgba(249,242,234,.8)">Tell me briefly what you need, and we'll have a no-obligation chat about how I can help.</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">Book a chat <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>
+
+<main id="main">
+<section class="panel phero is-light">
+  <div class="crumbs wrap"><nav aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page" data-crumb-cur>Blog</span></li></ol></nav></div>
+  <div class="wrap phero__in">
+    <div class="orn orn--xl" aria-hidden="true" data-reveal><span></span><span></span><span></span><span></span></div>
+    <p class="eyebrow">Blog</p>
+    <h1 class="h-xxl pop" data-pop>Thoughts on pictures and <span class="s">stories</span></h1>
+    <p class="lead" data-reveal style="--d:250ms">Stories from assignments, tips for better pictures and thoughts on how design and photography can lift your business.</p>
+  </div>
+</section>
+
+<section class="wrap section" data-blog>
+  <a class="feat" data-feat href="innlegg.html"></a>
+  <div class="wfilter blogbar">
+    <div class="wtabs" role="group" aria-label="Category">
+      <button type="button" data-bc="">All posts<i></i></button>
+      <button type="button" data-bc="foto">Photo<i></i></button>
+      <button type="button" data-bc="design">Design<i></i></button>
+      <button type="button" data-bc="tips">Tips<i></i></button>
+    </div>
+  </div>
+  <div class="posts" data-track></div>
+</section>
+
+<section class="wrap gs" data-gs>
+  <div class="gs__card is-light">
+    <div class="gs__body">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h-xl">A brand in full bloom starts with an idea and a <span class="s">conversation</span></h2>
+      <p>Do you have an idea you want to bring to life, or has your business outgrown the look you started with? I'd love to hear what you're working on, where you want to go, and what you want people to remember when they meet your brand. Let's have a chat and see what we can do together!</p>
+      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html?tema=design">Book a no-obligation chat! <span class="arw" aria-hidden="true"></span></a></div>
+    </div>
+    <figure class="gs__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <figure class="ftr__review">
+      <div>
+        <blockquote>“I warmly recommend Elisabet to anyone looking for a professional, committed photographer.”</blockquote>
+        <figcaption><span class="stars" aria-label="5 out of 5">★★★★★</span>Silje Stensland, Chief Marketing Officer, Xait</figcaption>
+      </div>
+      <div class="ftr__cta">
+        <p class="h-md">Got a story to tell?</p>
+        <button class="pill pill--korall pill--lg" type="button" data-drawer-open>Let's talk <span class="arw" aria-hidden="true"></span></button>
+      </div>
+    </figure>
+    <div class="ftr__grid">
+      <div><h4>Services</h4><ul><li><a href="design.html">Brand &amp; strategy</a></li><li><a href="design.html">Graphic design</a></li><li><a href="design.html">Exhibition design</a></li><li><a href="foto.html">Photography</a></li></ul></div>
+      <div><h4>EE Studio</h4><ul><li><a href="arbeid.html">Work</a></li><li><a href="om-meg.html">About</a></li><li><a href="priser.html">Prices</a></li><li><a href="blogg.html">Blog</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a></li><li><a href="tel:+4748117215">+47 48 11 72 15</a></li><li>Sandnes &amp; Stavanger</li></ul></div>
+      <div><h4>Follow</h4><div class="ftr__social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+    </div>
+    <div class="ftr__mark" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="ftr__bottom"><span>© <span data-year>2026</span> EE Studio · Elisabet Edvardsen · Org. nr. 922 966 192</span><a href="vilkar.html">Terms and image use</a></div>
+  </div>
+</footer>
+
+<div class="lb" data-lb aria-hidden="true" role="dialog" aria-label="Image viewer">
+  <button class="circ lb__close" type="button" data-lb-close aria-label="Close"><span class="lb__x">×</span></button>
+  <button class="circ lb__prev" type="button" data-lb-prev aria-label="Previous"><span class="arw arw--back"></span></button>
+  <img alt="">
+  <button class="circ lb__next" type="button" data-lb-next aria-label="Next"><span class="arw"></span></button>
+  <span class="lb__count" data-lb-count></span>
+</div>
+
+<script src="../assets/vendor/lenis.min.js?v=79e3a064" defer></script>
+<script src="../assets/js/data.js?v=331108fc" defer></script>
+<script src="../assets/js/posts.js?v=01d243f7" defer></script>
+<script src="../assets/js/main.js?v=5fec71da" defer></script>
+</body>
+</html>
