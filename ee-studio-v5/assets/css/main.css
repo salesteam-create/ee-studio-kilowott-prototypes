@@ -1166,3 +1166,10 @@ html { font-size: 16px; }
 /* Text links in brand red (deeper coral on light backgrounds for readability) */
 .textlink, .wid__desc p a.textlink { color: #C9473D; }
 .is-dark .textlink, [data-theme="foto"] .textlink, [data-theme="foto"] .wid__desc p a.textlink { color: var(--korall); }
+
+/* Work cards: company name with services under it; text roll on hover (Roud-style) */
+.wcard__name { display: block; overflow: hidden; line-height: 1.12; padding-bottom: .04em; }
+.roll { display: inline-block; position: relative; transition: transform .55s var(--ease); }
+.roll::after { content: attr(data-t); position: absolute; left: 0; top: 100%; color: var(--korall); }
+@media (hover: hover) { .wcard:hover .roll { transform: translateY(-100%); } }
+.wcard__svc { display: block; margin-top: -.35rem; font-size: .98rem; color: var(--ink-2); }

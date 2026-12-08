@@ -166,11 +166,13 @@
   /* ---------- Project cards ---------- */
   const realSiblings = (p) => P.filter((q) => q.client === p.client && q.slug !== p.slug && q.cat !== p.cat);
   const services = (p) => [p, ...realSiblings(p)].map((q) => L(q, "cat")).filter((v, i, a) => a.indexOf(v) === i);
+  const NOT_CO = /^(Bryllup|Utstilling|Bacheloroppgave|Materialstudie|Parportrett|Universitetet i Bergen|Equinor, Inspirit365 m\.fl\.)$/;
+  const cname = (p) => (p.kunde === "privat" || NOT_CO.test(p.client) ? L(p, "title") : L(p, "client"));
   const card = (p) => {
     const second = p.images[1] ? `<img src="${U(p.images[1].s)}" alt="" loading="lazy" decoding="async">` : "";
     return `<a class="wcard" href="prosjekt.html?p=${p.slug}" data-world="${p.world}" data-kunde="${p.kunde}" data-reveal>
       <div class="wcard__img"><span class="wcard__badge">${worldName(p.world)}</span><img src="${U(p.images[0].s)}" alt="${esc(L(p, "title"))}" loading="lazy" decoding="async">${second}<span class="wcard__go"><span class="arw arw--up"></span></span></div>
-      <span class="wcard__name">${esc(L(p, "title"))}</span><span class="wcard__svc">${services(p).map(esc).join(" · ")}</span></a>`;
+      <span class="wcard__name"><span class="roll" data-t="${esc(cname(p))}">${esc(cname(p))}</span></span><span class="wcard__svc">${services(p).map(esc).join(" · ")}</span></a>`;
   };
   $$("[data-wg]").forEach((box) => {
     const track = $("[data-track]", box), count = $("[data-count]", box);

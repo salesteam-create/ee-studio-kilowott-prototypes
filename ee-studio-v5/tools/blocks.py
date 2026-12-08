@@ -116,5 +116,6 @@ def faq(keys):
 (OUT / "process.html").write_text(proc(PROC_D, b("Jeg starter aldri et prosjekt med skisser, men med en samtale og ett spørsmål: <b>Hvem er dere?</b>", "I never start a project by sketching, but with a conversation and one question: <b>Who are you?</b>")), encoding="utf-8")
 (OUT / "process-foto.html").write_text(proc(PROC_F, b("Hvert oppdrag starter med det samme spørsmålet: <b>Hva er historien du ønsker å fortelle?</b>", "Every assignment starts with the same question: <b>What is the story you want to tell?</b>")), encoding="utf-8")
 (OUT / "faq.html").write_text(faq(["tjenester", "prosess", "runder", "levering", "bestille", "forveien", "kommersielt", "betaling", "sprak"]), encoding="utf-8")
+(OUT / "faq-work.html").write_text(faq(["tjenester", "hvor", "bestille", "forveien", "levering", "kommersielt", "portefolje", "sprak"]), encoding="utf-8")
 (OUT / "faq-foto.html").write_text(faq(["seanse", "lokasjon", "forveien", "antall", "levering", "kommersielt", "avbestilling", "betaling", "hvor", "portefolje"]), encoding="utf-8")
 print("ok")
