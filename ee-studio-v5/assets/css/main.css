@@ -1078,3 +1078,29 @@ html { font-size: 16px; }
 .cl::after { width: 6px; height: 6px; background: var(--korall); opacity: 1; }
 .clients .eyebrow { display: none; }
 @media (max-width: 760px) { .clients__in { grid-template-columns: minmax(0, 1fr); } .clients__lead { border-right: 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent); padding-right: 0; } }
+
+/* Reviews card (Netlify concept design): soft peach/coral glow, centred */
+.qx__card { position: relative; overflow: hidden; border-radius: var(--r); padding: clamp(56px, 7vw, 110px) clamp(24px, 5vw, 80px) clamp(40px, 5vw, 70px); text-align: center;
+  background: radial-gradient(ellipse 55% 75% at 35% 55%, #F4A08C 0%, rgba(244,160,140,0) 70%), radial-gradient(ellipse 45% 60% at 78% 40%, #FBEDE2 0%, rgba(251,237,226,0) 70%), #FBD9BF; color: var(--skog); }
+.qx__label { font-size: .95rem; font-weight: 600; color: rgba(34,45,29,.72); margin-bottom: clamp(18px, 2vw, 28px); }
+.qx .testi__track { display: grid; cursor: grab; touch-action: pan-y; user-select: none; outline: 0; overflow: visible; clip-path: none; }
+.qx .testi__track:active { cursor: grabbing; }
+.qx .testi__track > .quote { grid-area: 1 / 1; align-self: center; justify-items: center; gap: 1.6rem; padding: 0; opacity: 0; visibility: hidden; transform: translateY(14px); filter: blur(6px); transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease), visibility 0s .7s; }
+.qx .testi__track > .quote.is-on { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: .25s, .25s, .25s, 0s; }
+.qx .quote blockquote { max-width: 28ch; margin-inline: auto; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 1.28; color: var(--skog); }
+.qx .quote figcaption { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; padding: .45rem 1.1rem .45rem .45rem; border-radius: 999px; background: rgba(255,251,246,.6); border: 1px solid rgba(255,255,255,.7); text-align: left; flex-wrap: nowrap; }
+.qx .avatar { width: 40px; height: 40px; box-shadow: none; }
+.qx .quote figcaption b { font-family: var(--f-text); font-weight: 600; font-size: .95rem; color: var(--skog); }
+.qx .quote figcaption small { display: block; font-size: .82rem; color: rgba(34,45,29,.72); }
+.qx .quote .stars { order: 3; flex-basis: auto; margin: 0 0 0 .5rem; color: #C24A40; font-size: .9rem; letter-spacing: .12em; }
+.qx__ctrl { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: clamp(26px, 3vw, 40px); }
+.qx__arw { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(34,45,29,.3); color: var(--skog); transition: background .3s, color .3s; }
+@media (hover: hover) { .qx__arw:hover { background: var(--skog); color: var(--krem); } }
+.qx__bars { display: flex; gap: 6px; }
+.qx__bars button { width: 34px; height: 14px; display: grid; align-items: center; }
+.qx__bars i { display: block; height: 3px; border-radius: 3px; background: rgba(34,45,29,.2); position: relative; overflow: hidden; }
+.qx__bars i::after { content: ""; position: absolute; inset: 0; background: var(--skog); transform: scaleX(0); transform-origin: left; }
+.qx__bars .is-done i::after { transform: scaleX(1); }
+.qx__bars .is-on i::after { transform: scaleX(.15); }
+.qx__bars.run .is-on i::after { animation: bar var(--dur, 7s) linear forwards; }
+@media (max-width: 640px) { .qx .quote figcaption { flex-wrap: wrap; border-radius: 22px; } .qx .quote .stars { flex-basis: 100%; text-align: center; margin: .2rem 0 0; } }

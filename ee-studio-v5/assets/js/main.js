@@ -228,22 +228,30 @@
     $(".imq__row", m).innerHTML = html + html;
   });
 
-  /* ---------- Testimonials ---------- */
+  /* ---------- Testimonials: fade, auto-advance, arrows, swipe/drag, keyboard ---------- */
   $$("[data-slider]").forEach((sl) => {
     const track = $("[data-track]", sl), dots = $("[data-dots]", sl), items = Array.from(track.children);
-    dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="${T("Omtale", "Review")} ${j + 1}"></button>`).join("");
-    let i = 0;
-    const cur = () => i;
+    const DUR = 7000;
+    dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="${T("Omtale", "Review")} ${j + 1}"><i></i></button>`).join("");
+    let i = 0, t = 0, paused = false;
     const sync = () => {
       items.forEach((q, j) => { q.classList.toggle("is-on", j === i); q.setAttribute("aria-hidden", String(j !== i)); });
-      $$("button", dots).forEach((b, j) => b.classList.toggle("is-on", j === i));
+      $$("button", dots).forEach((b, j) => { b.classList.toggle("is-on", j === i); b.classList.toggle("is-done", j < i); b.style.setProperty("--dur", DUR + "ms"); });
+      dots.classList.remove("run"); void dots.offsetWidth; if (!paused && !reduced) dots.classList.add("run");
     };
-    const go = (n) => { i = (n + items.length) % items.length; sync(); };
+    const auto = () => { clearTimeout(t); if (!reduced && !paused) t = setTimeout(() => go(i + 1), DUR); };
+    const go = (n) => { i = (n + items.length) % items.length; sync(); auto(); };
     $$("button", dots).forEach((b, j) => b.addEventListener("click", () => go(j)));
-    $("[data-prev]", sl).addEventListener("click", () => go(cur() - 1));
-    $("[data-next]", sl).addEventListener("click", () => go(cur() + 1));
-    let t = 0; const auto = () => { clearInterval(t); if (!reduced) t = setInterval(() => go(cur() + 1), 7000); };
-    sl.addEventListener("mouseenter", () => clearInterval(t)); sl.addEventListener("mouseleave", auto);
+    $("[data-prev]", sl).addEventListener("click", () => go(i - 1));
+    $("[data-next]", sl).addEventListener("click", () => go(i + 1));
+    track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); });
+    let x0 = null;
+    track.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    track.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1); });
+    track.addEventListener("pointercancel", () => { x0 = null; });
+    track.addEventListener("dragstart", (e) => e.preventDefault());
+    const pause = (v) => { paused = v; if (v) { clearTimeout(t); dots.classList.remove("run"); } else { sync(); auto(); } };
+    sl.addEventListener("mouseenter", () => pause(true)); sl.addEventListener("mouseleave", () => pause(false));
     sync(); auto();
   });
 
