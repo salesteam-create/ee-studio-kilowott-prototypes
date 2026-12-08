@@ -1,0 +1,417 @@
+/* EE Studio v4, interactions. Pages read fine without JS; this adds motion,
+   filters, galleries, the contact drawer and the project pages. */
+(() => {
+  "use strict";
+  const doc = document.documentElement, body = document.body;
+  doc.classList.add("js");
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const params = new URLSearchParams(location.search);
+  const EN = doc.lang === "en";
+  const BASE = doc.dataset.base || "";
+  const T = (no, en) => (EN ? en : no);
+  const P = window.EE_PROJECTS || [];
+  const L = (p, k) => (EN && p[k + "_en"]) || p[k];
+  const U = (src) => BASE + src;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const bySlug = (s) => P.find((p) => p.slug === s);
+  const worldName = (w) => (w === "design" ? "Design" : T("Foto", "Photo"));
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+
+  /* ---------- Reveal + pop-up text ---------- */
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  const reveal = (scope) => $$("[data-reveal]:not(.is-in), [data-gs]:not(.is-in), .pop:not(.is-in)", scope || document).forEach((el) => io.observe(el));
+  $$("[data-pop]").forEach((el) => {
+    let i = 0;
+    const walk = (node) => Array.from(node.childNodes).forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (!t.trim()) { frag.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const s = document.createElement("span"); s.style.setProperty("--i", i++); s.textContent = t;
+          w.appendChild(s); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") {
+        const w = document.createElement("span"); w.className = "w";
+        const s = document.createElement("span"); s.style.setProperty("--i", i++);
+        n.replaceWith(w); s.appendChild(n); w.appendChild(s);
+      }
+    });
+    walk(el);
+  });
+
+  /* ---------- Smooth scroll ---------- */
+  let lenis = null;
+  if (!reduced && window.Lenis) { lenis = new Lenis({ lerp: 0.1 }); const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  const scrollToEl = (el) => { if (!el) return; lenis ? lenis.scrollTo(el, { offset: -90, duration: 1.1 }) : el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
+    const t = $(a.getAttribute("href")); if (!t) return; e.preventDefault(); scrollToEl(t);
+  });
+
+  /* ---------- Header ---------- */
+  const hdr = $("header.hdr"); let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle("is-solid", y > 30);
+    if (y > lastY + 6 && y > 500 && !body.classList.contains("menu-open")) hdr.classList.add("is-hidden");
+    else if (y < lastY - 6 || y < 500) hdr.classList.remove("is-hidden");
+    lastY = y;
+  };
+  let seenY = -1; const tick = () => { if (scrollY !== seenY) { seenY = scrollY; onScroll(); } requestAnimationFrame(tick); }; tick();
+
+  /* ---------- Mobile menu ---------- */
+  const burger = $(".burger"), menu = $("#menu");
+  const closeMenu = () => { body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false"); menu.setAttribute("aria-hidden", "true"); lenis && lenis.start(); };
+  burger.addEventListener("click", () => {
+    if (body.classList.contains("menu-open")) return closeMenu();
+    body.classList.add("menu-open"); burger.setAttribute("aria-expanded", "true"); menu.setAttribute("aria-hidden", "false"); lenis && lenis.stop();
+  });
+  $$("a", menu).forEach((a) => a.addEventListener("click", closeMenu));
+
+  /* ---------- Contact drawer ---------- */
+  const drawer = $("[data-drawer]");
+  const openDrawer = () => { closeMenu(); drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden", "false"); lenis && lenis.stop(); setTimeout(() => $(".drawer__close", drawer).focus(), 50); };
+  const closeDrawer = () => { if (!drawer.classList.contains("is-open")) return; drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true"); lenis && lenis.start(); };
+  $$("[data-drawer-open]").forEach((b) => b.addEventListener("click", openDrawer));
+  $$("[data-drawer-close]", drawer).forEach((b) => b.addEventListener("click", closeDrawer));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMenu(); closeDrawer(); closeLb(); } });
+
+  /* ---------- Back + language ---------- */
+  $$("[data-back]").forEach((a) => a.addEventListener("click", (e) => {
+    let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) { same = false; }
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  }));
+  $$("[data-lang]").forEach((a) => { if (location.search) a.href = a.getAttribute("href") + location.search; });
+
+  /* ---------- Remember the chosen path (design / foto) ---------- */
+  if (body.dataset.page === "tjenester") store.set("ee-path", body.dataset.theme === "foto" ? "foto" : "design");
+  const path = () => params.get("spor") || store.get("ee-path") || "";
+
+  /* ---------- Hero: sliding images ---------- */
+  const hero = $("[data-hero]");
+  if (hero) {
+    const slides = $$(".hero__slide", hero), cap = $("[data-hero-cap]", hero), bars = $("[data-hero-bars]", hero);
+    const DUR = 5000; let set = "all", i = -1, timer = 0;
+    const pool = () => slides.filter((s) => set === "all" || s.dataset.set === set);
+    const show = (k) => {
+      const list = pool(); i = (k + list.length) % list.length;
+      const prev = slides.find((s) => s.classList.contains("is-on"));
+      slides.forEach((s) => s.classList.remove("is-on", "is-prev"));
+      if (prev && prev !== list[i]) prev.classList.add("is-prev");
+      list[i].classList.add("is-on");
+      cap.textContent = list[i].dataset.name;
+      bars.innerHTML = list.map((_, j) => `<i class="${j < i ? "is-done" : j === i ? "is-on" : ""}" style="--dur:${DUR}ms"></i>`).join("");
+    };
+    const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(i + 1), DUR); };
+    $$("[data-hero-set]", hero).forEach((a) => {
+      const on = () => { if (set === a.dataset.heroSet) return; set = a.dataset.heroSet; show(0); play(); };
+      a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+      a.addEventListener("click", () => store.set("ee-path", a.dataset.heroSet));
+    });
+    $(".hero__btns", hero).addEventListener("mouseleave", () => { set = "all"; play(); });
+    show(0); play();
+    document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(timer) : play()));
+  }
+
+  /* ---------- Rotating word (fast) ---------- */
+  $$("[data-swap]").forEach((w) => {
+    const items = $$(":scope > span", w); let k = 0;
+    items[0].classList.add("is-on");
+    if (!reduced) setInterval(() => {
+      const n = (k + 1) % items.length;
+      items.forEach((s, j) => { s.classList.toggle("is-on", j === n); s.classList.toggle("is-up", j === k); });
+      k = n;
+    }, 1700);
+  });
+
+  /* ---------- What I do: hover / click a service ---------- */
+  $$("[data-wid]").forEach((w) => {
+    const media = $("[data-wid-media]", w);
+    const setImg = (src) => {
+      let img = $$("img", media).find((x) => x.getAttribute("src") === U(src) || x.dataset.src === src);
+      if (!img) { img = document.createElement("img"); img.src = U(src); img.dataset.src = src; img.alt = ""; media.appendChild(img); }
+      $$("img", media).forEach((x) => x.classList.toggle("is-on", x === img));
+    };
+    const select = (row) => {
+      const list = row.parentElement;
+      $$(".wid__row", list).forEach((r) => { r.classList.toggle("is-on", r === row); $(".wid__btn", r).setAttribute("aria-expanded", String(r === row)); });
+      setImg(row.dataset.img);
+    };
+    $$(".wid__row", w).forEach((r) => {
+      $(".wid__btn", r).addEventListener("click", () => select(r));
+      if (fine) r.addEventListener("mouseenter", () => select(r));
+    });
+    $$("[data-wid-grp]", w).forEach((b) => b.addEventListener("click", () => {
+      $$("[data-wid-grp]", w).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $$(".wid__list", w).forEach((l) => { l.hidden = l.dataset.grp !== b.dataset.widGrp; });
+      const l = $(`.wid__list[data-grp='${b.dataset.widGrp}']`, w); select($(".wid__row", l));
+    }));
+    const k = params.get("kunde"); const kb = k && $(`[data-wid-grp='${k}']`, w); if (kb) kb.click();
+  });
+
+  /* ---------- Sliding segmented control ---------- */
+  const seg = (scope) => $$(".seg3", scope).forEach((g) => {
+    const a = $("[aria-pressed='true']", g), pill = $(".seg3__pill", g);
+    if (a && pill) { pill.style.width = a.offsetWidth + "px"; pill.style.transform = `translateX(${a.offsetLeft}px)`; }
+  });
+  addEventListener("resize", () => seg(document));
+
+  /* ---------- Project cards ---------- */
+  const realSiblings = (p) => P.filter((q) => q.client === p.client && q.slug !== p.slug && q.cat !== p.cat);
+  const services = (p) => [p, ...realSiblings(p)].map((q) => L(q, "cat")).filter((v, i, a) => a.indexOf(v) === i);
+  const card = (p) => {
+    const second = p.images[1] ? `<img src="${U(p.images[1].s)}" alt="" loading="lazy" decoding="async">` : "";
+    return `<a class="wcard" href="prosjekt.html?p=${p.slug}" data-world="${p.world}" data-kunde="${p.kunde}" data-reveal>
+      <div class="wcard__img"><span class="wcard__badge">${worldName(p.world)}</span><img src="${U(p.images[0].s)}" alt="${esc(L(p, "title"))}" loading="lazy" decoding="async">${second}<span class="wcard__go"><span class="arw arw--up"></span></span></div>
+      <span class="wcard__name">${esc(L(p, "title"))}</span><span class="wcard__svc">${services(p).map(esc).join(" · ")}</span></a>`;
+  };
+  $$("[data-wg]").forEach((box) => {
+    const track = $("[data-track]", box), count = $("[data-count]", box);
+    const limit = +box.dataset.limit || 0, step = +box.dataset.step || 0;
+    let world = box.dataset.world || "", kunde = "", shown = step;
+    const picks = {};
+    (box.dataset.pick || "").split(";").filter(Boolean).forEach((x) => { const [w, s] = x.split(":"); picks[w] = s.split(","); });
+    if (box.hasAttribute("data-all")) { world = params.get("spor") || ""; kunde = params.get("kunde") || ""; }
+    if (box.hasAttribute("data-world-from-path")) world = path();
+    let exclude = "";
+    if (box.hasAttribute("data-related")) { const p = bySlug(params.get("p")) || P[0]; world = p.world; exclude = p.slug; }
+    const all = $("[data-rel-all]", box); if (all && world) all.href = `arbeid.html?spor=${world}`;
+    let moreBtn = null;
+    if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill pill--lg more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { shown += step; render(); }); }
+    function render() {
+      let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => (!world || p.world === world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
+      if (limit) list = list.slice(0, limit);
+      const total = list.length;
+      if (step) list = list.slice(0, shown);
+      track.innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
+      if (count) count.textContent = `${T("Viser", "Showing")} ${list.length} ${T("av", "of")} ${total} ${T("prosjekter", "projects")}`;
+      if (moreBtn) { moreBtn.hidden = shown >= total; moreBtn.textContent = `${T("Vis flere", "Show more")} (${total - list.length})`; }
+      $$("[data-w]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
+      $$("[data-k]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kunde)));
+      $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => (!w || p.world === w) && (!kunde || p.kunde === kunde)).length; });
+      seg(box);
+      reveal(track);
+    }
+    const sync = () => { if (!box.hasAttribute("data-all")) return; const url = new URL(location.href); world ? url.searchParams.set("spor", world) : url.searchParams.delete("spor"); kunde ? url.searchParams.set("kunde", kunde) : url.searchParams.delete("kunde"); history.replaceState(null, "", url); };
+    $$("[data-w]", box).forEach((b) => b.addEventListener("click", () => { world = b.dataset.w; shown = step; render(); sync(); }));
+    $$("[data-k]", box).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.k; shown = step; render(); sync(); }));
+    render();
+  });
+
+  /* ---------- Image marquee in service heroes ---------- */
+  $$("[data-imq]").forEach((m) => {
+    const list = P.filter((p) => p.world === m.dataset.imq).slice(0, 12);
+    const html = list.map((p) => `<a href="prosjekt.html?p=${p.slug}" tabindex="-1"><img src="${U(p.images[0].s)}" alt="" loading="lazy"></a>`).join("");
+    $(".imq__row", m).innerHTML = html + html;
+  });
+
+  /* ---------- Testimonials ---------- */
+  $$("[data-slider]").forEach((sl) => {
+    const track = $("[data-track]", sl), dots = $("[data-dots]", sl), items = Array.from(track.children);
+    dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="${T("Omtale", "Review")} ${j + 1}"></button>`).join("");
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (n) => track.scrollTo({ left: ((n + items.length) % items.length) * track.clientWidth, behavior: "smooth" });
+    const sync = () => $$("button", dots).forEach((b, j) => b.classList.toggle("is-on", j === cur()));
+    $$("button", dots).forEach((b, j) => b.addEventListener("click", () => go(j)));
+    $("[data-prev]", sl).addEventListener("click", () => go(cur() - 1));
+    $("[data-next]", sl).addEventListener("click", () => go(cur() + 1));
+    track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    let t = 0; const auto = () => { clearInterval(t); if (!reduced) t = setInterval(() => go(cur() + 1), 7000); };
+    sl.addEventListener("mouseenter", () => clearInterval(t)); sl.addEventListener("mouseleave", auto);
+    sync(); auto();
+  });
+
+  /* ---------- Pricing toggles ---------- */
+  $$("[data-pricing]").forEach((pr) => {
+    let type = params.get("spor") === "design" ? "design" : (params.get("spor") === "foto" ? "foto" : (path() || "foto"));
+    let kunde = params.get("kunde") === "privat" ? "privat" : "bedrift";
+    const apply = () => {
+      $$("[data-type]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
+      $$("[data-kunde]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kunde === kunde)));
+      $$("[data-panel]", pr).forEach((p) => { p.hidden = p.dataset.panel !== `${type}-${kunde}`; });
+      reveal(pr);
+    };
+    $$("[data-type]", pr).forEach((b) => b.addEventListener("click", () => { type = b.dataset.type; apply(); }));
+    $$("[data-kunde]", pr).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.kunde; apply(); }));
+    apply();
+  });
+
+  /* ---------- FAQ ---------- */
+  $$("[data-faq]").forEach((f) => f.addEventListener("click", (e) => {
+    const q = e.target.closest(".faq__q"); if (!q) return;
+    const it = q.parentElement, open = !it.classList.contains("is-open");
+    $$(".faq__item", f).forEach((x) => { x.classList.remove("is-open"); $(".faq__q", x).setAttribute("aria-expanded", "false"); });
+    if (open) { it.classList.add("is-open"); q.setAttribute("aria-expanded", "true"); }
+  }));
+
+  /* ---------- About: show the chosen path; tabs only if none chosen ---------- */
+  $$("[data-bio]").forEach((w) => {
+    const tabs = $("[data-bio-tabs]", w), btns = $$("[data-v]", tabs), line = $("[data-bio-line]");
+    const select = (v) => {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+      $$("[data-bio-v]").forEach((el) => { el.hidden = el.dataset.bioV !== v; });
+      if (line) line.textContent = v === "design" ? T("En god identitet handler om mer enn en logo. Den skal vise hvem du er, overalt.", "A good identity is about more than a logo. It should show who you are, everywhere.") : T("Et godt portrett handler om mer enn et fint smil. Det skal formidle personlighet, profesjonalitet og skape tillit.", "A good portrait is about more than a nice smile. It should show personality and professionalism and build trust.");
+    };
+    btns.forEach((b) => b.addEventListener("click", () => select(b.dataset.v)));
+    const p = path();
+    if (p) select(p); else { tabs.hidden = false; select("foto"); }
+  });
+
+  /* ---------- Lightbox ---------- */
+  let lbList = [], lbI = 0;
+  const lb = $("[data-lb]");
+  const openLb = (i) => { lbI = i; $("img", lb).src = lbList[i]; $("[data-lb-count]", lb).textContent = `${i + 1} / ${lbList.length}`; lb.classList.add("is-on"); lb.setAttribute("aria-hidden", "false"); lenis && lenis.stop(); $("[data-lb-close]", lb).focus(); };
+  function closeLb() { if (!lb || !lb.classList.contains("is-on")) return; lb.classList.remove("is-on"); lb.setAttribute("aria-hidden", "true"); lenis && lenis.start(); }
+  if (lb) {
+    $("[data-lb-close]", lb).addEventListener("click", closeLb);
+    $("[data-lb-prev]", lb).addEventListener("click", () => openLb((lbI - 1 + lbList.length) % lbList.length));
+    $("[data-lb-next]", lb).addEventListener("click", () => openLb((lbI + 1) % lbList.length));
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    addEventListener("keydown", (e) => { if (!lb.classList.contains("is-on")) return; if (e.key === "ArrowRight") openLb((lbI + 1) % lbList.length); if (e.key === "ArrowLeft") openLb((lbI - 1 + lbList.length) % lbList.length); });
+  }
+
+  /* ---------- Project page ---------- */
+  const pj = $("[data-proj]");
+  if (pj) {
+    const p = bySlug(params.get("p")) || P[0];
+    const sib = realSiblings(p);
+    document.title = `${L(p, "title")} | EE Studio`;
+    $$("[data-crumb-cur]").forEach((el) => { el.textContent = L(p, "title"); });
+    body.dataset.theme = p.world === "foto" ? "foto" : "design";
+    const set = (k, v) => $$(`[data-p='${k}']`, pj).forEach((el) => { el.innerHTML = v; });
+    set("title", esc(L(p, "title"))); set("desc", esc(L(p, "desc"))); set("client", esc(L(p, "client")));
+    set("world", worldName(p.world)); set("services", services(p).map(esc).join(", "));
+    const long = L(p, "long");
+    if (long) { set("long", esc(long)); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); }); }
+    $("[data-p-cta]", pj).href = `kontakt.html?tema=${p.world}`;
+    const groups = [p, ...sib].map((q) => ({ cat: L(q, "cat"), world: q.world, imgs: q.images }));
+    const imgs = groups.flatMap((g) => g.imgs.map((im) => ({ ...im, cat: g.cat })));
+    const media = $("[data-p-media]", pj), count = $("[data-p-count]", pj);
+    const portraits = p.cat === "Portrett";
+    if (portraits) {
+      const n = 3, cards = Array.from({ length: n }, () => []);
+      imgs.forEach((im, i) => cards[i % n].push(im));
+      media.innerHTML = `<div class="orch">${cards.map((c) => `<div class="orch__card">${c.map((im, j) => `<img src="${U(im.src)}" alt="" class="${j === 0 ? "is-on" : ""}" loading="lazy">`).join("")}<span class="orch__dots">${c.map((_, j) => `<i class="${j === 0 ? "is-on" : ""}"></i>`).join("")}</span></div>`).join("")}<p class="orch__hint">${T("Beveg musen over et portrett for å se flere.", "Move your mouse over a portrait to see more.")}</p></div>`;
+      $$(".orch__card", media).forEach((c) => {
+        const ims = $$("img", c), ds = $$("i", c);
+        const showI = (k) => { ims.forEach((x, j) => x.classList.toggle("is-on", j === k)); ds.forEach((x, j) => x.classList.toggle("is-on", j === k)); };
+        c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); showI(Math.min(ims.length - 1, Math.floor((e.clientX - r.left) / r.width * ims.length))); });
+        let k = 0; c.addEventListener("click", () => { k = (k + 1) % ims.length; showI(k); });
+      });
+      count.innerHTML = `<b>${pad(imgs.length)}</b> ${T("portretter", "portraits")}`;
+    } else {
+      media.classList.toggle("is-masonry", p.world === "foto");
+      media.innerHTML = imgs.map((im, i) => `<figure data-cat="${esc(im.cat)}" data-i="${i}"><img src="${U(im.src)}" width="${im.w}" height="${im.h}" alt="${esc(L(p, "title"))}, ${T("bilde", "image")} ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""} decoding="async"></figure>`).join("");
+      const visible = () => $$("figure:not(.is-out)", media);
+      const total = () => visible().length;
+      const vio = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { const v = visible(); count.innerHTML = `<b>${pad(v.indexOf(en.target) + 1)}</b> / ${pad(total())}`; } }), { rootMargin: "-40% 0px -40% 0px" });
+      $$("figure", media).forEach((f) => vio.observe(f));
+      count.innerHTML = `<b>01</b> / ${pad(total())}`;
+      media.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (!f) return; const v = visible(); lbList = v.map((x) => $("img", x).src); openLb(v.indexOf(f)); });
+      const svc = $("[data-p-svc]", pj), cats = groups.map((g) => g.cat);
+      if (cats.length > 1) {
+        svc.innerHTML = [`<button type="button" data-c="" aria-pressed="true">${T("Alt", "All")}</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`)).join("");
+        svc.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-c]"); if (!b) return;
+          $$("button", svc).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          $$("figure", media).forEach((f) => f.classList.toggle("is-out", !!b.dataset.c && f.dataset.cat !== b.dataset.c));
+          count.innerHTML = `<b>01</b> / ${pad(total())}`;
+          scrollToEl(media);
+        });
+      } else {
+        svc.innerHTML = `<button type="button" aria-pressed="true" tabindex="-1">${esc(cats[0])}</button>`;
+      }
+    }
+  }
+
+  /* ---------- Blog: listing + single post ---------- */
+  const POSTS = (window.EE_POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const PL = (v) => (EN ? v[1] : v[0]);
+  const accent = (t) => esc(t).replace(/\*(.+?)\*/g, '<span class="s">$1</span>');
+  const plain = (t) => t.replace(/\*/g, "");
+  const CATS = { foto: ["Foto", "Photo"], design: ["Design", "Design"], tips: ["Tips og råd", "Tips"] };
+  const fdate = (d) => new Date(d + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "nb-NO", { day: "numeric", month: "short", year: "numeric" });
+  const mins = (p) => Math.max(2, Math.round(p.body.reduce((n, b) => n + PL(b.p || b.h || b.q).split(/\s+/).length, 0) / 200));
+  const meta = (p) => `${PL(CATS[p.cat])} · ${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}`;
+  const pimg = (p, i, small) => U(`assets/work/${p.img}-${i}${small ? "-s" : ""}.webp`);
+  const postCard = (p) => `<a class="wcard post" href="innlegg.html?p=${p.slug}" data-reveal>
+      <div class="wcard__img"><span class="wcard__badge">${PL(CATS[p.cat])}</span><img src="${pimg(p, 1, 1)}" alt="" loading="lazy" decoding="async"><img src="${pimg(p, 2, 1)}" alt="" loading="lazy" decoding="async"><span class="wcard__go"><span class="arw arw--up"></span></span></div>
+      <small class="post__meta">${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}</small>
+      <span class="wcard__name">${esc(plain(PL(p.title)))}</span>
+      <span class="post__ex">${esc(PL(p.lead))}</span></a>`;
+
+  $$("[data-blog]").forEach((box) => {
+    const feat = $("[data-feat]", box), track = $("[data-track]", box);
+    let cat = params.get("kategori") || "";
+    const f = POSTS[0];
+    if (f && feat) {
+      feat.href = `innlegg.html?p=${f.slug}`;
+      feat.innerHTML = `<div class="feat__img"><img src="${pimg(f, 1)}" alt="" fetchpriority="high"></div>
+        <div class="feat__body"><p class="eyebrow">${T("Siste innlegg", "Latest post")}</p><small class="post__meta">${meta(f)}</small>
+        <h2 class="h-lg">${accent(PL(f.title))}</h2><p class="body">${esc(PL(f.lead))}</p>
+        <span class="textlink">${T("Les innlegget", "Read the post")} <span class="circ"><span class="arw"></span></span></span></div>`;
+    }
+    const render = () => {
+      const list = POSTS.filter((p) => p !== f || cat).filter((p) => !cat || p.cat === cat);
+      track.innerHTML = list.length ? list.map(postCard).join("") : `<p class="empty">${T("Ingen innlegg her ennå.", "No posts here yet.")}</p>`;
+      $$("[data-bc]", box).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.bc === cat)); $("i", b).textContent = POSTS.filter((p) => !b.dataset.bc || p.cat === b.dataset.bc).length; });
+      if (feat) feat.hidden = !!cat;
+      reveal(box);
+    };
+    $$("[data-bc]", box).forEach((b) => b.addEventListener("click", () => {
+      cat = b.dataset.bc; render();
+      const url = new URL(location.href); cat ? url.searchParams.set("kategori", cat) : url.searchParams.delete("kategori"); history.replaceState(null, "", url);
+    }));
+    render();
+  });
+
+  const art = $("[data-post]");
+  if (art && POSTS.length) {
+    const i = Math.max(0, POSTS.findIndex((p) => p.slug === params.get("p")));
+    const p = POSTS[i];
+    document.title = `${plain(PL(p.title))} | EE Studio`;
+    $$("[data-crumb-cur]").forEach((el) => { el.textContent = plain(PL(p.title)); });
+    $("[data-post-meta]", art).textContent = meta(p);
+    $("[data-post-title]", art).innerHTML = accent(PL(p.title));
+    $("[data-post-lead]", art).textContent = PL(p.lead);
+    $("[data-post-gallery]", art).innerHTML = Array.from({ length: p.n }, (_, k) => `<figure><img src="${pimg(p, k + 1)}" alt="${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k + 1}" ${k > 1 ? 'loading="lazy"' : ""}></figure>`).join("");
+    $("[data-post-body]", art).innerHTML = p.body.map((b) => b.h ? `<h2>${esc(PL(b.h))}</h2>` : b.q ? `<blockquote>${esc(PL(b.q))}</blockquote>` : `<p>${esc(PL(b.p))}</p>`).join("");
+    const prev = POSTS[i + 1], next = POSTS[i - 1];
+    $("[data-post-nav]", art).innerHTML =
+      (prev ? `<a class="pnav__a" href="innlegg.html?p=${prev.slug}"><small><span class="arw arw--back"></span> ${T("Forrige innlegg", "Previous post")}</small><b>${esc(plain(PL(prev.title)))}</b></a>` : "<span></span>") +
+      (next ? `<a class="pnav__a pnav__a--next" href="innlegg.html?p=${next.slug}"><small>${T("Neste innlegg", "Next post")} <span class="arw"></span></small><b>${esc(plain(PL(next.title)))}</b></a>` : "<span></span>");
+    const rel = POSTS.filter((q) => q !== p).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 3);
+    $("[data-post-related]").innerHTML = rel.map(postCard).join("");
+    $("[data-post-gallery]", art).addEventListener("click", (e) => { const fig = e.target.closest("figure"); if (!fig) return; const figs = $$("figure", e.currentTarget); lbList = figs.map((x) => $("img", x).src); openLb(figs.indexOf(fig)); });
+    reveal(document);
+  }
+
+  /* ---------- Blog gallery arrows ---------- */
+  $$("[data-bgal]").forEach((g) => {
+    const t = $("[data-track]", g), step = () => Math.max(300, t.clientWidth * 0.6);
+    $("[data-prev]", g).addEventListener("click", () => t.scrollBy({ left: -step(), behavior: "smooth" }));
+    $("[data-next]", g).addEventListener("click", () => t.scrollBy({ left: step(), behavior: "smooth" }));
+  });
+
+  /* ---------- Forms (prototype: no backend yet) ---------- */
+  $$("form[data-form]").forEach((f) => {
+    const tm = params.get("tema"); if (tm) { const r = $(`input[name='tema'][value='${tm}']`, f); if (r) r.checked = true; }
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const nm = ((f.elements.navn && f.elements.navn.value) || "").trim().split(" ")[0];
+      $$("[data-thanks]", f).forEach((el) => { el.textContent = nm ? `, ${nm}` : ""; });
+      f.classList.add("is-sent"); $(".form__ok", f).focus();
+    });
+  });
+
+  reveal();
+  $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();

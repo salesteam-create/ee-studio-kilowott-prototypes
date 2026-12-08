@@ -1,0 +1,52 @@
+<a class="skip" href="#main">[[Hopp til innhold||Skip to content]]</a>
+
+<header class="hdr">
+  <div class="hdr__bar">
+    <div class="hdr__start">
+      <a class="hdr__logo" href="index.html" aria-label="[[EE Studio, forsiden||EE Studio, home]]"><span class="wordmark" aria-hidden="true"></span></a>
+      <a class="back" href="{{back_href}}" data-back><span class="arw arw--back" aria-hidden="true"></span>[[Tilbake||Back]]</a>
+    </div>
+    <nav class="nav" aria-label="[[Hovedmeny||Main menu]]">
+      <div class="nav__item" data-nav="arbeid"><a href="arbeid.html">[[Arbeid||Work]]</a>
+        <div class="nav__sub"><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">[[Foto||Photo]]</a></div></div>
+      <div class="nav__item" data-nav="tjenester"><a href="design.html">[[Tjenester||Services]]</a>
+        <div class="nav__sub"><a href="design.html">Design</a><a href="foto.html">[[Foto||Photo]]</a></div></div>
+      <div class="nav__item" data-nav="om"><a href="om-meg.html">[[Om meg||About]]</a></div>
+      <div class="nav__item" data-nav="blogg"><a href="blogg.html">[[Blogg||Blog]]</a></div>
+      <div class="nav__item" data-nav="priser"><a href="priser.html">[[Priser||Prices]]</a></div>
+    </nav>
+    <div class="hdr__end">
+      <a class="lang" href="{{lang_href}}" data-lang hreflang="[[en||nb]]" aria-label="[[Switch to English||Bytt til norsk]]"><span class="[[is-on||]]">NO</span><span class="[[||is-on]]">EN</span></a>
+      <button class="pill pill--korall hdr__cta" type="button" data-drawer-open>[[Ta kontakt||Get in touch]]</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="[[Åpne meny||Open menu]]"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="[[Meny||Menu]]">
+    <a href="arbeid.html">[[Arbeid||Work]]</a>
+    <small><a href="arbeid.html?spor=design">Design</a><a href="arbeid.html?spor=foto">[[Foto||Photo]]</a></small>
+    <a href="design.html">[[Tjenester||Services]]</a>
+    <small><a href="design.html">Design</a><a href="foto.html">[[Foto||Photo]]</a></small>
+    <a href="om-meg.html">[[Om meg||About]]</a>
+    <a href="blogg.html">[[Blogg||Blog]]</a>
+    <a href="priser.html">[[Priser||Prices]]</a>
+  </nav>
+  <div style="display:grid;gap:1rem">
+    <a class="menu__card" href="kontakt.html"><img src="assets/img/elisabet.webp" alt=""><span><b>[[Book en prat med meg||Book a chat with me]]</b>[[Uforpliktende, 15–20 minutter||No obligation, 15–20 minutes]] →</span></a>
+    <a class="lang" href="{{lang_href}}" data-lang style="justify-self:start"><span class="[[is-on||]]">NO</span><span class="[[||is-on]]">EN</span></a>
+  </div>
+</div>
+
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__shade" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-label="[[Ta kontakt||Get in touch]]">
+    <button class="circ drawer__close" type="button" data-drawer-close aria-label="[[Lukk||Close]]"><span class="lb__x">×</span></button>
+    <figure class="drawer__img"><img src="assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    <h2 class="h-lg">[[La oss ta en <span class="s">prat</span>||Let's have a <span class="s">chat</span>]]</h2>
+    <p style="color:rgba(249,242,234,.8)">[[Fortell kort hva du trenger, så tar vi en uforpliktende prat om hvordan jeg kan hjelpe deg.||Tell me briefly what you need, and we'll have a no-obligation chat about how I can help.]]</p>
+    <div class="drawer__links"><a href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a><a href="tel:+4748117215">+47 48 11 72 15</a></div>
+    <a class="pill pill--korall pill--lg" href="kontakt.html">[[Book en prat||Book a chat]] <span class="arw" aria-hidden="true"></span></a>
+  </aside>
+</div>

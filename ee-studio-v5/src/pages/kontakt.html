@@ -1,0 +1,45 @@
+<!-- key: kontakt | tone: aprikos | title: Ta kontakt~Get in touch | desc: Ta kontakt med EE Studio for design og fotografi.~Get in touch with EE Studio for design and photography. -->
+
+<section class="panel panel--tone is-light" style="padding-top:calc(var(--header) + 60px)">
+  <div class="wrap contact">
+    <div class="contact__info">
+      <p class="eyebrow">[[Ta kontakt||Get in touch]]</p>
+      <h1 class="h-xxl">[[La oss ta<br>en <span class="s">prat</span>||Let's have<br>a <span class="s">chat</span>]]</h1>
+      <p class="body">[[Fortell kort hva du trenger, så svarer jeg innen to virkedager. Uforpliktende, selvsagt.||Tell me briefly what you need and I'll reply within two working days. No obligation, of course.]]</p>
+      <a class="big" href="mailto:elisabet@eestudio.no">elisabet@eestudio.no</a>
+      <a class="big" href="tel:+4748117215">+47 48 11 72 15</a>
+      <figure class="contact__img"><img src="assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
+    </div>
+    <form class="form" data-form novalidate>
+      <fieldset class="form__group"><legend class="form__label">[[Hva gjelder det?||What is it about?]]</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="tema" value="design"><span>Design</span></label>
+          <label class="choice"><input type="radio" name="tema" value="foto"><span>[[Foto||Photo]]</span></label>
+          <label class="choice"><input type="radio" name="tema" value="begge" checked><span>[[Begge deler||Both]]</span></label>
+        </div></fieldset>
+      <fieldset class="form__group"><legend class="form__label">[[Jeg er||I am]]</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kunde" value="bedrift" checked><span>[[Bedrift||Business]]</span></label>
+          <label class="choice"><input type="radio" name="kunde" value="privat"><span>[[Privatperson||Private]]</span></label>
+        </div></fieldset>
+      <div class="row2">
+        <div class="field"><label for="navn">[[Navn||Name]] *</label><input id="navn" name="navn" required autocomplete="name"></div>
+        <div class="field"><label for="epost">[[E-post||Email]] *</label><input id="epost" name="epost" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="tlf">[[Telefon||Phone]]</label><input id="tlf" name="tlf" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="firma">[[Bedrift||Company]]</label><input id="firma" name="firma" autocomplete="organization"></div>
+      </div>
+      <fieldset class="form__group"><legend class="form__label">[[Omtrentlig budsjett||Rough budget]]</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="budsjett" value="u10"><span>[[Under 10 000||Under 10,000]]</span></label>
+          <label class="choice"><input type="radio" name="budsjett" value="10-30"><span>10–30 000</span></label>
+          <label class="choice"><input type="radio" name="budsjett" value="30+"><span>30 000+</span></label>
+          <label class="choice"><input type="radio" name="budsjett" value="?" checked><span>[[Vet ikke ennå||Not sure yet]]</span></label>
+        </div></fieldset>
+      <div class="field"><label for="melding">[[Fortell kort om prosjektet||Tell me about the project]] *</label><textarea id="melding" name="melding" required></textarea></div>
+      <button class="pill pill--korall" type="submit">[[Send melding||Send message]] <span class="arw" aria-hidden="true"></span></button>
+      <div class="form__ok" role="status" tabindex="-1"><div class="orn" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="h-lg">[[Takk<span data-thanks></span>!||Thank you<span data-thanks></span>!]]</p><p>[[Jeg svarer innen to virkedager.||I'll reply within two working days.]]</p></div>
+    </form>
+  </div>
+</section>
