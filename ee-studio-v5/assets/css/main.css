@@ -931,3 +931,24 @@ html { font-size: 16px; }
 .hero__copy .h-xxl { line-height: 1.1; }
 .hero__side p { font-family: var(--f-text); font-weight: 300; font-size: clamp(1.25rem, 1.7vw, 1.8rem); line-height: 1.3; max-width: 20ch; }
 .hero__copy .h-xxl { line-height: 1.2; }
+
+/* Balance: gentler fluid scale on large screens */
+@media (min-width: 1440px) { html { font-size: clamp(16px, calc(.25vw + 12.4px), 18.5px); } }
+.h-xxl { font-size: clamp(2.6rem, 5.4vw, 6rem); }
+.h-xl { font-size: clamp(2.1rem, 3.6vw, 4rem); }
+.h-lg { font-size: clamp(1.7rem, 2.6vw, 2.8rem); }
+.shero .h-xxl { font-size: clamp(2.6rem, 5vw, 5.6rem); }
+.wid__t { font-size: clamp(1.6rem, 2.7vw, 2.9rem); }
+.wid__n { font-size: clamp(1.6rem, 2.4vw, 2.6rem); }
+.svx__card h4 { font-size: clamp(1.35rem, 1.7vw, 1.8rem); }
+.quote blockquote { font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
+
+/* Hero: full-width grid aligned with the logo; CTAs on the far right */
+.hero__grid.wrap { max-width: none; padding-inline: var(--pad); }
+.hero__meta { left: var(--pad); right: var(--pad); }
+.hero__copy .h-xxl { font-size: clamp(2.6rem, 5vw, 5.4rem); max-width: 14ch; }
+.hero__side { justify-self: end; justify-items: end; text-align: right; }
+.hero__side p { max-width: 18ch; font-size: clamp(1.15rem, 1.4vw, 1.5rem); }
+.hero__btns { justify-content: flex-end; }
+.hero__btns .pill--lg { height: clamp(3.4rem, 3.8vw, 4rem); font-size: clamp(1.2rem, 1.4vw, 1.45rem); }
+@media (max-width: 900px) { .hero__side { justify-self: start; justify-items: start; text-align: left; } .hero__btns { justify-content: flex-start; } }
