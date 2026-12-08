@@ -1051,3 +1051,14 @@ html { font-size: 16px; }
 [data-page="priser"] .ftr { margin-top: var(--g); }
 .ap__name { line-height: 1.04; max-width: 12ch; }
 .aphead .h-xxl { line-height: 1.12; }
+
+/* Home services: diagonal container with two-tone logo on the edge */
+.diag--two .diag__orn span:nth-child(-n+2) { background: var(--aprikos); }
+.diag--two .diag__orn span:nth-child(n+3) { background: var(--brun); }
+.diag--two { padding-bottom: clamp(90px, 9vw, 150px); }
+/* Rotating word: taller window and longer travel so outgoing/incoming words never overlap */
+.stmt__h .swap { height: 1.45em; }
+.stmt__h .swap > span { top: .1em; transform: translateY(-140%); opacity: 0; transition: transform .7s var(--ease), opacity .3s; }
+.stmt__h .swap > span.is-on { transform: none; opacity: 1; }
+.stmt__h .swap > span.is-up { transform: translateY(140%); opacity: 0; transition: transform .7s var(--ease), opacity .2s; }
+.diag--two { padding-bottom: clamp(40px, 4vw, 70px); }
