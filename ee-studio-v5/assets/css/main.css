@@ -1231,3 +1231,5 @@ html { font-size: 16px; }
 .is-dark .rcard__sub, [data-theme="foto"] .rcard__sub { color: color-mix(in srgb, var(--krem) 70%, transparent); }
 .curious .rcard__tile { background: color-mix(in srgb, var(--krem) 55%, transparent); }
 [data-theme="foto"] .rcard__tile { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
+/* Card title roll on pink/coral backgrounds: dark instead of coral */
+.panel--fersken .roll::after, .panel--korall .roll::after, .curious .roll::after { color: var(--brun); }
