@@ -912,3 +912,22 @@ html { font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .testi__track > .quote { transition: none; filter: none; transform: none; } }
 .testi__track > .quote { align-self: center; }
 .quote .stars { order: -1; flex-basis: 100%; text-align: center; margin: 0 0 .3rem; }
+
+/* Home hero, Stodio-style: headline left, path choice bottom-right, meta row */
+.hero { align-items: end; min-height: min(96svh, 980px); padding-bottom: clamp(70px, 8vw, 120px); }
+.hero__slides::after { background: linear-gradient(90deg, rgba(20,15,14,.72) 0%, rgba(20,15,14,.35) 55%, rgba(20,15,14,.2) 100%), linear-gradient(180deg, rgba(20,15,14,.4) 0%, transparent 30%, transparent 60%, rgba(20,15,14,.65) 100%); }
+.hero__grid { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem clamp(28px, 5vw, 90px); align-items: end; color: var(--krem); }
+.hero__copy { display: grid; gap: clamp(1rem, 1.6vw, 1.5rem); justify-items: start; }
+.hero__tag { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .9rem; border-radius: 999px; background: var(--krem); color: var(--brun); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.hero__tag span { width: 8px; height: 8px; border-radius: 2px; background: var(--korall); }
+.hero__copy .h-xxl { max-width: 15ch; font-size: clamp(2.9rem, 6vw, 6.6rem); line-height: 1.02; color: var(--krem); text-align: left; }
+.hero__sub { font-size: clamp(1rem, 1.1vw, 1.15rem); color: rgba(249,242,234,.88); }
+.hero__side { display: grid; gap: 1.2rem; justify-items: start; padding-bottom: .4rem; }
+.hero__side p { font-family: var(--f-head); font-size: clamp(1.5rem, 2.1vw, 2.2rem); line-height: 1.1; }
+.hero__btns { justify-content: flex-start; }
+.hero__meta { font-family: var(--f-text); letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
+.hero__facts { display: flex; gap: clamp(1.4rem, 5vw, 6rem); }
+@media (max-width: 900px) { .hero__grid { grid-template-columns: minmax(0, 1fr); } .hero__facts span:nth-child(n+2) { display: none; } }
+.hero__copy .h-xxl { line-height: 1.1; }
+.hero__side p { font-family: var(--f-text); font-weight: 300; font-size: clamp(1.25rem, 1.7vw, 1.8rem); line-height: 1.3; max-width: 20ch; }
+.hero__copy .h-xxl { line-height: 1.2; }
