@@ -1146,3 +1146,11 @@ html { font-size: 16px; }
 @media (max-width: 760px) { .ahero__mark--split .wm-gap { width: 30%; } .ahero__person { width: 34%; } }
 .ahero__mark--split .wm-ee { width: 21%; } .ahero__mark--split .wm-studio { width: 54%; } .ahero__mark--split .wm-gap { width: 37%; } .ahero__person { left: 38.8%; }
 @media (max-width: 1000px) { .ahero__line { position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding-top: 1.2rem; max-width: none; } .ahero__stage { margin-bottom: 6.5rem; } .ahero { padding-bottom: 1rem; } }
+/* Tighter: words hug the portrait's silhouette without touching */
+.ahero__mark--split { display: block; left: 0; right: 0; }
+.ahero__mark--split .wm-gap { display: none; }
+.ahero__mark--split .wm-ee, .ahero__mark--split .wm-studio { position: absolute; top: 0; }
+.ahero__mark--split .wm-ee { width: 18.6%; right: calc(100% - 31.2%); }
+.ahero__mark--split .wm-studio { width: 48.4%; left: 51%; }
+@media (max-width: 760px) { .ahero__mark--split .wm-ee { right: calc(100% - 31.2%); } }
+.ahero__mark--split .wm-ee { right: calc(100% - 32.4%); } .ahero__mark--split .wm-studio { left: 50.6%; }
