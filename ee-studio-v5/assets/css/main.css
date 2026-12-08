@@ -1163,3 +1163,6 @@ html { font-size: 16px; }
 .textlink .circ { width: 2.2rem; height: 2.2rem; }
 .wid__desc p a.textlink { color: var(--ink); white-space: nowrap; }
 .wid__desc p a.textlink .circ { background: var(--korall); border-color: var(--korall); color: var(--on-korall); }
+/* Text links in brand red (deeper coral on light backgrounds for readability) */
+.textlink, .wid__desc p a.textlink { color: #C9473D; }
+.is-dark .textlink, [data-theme="foto"] .textlink, [data-theme="foto"] .wid__desc p a.textlink { color: var(--korall); }
