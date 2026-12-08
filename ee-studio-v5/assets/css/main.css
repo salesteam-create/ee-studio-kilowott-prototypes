@@ -1134,3 +1134,4 @@ html { font-size: 16px; }
 }
 @media (max-width: 600px) { .pstage__cards { grid-template-columns: minmax(0, 1fr); } .pc { min-height: 220px; } }
 .pc__n { position: static; margin: clamp(18px, 3vh, 36px) 0 auto; align-self: flex-start; font-size: clamp(4.5rem, 7vw, 7.5rem); color: rgba(52,37,38,.16); } .pc__txt { margin-top: 1rem; }
+.pstage__intro { font-size: clamp(1.1rem, 1.3vw, 1.35rem); line-height: 1.5; } .pstage__intro b { color: var(--ink); font-weight: 600; }
