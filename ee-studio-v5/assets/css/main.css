@@ -982,3 +982,14 @@ html { font-size: 16px; }
 .aflow { background: linear-gradient(180deg, #FFFFFF 0%, var(--krem) 20%, var(--stein) 50%, #CDBFAD 80%, #CDBFAD 100%); }
 .diag__orn { translate: -50% 95%; }
 [data-theme="foto"] .shero.diag { background: #221819; }
+
+/* About: no gradient; hero and bio are two distinct cards */
+.aflow, .aflow.diag { background: none !important; margin: 0; overflow: visible; border-radius: 0; }
+.aflow.diag::after { display: none; }
+.aflow > .panel { margin: var(--g) var(--g) 0; border-radius: var(--r); }
+.aflow > .ahero { background: #FFFFFF; padding-bottom: 0; overflow: hidden; }
+.aflow > .abio { position: relative; isolation: isolate; background: var(--stein); padding-top: clamp(56px, 6vw, 100px); margin-bottom: calc(clamp(36px, 5vw, 80px) + clamp(70px, 7vw, 120px)); --diag: clamp(36px, 5vw, 80px); }
+.aflow > .abio::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(-1 * var(--diag)); height: calc(var(--diag) * 3); background: var(--stein); border-radius: var(--r); transform: skewY(-2.4deg); transform-origin: 100% 100%; }
+.aflow > .diag__orn { position: relative; display: block; left: auto; bottom: auto; translate: none; margin: calc(-1 * (clamp(36px, 5vw, 80px) + clamp(70px, 7vw, 120px)) - clamp(46px, 4.4vw, 76px)) auto clamp(70px, 7vw, 110px); z-index: 3; }
+.aflow > .abio.diag::after { background: var(--stein); }
+.aflow > .abio { margin-bottom: calc(var(--diag) + clamp(70px, 7vw, 120px)); }
