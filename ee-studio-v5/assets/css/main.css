@@ -993,3 +993,4 @@ html { font-size: 16px; }
 .aflow > .diag__orn { position: relative; display: block; left: auto; bottom: auto; translate: none; margin: calc(-1 * (clamp(36px, 5vw, 80px) + clamp(70px, 7vw, 120px)) - clamp(46px, 4.4vw, 76px)) auto clamp(70px, 7vw, 110px); z-index: 3; }
 .aflow > .abio.diag::after { background: var(--stein); }
 .aflow > .abio { margin-bottom: calc(var(--diag) + clamp(70px, 7vw, 120px)); }
+.more { display: flex; width: fit-content; margin-inline: auto; height: 3rem; padding: 0 1.5rem; font-size: 1.05rem; }
