@@ -1214,3 +1214,6 @@ html { font-size: 16px; }
   .hero .pill--korall:hover { background: #C9473D; border-color: #C9473D; color: #fff; }
   .hero .pill--outline:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); }
 }
+@media (hover: hover) {
+  .hero .pill--korall:hover, .hero .pill--outline:hover { background: #fff; border-color: #fff; color: var(--brun); }
+}
