@@ -65,15 +65,19 @@ PROC_F = [("Vi blir kjent", "Getting to know you", "Vi starter med en samtale om
           ("Ferdigstilling", "Finishing", "Jeg velger ut og bearbeider fotografiene, slik at du får høyoppløselige bilder klare til å brukes, deles og tas vare på.", "I select and edit the photos, so you get high-resolution images ready to use, share and keep.")]
 
 def proc(steps):
-    rows = "".join(f'<div class="step" style="--i:{i}"><span class="step__n">{i+1:02d}</span><h3 class="step__t">{b(a, c)}</h3><p>{b(d, e)}</p></div>' for i, (a, c, d, e) in enumerate(steps))
-    return f'''<section class="wrap section" aria-label="{b("Arbeidsprosess","Process")}">
-  <div class="proc">
-    <div class="proc__head">
-      <p class="eyebrow">{b("Prosess","Process")}</p>
-      <h2 class="h-xl">{b("Slik er min <span class=\"s\">arbeidsprosess</span>","This is how <span class=\"s\">I work</span>")}</h2>
-      <p class="body">{b("Fire tydelige steg, og én person å forholde seg til hele veien.","Four clear steps, and one person to deal with all the way.")}</p>
+    cards = "".join(
+        f'<article class="pc pc--{i+1}" style="--k:{i}"><p class="pc__top"><b>{i+1:02d}</b>&nbsp;&nbsp;<span>{b(a, c)}</span></p>'
+        f'<span class="pc__n" aria-hidden="true">{i+1:02d}</span><p class="pc__txt">{b(d, e)}</p></article>'
+        for i, (a, c, d, e) in enumerate(steps))
+    return f'''<section class="pstage" data-pstage aria-label="{b("Arbeidsprosess","Process")}">
+  <div class="pstage__pin">
+    <div class="wrap pstage__in">
+      <div class="pstage__head">
+        <div><p class="eyebrow">{b("Prosess","Process")}</p><h2 class="h-xl">{b("Slik er min <span class=\"s\">arbeidsprosess</span>","This is how <span class=\"s\">I work</span>")}</h2></div>
+        <p class="pstage__intro">{b("Fire tydelige steg, og én person å forholde seg til hele veien, fra første samtale til ferdig resultat.","Four clear steps, and one person to deal with all the way, from the first conversation to the finished result.")}</p>
+      </div>
+      <div class="pstage__cards">{cards}</div>
     </div>
-    <div class="proc__list">{rows}</div>
   </div>
 </section>
 '''

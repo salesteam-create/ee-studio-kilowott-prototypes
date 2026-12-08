@@ -1106,3 +1106,31 @@ html { font-size: 16px; }
 @media (max-width: 640px) { .qx .quote figcaption { flex-wrap: wrap; border-radius: 22px; } .qx .quote .stars { flex-basis: 100%; text-align: center; margin: .2rem 0 0; } }
 .clients__in { border-block: 0; }
 @media (max-width: 760px) { .clients__lead { border-bottom: 0; } }
+
+/* ===== Process, Stodio About style: pinned stage, 4 cards rise into a row ===== */
+.pstage { position: relative; height: 300vh; margin: var(--g); }
+.pstage__pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; border-radius: var(--r); background: var(--surface); }
+[data-theme="foto"] .pstage__pin { background: #2A1F20; }
+.pstage__in { width: 100%; display: grid; gap: clamp(28px, 4vw, 60px); padding-top: var(--header); }
+.pstage__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 1.4rem 3rem; align-items: end; }
+.pstage__head .h-xl { margin-top: .8rem; }
+.pstage__intro { color: var(--ink-2); font-size: clamp(1rem, 1.1vw, 1.15rem); line-height: 1.6; }
+.pstage__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); align-items: stretch; }
+.pc { position: relative; display: flex; flex-direction: column; min-height: clamp(300px, 46vh, 460px); padding: clamp(20px, 2vw, 30px); border-radius: var(--r); color: var(--brun); overflow: hidden; will-change: transform; transition: box-shadow .5s var(--ease); }
+.pc--1 { background: var(--salvie); } .pc--2 { background: var(--aprikos); } .pc--3 { background: var(--fersken); } .pc--4 { background: var(--stein); }
+.pc__top { font-size: clamp(1rem, 1.15vw, 1.2rem); font-weight: 600; }
+.pc__top b { font-weight: 600; }
+.pc__top span { color: rgba(52,37,38,.62); }
+.pc__n { position: absolute; right: clamp(14px, 1.4vw, 22px); top: clamp(40px, 5vh, 70px); font-family: var(--f-head); font-size: clamp(5rem, 9vw, 9rem); line-height: .85; color: rgba(52,37,38,.13); pointer-events: none; }
+.pc__txt { margin-top: auto; font-size: clamp(.98rem, 1.05vw, 1.1rem); line-height: 1.55; color: rgba(52,37,38,.85); }
+@media (hover: hover) { .pc:hover { box-shadow: 0 30px 50px -30px rgba(52,37,38,.55); } .pc:hover .pc__n { color: rgba(52,37,38,.24); } }
+@media (max-width: 1000px) {
+  .pstage { height: auto; }
+  .pstage__pin { position: static; height: auto; padding-block: var(--sec); }
+  .pstage__in { padding-top: 0; }
+  .pstage__head { grid-template-columns: minmax(0, 1fr); }
+  .pstage__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc { min-height: 260px; }
+}
+@media (max-width: 600px) { .pstage__cards { grid-template-columns: minmax(0, 1fr); } .pc { min-height: 220px; } }
+.pc__n { position: static; margin: clamp(18px, 3vh, 36px) 0 auto; align-self: flex-start; font-size: clamp(4.5rem, 7vw, 7.5rem); color: rgba(52,37,38,.16); } .pc__txt { margin-top: 1rem; }

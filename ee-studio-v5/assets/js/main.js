@@ -215,6 +215,26 @@
     render();
   });
 
+  /* ---------- Process (Stodio-style): pinned stage, cards rise into place one by one ---------- */
+  $$("[data-pstage]").forEach((st) => {
+    const cards = $$(".pc", st);
+    const wide = matchMedia("(min-width: 1001px)");
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    const run = () => {
+      if (!wide.matches || reduced) { cards.forEach((c) => { c.style.transform = ""; c.style.opacity = ""; }); return; }
+      const r = st.getBoundingClientRect(), range = st.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, range)));
+      cards.forEach((c, k) => {
+        const start = k === 0 ? -1 : (k - 1) / (cards.length - 1) * 0.8;
+        const t = ease(Math.min(1, Math.max(0, (p - start) / (0.8 / (cards.length - 1)))));
+        c.style.transform = `translate3d(0, ${(1 - t) * 75}vh, 0)`;
+        c.style.opacity = String(0.4 + 0.6 * t);
+      });
+    };
+    let seen = -1; const tick = () => { if (scrollY !== seen) { seen = scrollY; run(); } requestAnimationFrame(tick); }; tick();
+    addEventListener("resize", run);
+  });
+
   /* ---------- Rotating framed images (service heroes) ---------- */
   $$("[data-cycle]").forEach((f) => {
     const ims = $$("img", f); let k = 0;
