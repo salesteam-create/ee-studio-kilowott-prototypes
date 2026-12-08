@@ -1233,3 +1233,4 @@ html { font-size: 16px; }
 [data-theme="foto"] .rcard__tile { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
 /* Card title roll on pink/coral backgrounds: dark instead of coral */
 .panel--fersken .roll::after, .panel--korall .roll::after, .curious .roll::after { color: var(--brun); }
+.pj__more .arw--up, [data-roud] .more .arw--up { transform: rotate(-90deg); }

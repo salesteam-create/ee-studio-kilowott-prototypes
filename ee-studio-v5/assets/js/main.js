@@ -372,7 +372,7 @@
     set("world", worldName(p.world)); set("services", services(p).map(esc).join(", "));
     const long = L(p, "long");
     ["oppdrag", "bruk", "sted"].forEach((k) => { const v = L(p, k); $$(`[data-pm='${k}']`, pj).forEach((el) => { el.hidden = !v; }); if (v) set(k, esc(v)); });
-    if (long) { $("[data-p-long] > div", pj).innerHTML = long.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join(""); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); }); }
+    if (long) { $("[data-p-long] > div", pj).innerHTML = long.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join(""); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); const ar = $(".arw", mb); ar.classList.toggle("arw--up", o); ar.classList.toggle("arw--down", !o); }); }
     $("[data-p-cta]", pj).href = `kontakt.html?tema=${p.world}`;
     const groups = [p, ...sib].map((q) => ({ cat: L(q, "cat"), world: q.world, imgs: q.images }));
     const imgs = groups.flatMap((g) => g.imgs.map((im) => ({ ...im, cat: g.cat })));
