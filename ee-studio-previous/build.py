@@ -73,7 +73,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
         hdr = hdr.replace("{{back_href}}", PARENT.get(meta["key"], "index.html"))
         html = (
             HEAD.format(lang=lang, base="../" if en else "", title=title, desc=tx(meta.get("desc", "")),
-                        key=meta["key"], theme=theme, color="#171112" if theme == "dark" else "#FAF8F5",
+                        key=meta["key"], theme=theme, color="#342526" if theme == "dark" else "#FAF8F5",
                         href_no=("../" if en else "") + page.name, href_en=("" if en else "en/") + page.name)
             + hdr + '\n<main id="main">\n' + body + "\n</main>\n\n" + footer + "</body>\n</html>\n"
         )

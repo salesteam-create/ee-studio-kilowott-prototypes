@@ -20,8 +20,8 @@
   /* Light theme (design, default) */
   --bg: #FAF8F5;
   --fg: var(--brun);
-  --fg-2: rgba(52, 37, 38, .62);
-  --fg-3: rgba(52, 37, 38, .34);
+  --fg-2: rgba(52, 37, 38, .74);
+  --fg-3: rgba(52, 37, 38, .56);
   --line: rgba(52, 37, 38, .12);
   --tile: #EFEBE5;
   --accent: var(--korall);
@@ -38,8 +38,8 @@
   --t-sm: .875rem;
   --t-xs: .75rem;
 
-  --g: clamp(18px, 2.6vw, 40px);
-  --max: 1600px;
+  --g: clamp(18px, 2.6vw, 3.5rem);
+  --max: 100rem;
   --s-1: clamp(.75rem, 1vw, 1rem);
   --s-2: clamp(1.25rem, 2vw, 2rem);
   --s-3: clamp(2rem, 4vw, 4rem);
@@ -52,16 +52,17 @@
 }
 
 [data-theme="dark"] {
-  --bg: var(--night);
+  --bg: var(--brun);
   --fg: var(--krem);
-  --fg-2: rgba(249, 242, 234, .62);
-  --fg-3: rgba(249, 242, 234, .32);
+  --fg-2: rgba(249, 242, 234, .78);
+  --fg-3: rgba(249, 242, 234, .56);
   --line: rgba(249, 242, 234, .14);
-  --tile: #241B1C;
+  --tile: #41302F;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size: 16px; }
+@media (min-width: 1440px) { html { font-size: clamp(16px, calc(0.55vw + 8.1px), 22px); } }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -726,7 +727,6 @@ b, strong { font-weight: 600; }
    v2.3: Anton headlines mixed with Acumin, meeting-point additions
    ========================================================= */
 /* Headlines back to Acumin only; <em> phrases render upright, same as the rest */
-.t-xl em, .lhero__title em, .reviews__title em { font-style: normal; }
 .hdr__in { font-size: 1rem; }
 .hdr__nav { gap: clamp(1.4rem, 2.6vw, 3rem); }
 .hdr__sub a { font-size: 1rem; padding: .15rem 0; }
@@ -806,7 +806,10 @@ b, strong { font-weight: 600; }
 .t-xl, .t-lg, .lhero__title, .drop__title, .pkg__name, .reviews__title, .ctaband__track span, .next .t-xl, .stack__title .t-xl, .ap__info .t-lg, .picker__copy .t-md, .faq-wrap > .t-lg, .custom .t-lg, .ftr__cta .t-lg {
   font-family: var(--f-display); font-weight: 400; letter-spacing: .002em; line-height: .96; text-transform: none;
 }
-.t-xl em, .t-lg em, .lhero__title em, .reviews__title em, .drop__title em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+h1 em, h2 em, h3 em, .t-xl em, .t-lg em, .t-md em, .lhero__title em, .reviews__title em, .drop__title em {
+  font-family: var(--f-script); font-style: italic; font-weight: 400; letter-spacing: -.01em;
+  font-size: calc(1em + .833rem); /* Romance runs small: +10pt over Anton */ line-height: .8; text-transform: none; padding-right: .06em;
+}
 .t-xl { font-size: clamp(2.8rem, 6.8vw, 8rem); }
 .t-lg { font-size: clamp(1.9rem, 3.6vw, 4rem); }
 .lhero__title { font-size: clamp(3rem, 7vw, 8.4rem); max-width: 13ch; }
@@ -886,3 +889,4 @@ b, strong { font-weight: 600; }
   .chap__texts { min-height: 7em; }
 }
 @media (prefers-reduced-motion: reduce) { .chap__bg, .chap__word, .chap__text { transition: none; } }
+@media (max-width: 480px) { .stack__title .t-xl { font-size: 11.5vw; } }
