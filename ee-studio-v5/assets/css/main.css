@@ -1200,3 +1200,7 @@ html { font-size: 16px; }
 .hero .s { color: inherit; }                         /* over the sliding photos */
 .qx .s, .ftr__review .s { color: inherit; }           /* review quotes */
 .ap .s, .pc .s { color: inherit; }                    /* on coloured cards */
+/* Romance accent on pink / coral / peach backgrounds: light beige instead of coral */
+[data-tone="fersken"] .phero .s, [data-tone="aprikos"] .phero .s, [data-tone="korall"] .phero .s,
+[data-tone="fersken"] .panel--tone .s, [data-tone="aprikos"] .panel--tone .s, [data-tone="korall"] .panel--tone .s,
+.panel--fersken .s, .panel--korall .s, .panel--aprikos .s, .storyband .s { color: var(--krem); }
