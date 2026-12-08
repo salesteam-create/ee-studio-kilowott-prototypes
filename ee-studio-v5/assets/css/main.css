@@ -1158,3 +1158,8 @@ html { font-size: 16px; }
 .wid__row .wid__n, .wid__row:nth-child(n) .wid__n { color: var(--brun); font-size: clamp(1.35rem, 2vw, 2.1rem); }
 [data-theme="foto"] .wid__row:nth-child(n) .wid__n { color: var(--krem); }
 .ftr__social a { width: 2.6rem; height: 2.6rem; } .ftr__social a:hover { color: var(--brun); }
+/* Text links ("See what I offer", "Explore more", "See all"): Acumin, not Anton */
+.textlink { font-family: var(--f-text); font-weight: 600; font-size: clamp(1rem, 1.05vw, 1.1rem); letter-spacing: .005em; gap: .75rem; }
+.textlink .circ { width: 2.2rem; height: 2.2rem; }
+.wid__desc p a.textlink { color: var(--ink); white-space: nowrap; }
+.wid__desc p a.textlink .circ { background: var(--korall); border-color: var(--korall); color: var(--on-korall); }
