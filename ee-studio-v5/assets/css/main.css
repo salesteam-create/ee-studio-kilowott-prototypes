@@ -1294,3 +1294,4 @@ html { font-size: 16px; }
 .wid__desc p a.pill--korall { color: var(--on-korall); }
 @media (max-width: 640px) { .wid__t { font-size: clamp(1.8rem, 8.5vw, 2.4rem); } .wid__btn { grid-template-columns: minmax(0, 1fr) auto; } }
 @media (hover: hover) { .wid__desc p a.pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); } .wid__desc p a.wid__see:hover { background: var(--ink); border-color: var(--ink); color: var(--page); } }
+@media (hover: hover) { .wid__btn:hover .wid__t { transform: none; } }
