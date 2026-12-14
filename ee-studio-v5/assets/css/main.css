@@ -1586,3 +1586,10 @@ main { --header: 0px; }
 [data-theme="foto"] .seg3__pill, .is-dark .seg3__pill { background: #F07067; }
 [data-theme="foto"] .seg3 button[aria-pressed="true"], .is-dark .seg3 button[aria-pressed="true"] { color: #222D1D; }
 @media (max-width: 640px) { .seg3 button { padding: 0 1rem; } }
+
+/* Prices intro: centred mark, eyebrow and headline */
+.aphead--center { display: grid; justify-items: center; text-align: center; }
+.aphead--center .aphead__mark { width: clamp(72px, 6.4vw, 104px); margin: 0 auto clamp(1.2rem, 2vw, 1.8rem); }
+.aphead--center .eyebrow { justify-content: center; }
+.aphead--center .h-xl { max-width: none; margin-top: .9rem; }
+@media (max-width: 640px) { .aphead--center h1 br { display: none; } .aphead--center h1 { max-width: 13ch; } }
