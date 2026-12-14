@@ -1299,3 +1299,5 @@ html { font-size: 16px; }
 .wid__desc p a.wid__see { display: inline-flex; align-items: center; gap: .55rem; height: auto; padding: 0; border: 0; background: none; font-family: var(--f-text); font-weight: 600; font-size: 1.05rem; color: #C9473D; }
 .wid__desc p a.wid__see .arw { width: 1rem; height: 1rem; transition: transform .35s var(--ease); }
 @media (hover: hover) { .wid__desc p a.wid__see:hover { background: none; color: var(--ink); } .wid__desc p a.wid__see:hover .arw { transform: translateX(4px); } }
+/* What I do: hovered service title in the accent colour */
+@media (hover: hover) { .wid__row:hover .wid__t, .wid__row.is-on:hover .wid__t { color: #E0584E; } [data-theme="foto"] .wid__row:hover .wid__t { color: var(--korall); } }
