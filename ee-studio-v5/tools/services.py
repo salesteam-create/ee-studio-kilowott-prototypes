@@ -57,20 +57,21 @@ PRIVAT = [
   "A wedding day goes fast, but the pictures stay. I document the day in a natural, documentary style, focusing on the emotions, the people and the small moments."),
 ]
 
-def rows(items, link, start=1):
+def rows(items, link, start=1, num=False, see=None):
     out = []
     for i, (img, no, en, tno, ten) in enumerate(items):
         on = i == 0
+        n = f'<span class="wid__n">{i + start:02d}</span>' if num else ""
         out.append(
             f'<div class="wid__row{" is-on" if on else ""}" data-img="assets/work/{img}.webp">'
-            f'<button class="wid__btn" type="button" aria-expanded="{str(on).lower()}">'
+            f'<button class="wid__btn" type="button" aria-expanded="{str(on).lower()}">{n}'
             f'<span class="wid__t">[[{no}||{en}]]</span><span class="wid__go"><span class="arw"></span></span></button>'
             f'<div class="wid__desc"><div><p>[[{tno}||{ten}]]</p>'
-            f'<p class="wid__links"><a class="wid__see" href="{link}">[[Se hva jeg tilbyr||See what I offer]] <span class="arw" aria-hidden="true"></span></a></p></div></div></div>')
+            f'<p class="wid__links"><a class="wid__see" href="{link}">{see or "[[Se hva jeg tilbyr||See what I offer]]"} <span class="arw" aria-hidden="true"></span></a></p></div></div></div>')
     return "".join(out)
 
-def section(title, toggle, lists, first_img, foot_world):
-    return f'''<section class="wrap section" id="tilbud" data-wid>
+def section(title, toggle, lists, first_img, foot_world, cls="", foot=""):
+    return f'''<section class="wrap section{cls}" id="tilbud" data-wid>
   <div class="head">
     <div><p class="eyebrow">[[Hva jeg gjør||What I do]]</p><h2 class="h-xl" style="margin-top:.8rem">{title}</h2></div>
     {toggle}
@@ -79,6 +80,7 @@ def section(title, toggle, lists, first_img, foot_world):
     <figure class="wid__media" data-wid-media><img class="is-on" src="assets/work/{first_img}.webp" alt="" loading="lazy"></figure>
     <div>
       {lists}
+      {foot}
     </div>
   </div>
 </section>
@@ -92,8 +94,23 @@ offer_t = "[[Tjenester jeg kan <span class=\"s\">tilby</span> deg||Services I ca
 (ROOT / "wid-home.html").write_text(section(help_t, seg("design", "Design", "foto", "[[Foto||Photo]]"),
     f'<div class="wid__list" data-grp="design">{rows(DESIGN, "arbeid.html?spor=design")}</div>'
     f'<div class="wid__list" data-grp="foto" hidden>{rows(BEDRIFT + PRIVAT, "arbeid.html?spor=foto")}</div>', DESIGN[0][0], ""), encoding="utf-8")
+DPAGE = [
+ ("sandnes-havneterminal-4", "Merkevare og strategi", "Brand and strategy",
+  "Sammen definerer vi retning og posisjon: hvem du er, hva du står for og hvordan virksomheten skal oppfattes, slik at design, kommunikasjon og markedsføring trekker i samme retning.",
+  "Together we define direction and position: who you are, what you stand for and how you want to be seen, so design, communication and marketing pull the same way."),
+ DESIGN[3][:1] + ("Logo og visuell identitet", "Logo and visual identity") + DESIGN[3][3:],
+ DESIGN[4],
+ DESIGN[5][:1] + ("Emballasje", "Packaging") + DESIGN[5][3:],
+ DESIGN[6][:1] + ("Messe og utstilling", "Exhibitions and stands") + DESIGN[6][3:],
+ ("tilbring-1", "Nettside og app", "Website and app",
+  "Sammen med dyktige utviklere: moderne, brukervennlige nettsider og apper der strategi, design og innhold jobber sammen.",
+  "With skilled developers: modern, user-friendly websites and apps where strategy, design and content work together."),
+ DESIGN[8],
+]
+dfoot = ('<div class="wid__foot"><a class="textlink wid__more" href="arbeid.html?spor=design">[[Utforsk mer||Explore more]] <span class="circ"><span class="arw"></span></span></a>'
+         '<button class="pill pill--korall" type="button" data-drawer-open>[[La oss ta en prat||Let&#39;s talk]]</button></div>')
 (ROOT / "wid-design.html").write_text(section(offer_t, "",
-    f'<div class="wid__list" data-grp="design">{rows(DESIGN, "arbeid.html?spor=design")}</div>', DESIGN[0][0], "design"), encoding="utf-8")
+    f'<div class="wid__list" data-grp="design">{rows(DPAGE, "arbeid.html?spor=design", num=True, see="[[Se prosjekter||See projects]]")}</div>', DPAGE[0][0], "design", " wid--num", dfoot), encoding="utf-8")
 (ROOT / "wid-foto.html").write_text(section(offer_t, seg("bedrift", "[[Bedrift||Business]]", "privat", "[[Privat||Private]]"),
     f'<div class="wid__list" data-grp="bedrift"><p class="wid__intro">[[Profesjonelle bilder som styrker merkevaren.||Professional photos that strengthen your brand.]]</p>{rows(BEDRIFT, "arbeid.html?spor=foto&amp;kunde=bedrift")}</div>'
     f'<div class="wid__list" data-grp="privat" hidden><p class="wid__intro">[[Bilder som blir mer verdifulle for hvert år.||Photos that become more precious every year.]]</p>{rows(PRIVAT, "arbeid.html?spor=foto&amp;kunde=privat")}</div>', BEDRIFT[0][0], "foto"), encoding="utf-8")

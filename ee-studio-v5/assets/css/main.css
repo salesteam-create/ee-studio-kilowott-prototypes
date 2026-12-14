@@ -1386,3 +1386,17 @@ html { font-size: 16px; }
   .shero__grid--split .h-xxl { max-width: 17ch; font-size: clamp(2.8rem, 5.6vw, 6rem); }
 }
 .shero__side .lead { opacity: .9; }
+
+/* Dec 14: Design page services as a numbered list with image (reference layout) */
+.wid--num .wid__btn { grid-template-columns: clamp(3rem, 5vw, 4.6rem) minmax(0, 1fr) auto; }
+.wid--num .wid__row .wid__n, .wid--num .wid__row:nth-child(n) .wid__n { color: #E0584E; font-size: clamp(1.4rem, 2vw, 2.1rem); }
+.wid--num .wid__desc p { padding-left: 0; }
+.wid--num .wid__desc > div { padding-left: calc(clamp(3rem, 5vw, 4.6rem) + 1rem); }
+.wid--num .wid__foot { margin-top: clamp(24px, 3vw, 40px); }
+.wid__more { font-family: var(--f-head); font-size: 1.2rem; color: var(--ink); }
+@media (max-width: 640px) {
+  .wid--num .wid__btn { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
+  .wid--num .wid__desc > div { padding-left: calc(2.6rem + 1rem); }
+}
+.wid--num .wid__t { font-size: clamp(1.9rem, 3.1vw, 3.3rem); }
+@media (max-width: 640px) { .wid--num .wid__t { font-size: clamp(1.5rem, 6.6vw, 2rem); } }
