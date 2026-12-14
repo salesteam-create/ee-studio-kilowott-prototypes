@@ -215,7 +215,9 @@
       let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => inW(p, world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
       if (catbar) {
         const G = (p) => tagsIn(p, world);
-        const cats = list.flatMap(G).filter((v, i, a) => a.indexOf(v) === i);
+        const ORDER = ["Identitet og logo", "Identity and logo", "Emballasje", "Packaging", "Utstilling og stand", "Exhibitions and stands", "Trykksaker", "Print", "Konsept og materialer", "Concept and materials", "Merkevarebygging", "Branding"];
+        const rank = (c) => { const i = ORDER.indexOf(c); return i < 0 ? 99 : i; };
+        const cats = list.flatMap(G).filter((v, i, a) => a.indexOf(v) === i).sort((x, y) => rank(x) - rank(y));
         if (!cats.includes(cat)) cat = cats[0] || "";
         catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
         $$("button", catbar).forEach((b, i) => b.addEventListener("click", () => { cat = cats[i]; render(); }));

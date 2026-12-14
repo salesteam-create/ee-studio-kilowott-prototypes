@@ -154,15 +154,15 @@ GRP = {"Visuell identitet": ("Identitet og logo", "Identity and logo"), "Logo": 
 
 # Categories per project, from Elisabet's own descriptions. A project can sit in several
 # categories, and in both worlds when the job covered design and photo.
-DLAB = {"brand": ("Merkevarebygging", "Branding"), "pack": ("Emballasje", "Packaging"),
+DLAB = {"id": ("Identitet og logo", "Identity and logo"), "pack": ("Emballasje", "Packaging"),
         "exhib": ("Utstilling og stand", "Exhibitions and stands"), "print": ("Trykksaker", "Print"),
-        "concept": ("Konsept og materialer", "Concept and materials")}
-DTAGS = {"bolgen": ["brand"], "jaerenkaffiglede": ["pack"], "sandnes-havneterminal": ["brand"],
-         "not-so-far": ["exhib", "brand", "print"], "ma-exhibition": ["exhib", "brand", "print"],
+        "concept": ("Konsept og materialer", "Concept and materials"), "brand": ("Merkevarebygging", "Branding")}
+DTAGS = {"bolgen": ["id", "brand"], "jaerenkaffiglede": ["pack"], "sandnes-havneterminal": ["id", "brand"],
+         "not-so-far": ["exhib", "print", "brand"], "ma-exhibition": ["exhib", "print", "brand"],
          "otd-energy": ["exhib"], "beyond-sight": ["exhib"], "fomo-works": ["print"], "sart": ["concept"],
-         "pluggi": ["brand"], "tyee": ["brand"], "ung-kreft": ["pack"], "fjordxplore": ["brand", "print"],
-         "kombucha-leather": ["concept"], "tilbring": ["brand"], "aud-horpestad": ["brand", "print"],
-         "bemba": ["brand"], "catharina": ["brand"], "knut-roertveit": ["print"], "diego-barretta": ["brand"],
+         "pluggi": ["id"], "tyee": ["id"], "ung-kreft": ["pack"], "fjordxplore": ["id", "print", "brand"],
+         "kombucha-leather": ["concept"], "tilbring": ["id", "brand"], "aud-horpestad": ["id", "print"],
+         "bemba": ["id"], "catharina": ["id"], "knut-roertveit": ["print"], "diego-barretta": ["id"],
          # photo jobs that also included design work
          "objektsikring": ["print"], "private-cruise": ["print"], "scantech": ["print"]}
 # design jobs that also included photography (photo category)

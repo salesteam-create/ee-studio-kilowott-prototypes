@@ -59,11 +59,13 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
+    "Identitet og logo",
     "Merkevarebygging"
    ]
   },
   "tags_en": {
    "design": [
+    "Identity and logo",
     "Branding"
    ]
   }
@@ -213,11 +215,13 @@ window.EE_PROJECTS = [
   "long_en": "Sandnes Havneterminal is a key hub for shipping and logistics in the region.\n\nI helped refine the company's logo and photographed life at the terminal. The aim was to present Sandnes Havneterminal as a modern, reliable and forward-looking player in maritime logistics. Done while working at Bølgen Media.",
   "tags": {
    "design": [
+    "Identitet og logo",
     "Merkevarebygging"
    ]
   },
   "tags_en": {
    "design": [
+    "Identity and logo",
     "Branding"
    ]
   }
@@ -275,15 +279,15 @@ window.EE_PROJECTS = [
   "tags": {
    "design": [
     "Utstilling og stand",
-    "Merkevarebygging",
-    "Trykksaker"
+    "Trykksaker",
+    "Merkevarebygging"
    ]
   },
   "tags_en": {
    "design": [
     "Exhibitions and stands",
-    "Branding",
-    "Print"
+    "Print",
+    "Branding"
    ]
   }
  },
@@ -334,15 +338,15 @@ window.EE_PROJECTS = [
   "tags": {
    "design": [
     "Utstilling og stand",
-    "Merkevarebygging",
-    "Trykksaker"
+    "Trykksaker",
+    "Merkevarebygging"
    ]
   },
   "tags_en": {
    "design": [
     "Exhibitions and stands",
-    "Branding",
-    "Print"
+    "Print",
+    "Branding"
    ]
   }
  },
@@ -613,12 +617,12 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging"
+    "Identitet og logo"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding"
+    "Identity and logo"
    ]
   }
  },
@@ -656,12 +660,12 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging"
+    "Identitet og logo"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding"
+    "Identity and logo"
    ]
   }
  },
@@ -749,8 +753,9 @@ window.EE_PROJECTS = [
   "long_en": "A wider branding and visual communication collaboration for Fjord Xplore, including the logo and visual identity.\n\nThe photography shows their transport services, people and well-known destinations around Stavanger, conveying comfort, exclusivity and experiences. Done while working at Bølgen Media.",
   "tags": {
    "design": [
-    "Merkevarebygging",
-    "Trykksaker"
+    "Identitet og logo",
+    "Trykksaker",
+    "Merkevarebygging"
    ],
    "foto": [
     "Situasjonsbilder"
@@ -758,8 +763,9 @@ window.EE_PROJECTS = [
   },
   "tags_en": {
    "design": [
-    "Branding",
-    "Print"
+    "Identity and logo",
+    "Print",
+    "Branding"
    ],
    "foto": [
     "Workplace"
@@ -837,11 +843,13 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
+    "Identitet og logo",
     "Merkevarebygging"
    ]
   },
   "tags_en": {
    "design": [
+    "Identity and logo",
     "Branding"
    ]
   }
@@ -880,13 +888,13 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging",
+    "Identitet og logo",
     "Trykksaker"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding",
+    "Identity and logo",
     "Print"
    ]
   }
@@ -919,12 +927,12 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging"
+    "Identitet og logo"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding"
+    "Identity and logo"
    ]
   }
  },
@@ -956,12 +964,12 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging"
+    "Identitet og logo"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding"
+    "Identity and logo"
    ]
   }
  },
@@ -1030,12 +1038,12 @@ window.EE_PROJECTS = [
   "kunde": "bedrift",
   "tags": {
    "design": [
-    "Merkevarebygging"
+    "Identitet og logo"
    ]
   },
   "tags_en": {
    "design": [
-    "Branding"
+    "Identity and logo"
    ]
   }
  },
