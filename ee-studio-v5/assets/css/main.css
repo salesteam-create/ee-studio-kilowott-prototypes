@@ -1629,3 +1629,9 @@ main { --header: 0px; }
 .partner--prose .partner__head .h-lg { max-width: 15ch; }
 @media (max-width: 1000px) { .partner--prose .partner__head .h-lg, .partner--prose .partner__body { grid-row: auto; } }
 @media (max-width: 1000px) { .partner--prose .partner__head .h-lg { max-width: none; } }
+
+/* Tailor-made box: brown like the reference, button at the bottom right */
+.partner--prose { background: var(--brun); }
+.partner--prose .partner__btn { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; margin-top: clamp(.6rem, 1.4vw, 1.4rem); font-family: var(--f-text); font-weight: 600; font-size: 1rem; }
+@media (hover: hover) { .partner--prose .partner__btn:hover { background: var(--krem); border-color: var(--krem); color: var(--brun); } }
+@media (max-width: 1000px) { .partner--prose .partner__btn { grid-column: 1; grid-row: auto; justify-self: start; } }
