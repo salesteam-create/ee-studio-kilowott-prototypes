@@ -1358,3 +1358,6 @@ html { font-size: 16px; }
 .hero__h .swap > span, .hero__h .swap > span.is-up { transform: none; opacity: 0; filter: blur(8px); transition: opacity .7s ease, filter .7s ease; }
 .hero__h .swap > span.is-on { transform: none; opacity: 1; filter: none; transition: opacity .9s ease .6s, filter .9s ease .6s; }
 @media (prefers-reduced-motion: reduce) { .hero__h .swap > span, .hero__h .swap > span.is-on { filter: none; transition: opacity .3s; } }
+/* Dec 14: slower hero word change */
+.hero__h .swap > span, .hero__h .swap > span.is-up { transition: opacity 1.2s ease, filter 1.2s ease; }
+.hero__h .swap > span.is-on { transition: opacity 1.4s ease 1s, filter 1.4s ease 1s; }

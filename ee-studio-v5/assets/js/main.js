@@ -128,7 +128,7 @@
       const n = (k + 1) % items.length;
       items.forEach((s, j) => { s.classList.toggle("is-on", j === n); s.classList.toggle("is-up", j === k); });
       k = n;
-    }, 2600);
+    }, 4200);
   });
 
   /* ---------- What I do: hover / click a service ---------- */
