@@ -1639,3 +1639,7 @@ main { --header: 0px; }
 /* Tailor-made box without body text: headline left, button bottom right */
 .partner--prose .partner__btn { grid-column: 2; grid-row: 1; margin-top: 0; }
 @media (max-width: 1000px) { .partner--prose .partner__btn { grid-column: 1; grid-row: auto; margin-top: 1rem; } }
+/* Tailor-made box: wider headline now that the body text is gone */
+.partner--prose { grid-template-columns: minmax(0, 1fr) auto; }
+.partner--prose .partner__head .h-lg { max-width: 34ch; line-height: 1.08; }
+@media (max-width: 1000px) { .partner--prose { grid-template-columns: minmax(0, 1fr); } .partner--prose .partner__head .h-lg { max-width: none; } }
