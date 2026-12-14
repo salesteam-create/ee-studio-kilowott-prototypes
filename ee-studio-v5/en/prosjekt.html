@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="prosjekt.html">
 <link rel="icon" href="../assets/img/eemark.png" type="image/png">
 <link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=9c4f8d99">
+<link rel="stylesheet" href="../assets/css/main.css?v=04e88883">
 </head>
 <body data-page="prosjekt" data-theme="design" data-hdr="dark" data-tone="stein">
 <a class="skip" href="#main">Skip to content</a>
@@ -68,20 +68,39 @@
 <main id="main">
 <article class="pj" data-proj>
   <div class="crumbs wrap"><nav aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="arbeid.html">Work</a></li><li><span aria-current="page" data-crumb-cur>Project</span></li></ol></nav></div>
+  <div class="wrap"><p class="eyebrow pj__eye"><a href="arbeid.html">Work</a>&nbsp;·&nbsp;<span data-p="world"></span></p></div>
   <div class="wrap pj__grid">
     <aside class="pj__info">
-      <div class="pj__top"><p class="eyebrow"><a href="arbeid.html">Work</a>&nbsp;·&nbsp;<span data-p="world"></span></p><span class="pj__count" data-p-count></span></div>
-      <h1 class="h-xl" data-p="title"></h1>
+      <h1 class="h-xl pj__title" data-p="title"></h1>
       <p class="lead" data-p="desc"></p>
       <div class="pj__long" data-p-long><div></div></div>
       <button class="pj__more" type="button" data-p-more hidden><span>Read more</span> <span class="arw arw--down" aria-hidden="true"></span></button>
-      <dl class="pj__meta"><dt>Client</dt><dd data-p="client"></dd><dt data-pm="oppdrag">Assignment</dt><dd data-pm="oppdrag" data-p="oppdrag"></dd><dt data-pm="bruk">Used for</dt><dd data-pm="bruk" data-p="bruk"></dd><dt data-pm="sted">Location</dt><dd data-pm="sted" data-p="sted"></dd></dl>
-      <div class="pj__svc" data-p-svc role="group" aria-label="Show images for service"></div>
-      <a class="pill pill--korall" data-p-cta href="kontakt.html" style="justify-self:start">Want something similar? <span class="arw" aria-hidden="true"></span></a>
+      <dl class="pj__meta">
+        <dt>Client</dt><dd data-p="client"></dd>
+        <dt>Project</dt><dd data-p="oppdrag"></dd>
+        <dt data-pm="bruk" data-p-bruk-lbl></dt><dd data-pm="bruk" data-p="bruk"></dd>
+        <dt data-pm="sted">Location</dt><dd data-pm="sted" data-p="sted"></dd>
+        <dt data-pm="url">Website</dt><dd data-pm="url" data-p="url"></dd>
+        <dt>Services</dt><dd><div class="pj__svc" data-p-svc></div></dd>
+      </dl>
+      <a class="pill pill--korall pj__go" data-p-cta href="kontakt.html">Want something similar? <span class="arw" aria-hidden="true"></span></a>
     </aside>
-    <div class="pj__media" data-p-media></div>
+    <figure class="pj__hero" data-p-hero></figure>
   </div>
 </article>
+
+<nav class="pj__sub" data-p-sub hidden aria-label="Parts of the project"><div class="wrap pj__subin" data-p-subin></div></nav>
+
+<div class="pj__gal" data-p-gal></div>
+
+<section class="wrap pj__end">
+  <div class="pj__cta" data-reveal>
+    <p class="eyebrow">Next step</p>
+    <h2 class="h-xxl">Want something <span class="s">similar?</span></h2>
+    <a class="pill pill--lg pill--korall" data-p-cta2 href="kontakt.html">Let's have a chat! <span class="arw" aria-hidden="true"></span></a>
+  </div>
+  <a class="pj__next" data-p-next href="arbeid.html" data-reveal></a>
+</section>
 
 <section class="panel panel--surface" data-wg data-related data-limit="3">
   <div class="wrap">
@@ -89,19 +108,6 @@
     <div class="wg" data-track></div>
   </div>
 </section>
-
-<section class="wrap gs" data-gs>
-  <div class="gs__card is-light">
-    <div class="gs__body">
-      <p class="eyebrow">Get started</p>
-      <h2 class="h-xl">A brand in full bloom starts with an idea and a <span class="s">conversation</span></h2>
-      <p>Do you have an idea you want to bring to life, or has your business outgrown the look you started with? I'd love to hear what you're working on, where you want to go, and what you want people to remember when they meet your brand. Let's have a chat and see what we can do together!</p>
-      <div class="gs__btns"><a class="pill pill--korall pill--lg" href="kontakt.html?tema=design">Book a no-obligation chat! <span class="arw" aria-hidden="true"></span></a><a class="pill pill--lg gs__work" href="arbeid.html?spor=design">See my work</a></div>
-    </div>
-    <figure class="gs__img"><img src="../assets/work/elisabet.webp" alt="Elisabet Edvardsen" loading="lazy"></figure>
-  </div>
-</section>
-
 </main>
 
 <footer class="ftr">
@@ -136,8 +142,8 @@
 </div>
 
 <script src="../assets/vendor/lenis.min.js?v=79e3a064" defer></script>
-<script src="../assets/js/data.js?v=8af3bda0" defer></script>
+<script src="../assets/js/data.js?v=c2ab3967" defer></script>
 <script src="../assets/js/posts.js?v=01d243f7" defer></script>
-<script src="../assets/js/main.js?v=fabe843d" defer></script>
+<script src="../assets/js/main.js?v=029aa8d7" defer></script>
 </body>
 </html>

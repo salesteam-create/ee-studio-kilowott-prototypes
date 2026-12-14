@@ -434,49 +434,86 @@
     body.dataset.theme = p.world === "foto" ? "foto" : "design";
     const set = (k, v) => $$(`[data-p='${k}']`, pj).forEach((el) => { el.innerHTML = v; });
     set("title", esc(L(p, "title"))); set("desc", esc(L(p, "desc"))); set("client", esc(L(p, "client")));
-    set("world", worldName(p.world)); set("services", services(p).map(esc).join(", "));
+    set("world", worldName(p.world));
+    /* Overview: project type falls back to the category; rows without data stay hidden */
+    set("oppdrag", esc(L(p, "oppdrag") || services(p).join(", ")));
+    $("[data-p-bruk-lbl]", pj).textContent = p.world === "foto" ? T("Bildebruk", "Image usage") : T("Brukes til", "Used for");
+    ["bruk", "sted"].forEach((k) => { const v = L(p, k); $$(`[data-pm='${k}']`, pj).forEach((el) => { el.hidden = !v; }); if (v) set(k, esc(v)); });
+    const url = p.url || "";
+    $$("[data-pm='url']", pj).forEach((el) => { el.hidden = !url; });
+    if (url) set("url", `<a class="pj__url" href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} <span class="arw arw--up" aria-hidden="true"></span></a>`);
     const long = L(p, "long");
-    ["oppdrag", "bruk", "sted"].forEach((k) => { const v = L(p, k); $$(`[data-pm='${k}']`, pj).forEach((el) => { el.hidden = !v; }); if (v) set(k, esc(v)); });
     if (long) { $("[data-p-long] > div", pj).innerHTML = long.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join(""); const mb = $("[data-p-more]", pj); mb.hidden = false; mb.addEventListener("click", () => { const box = $("[data-p-long]", pj); const o = box.classList.toggle("is-open"); $("span", mb).textContent = o ? T("Les mindre", "Read less") : T("Les mer", "Read more"); const ar = $(".arw", mb); ar.classList.toggle("arw--up", o); ar.classList.toggle("arw--down", !o); }); }
-    $("[data-p-cta]", pj).href = `kontakt.html?tema=${p.world}`;
-    const groups = [p, ...sib].map((q) => ({ cat: L(q, "cat"), world: q.world, imgs: q.images }));
-    const imgs = groups.flatMap((g) => g.imgs.map((im) => ({ ...im, cat: g.cat })));
-    const media = $("[data-p-media]", pj), count = $("[data-p-count]", pj);
-    const portraits = p.cat === "Portretter" && p.kunde === "bedrift";
-    if (portraits) {
-      const n = 3, cards = Array.from({ length: n }, () => []);
-      imgs.forEach((im, i) => cards[i % n].push(im));
-      media.innerHTML = `<div class="orch">${cards.map((c) => `<div class="orch__card">${c.map((im, j) => `<img src="${U(im.src)}" alt="" class="${j === 0 ? "is-on" : ""}" loading="lazy">`).join("")}<span class="orch__dots">${c.map((_, j) => `<i class="${j === 0 ? "is-on" : ""}"></i>`).join("")}</span></div>`).join("")}<p class="orch__hint">${T("Beveg musen over et portrett for å se flere.", "Move your mouse over a portrait to see more.")}</p></div>`;
-      $$(".orch__card", media).forEach((c) => {
-        const ims = $$("img", c), ds = $$("i", c);
-        const showI = (k) => { ims.forEach((x, j) => x.classList.toggle("is-on", j === k)); ds.forEach((x, j) => x.classList.toggle("is-on", j === k)); };
-        c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); showI(Math.min(ims.length - 1, Math.floor((e.clientX - r.left) / r.width * ims.length))); });
-        let k = 0; c.addEventListener("click", () => { k = (k + 1) % ims.length; showI(k); });
-      });
-      count.innerHTML = `<b>${pad(imgs.length)}</b> ${T("portretter", "portraits")}`;
-    } else {
-      media.classList.toggle("is-masonry", p.world === "foto");
-      media.innerHTML = imgs.map((im, i) => `<figure data-cat="${esc(im.cat)}" data-i="${i}"><img src="${U(im.src)}" width="${im.w}" height="${im.h}" alt="${esc(L(p, "title"))}, ${T("bilde", "image")} ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""} decoding="async"></figure>`).join("");
-      const visible = () => $$("figure:not(.is-out)", media);
-      const total = () => visible().length;
-      const vio = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { const v = visible(); count.innerHTML = `<b>${pad(v.indexOf(en.target) + 1)}</b> / ${pad(total())}`; } }), { rootMargin: "-40% 0px -40% 0px" });
-      $$("figure", media).forEach((f) => vio.observe(f));
-      count.innerHTML = `<b>01</b> / ${pad(total())}`;
-      media.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (!f) return; const v = visible(); lbList = v.map((x) => $("img", x).src); openLb(v.indexOf(f)); });
-      const svc = $("[data-p-svc]", pj), cats = groups.map((g) => g.cat);
-      if (cats.length > 1) {
-        svc.innerHTML = [`<button type="button" data-c="" aria-pressed="true">${T("Alt", "All")}</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`)).join("");
-        svc.addEventListener("click", (e) => {
-          const b = e.target.closest("[data-c]"); if (!b) return;
-          $$("button", svc).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-          $$("figure", media).forEach((f) => f.classList.toggle("is-out", !!b.dataset.c && f.dataset.cat !== b.dataset.c));
-          count.innerHTML = `<b>01</b> / ${pad(total())}`;
-          scrollToEl(media);
-        });
-      } else {
-        svc.innerHTML = `<button type="button" aria-pressed="true" tabindex="-1">${esc(cats[0])}</button>`;
+    const contact = `kontakt.html?tema=${p.world}`;
+    $("[data-p-cta]", pj).href = contact; $$("[data-p-cta2]").forEach((a) => { a.href = contact; });
+
+    /* One part per service: this project plus its sister projects for the same client */
+    const parts = [p, ...sib].map((q, k) => ({ q, id: `del-${k + 1}`, cat: L(q, "cat"), tone: toneOf(q, q.world, ""), imgs: q.images.slice() }));
+    const hero = parts[0].imgs.shift();
+    const chip = (pt, tag) => `<${tag} class="pj__chip" data-tone="${pt.tone}" href="#${pt.id}">${esc(pt.cat)}</${tag}>`;
+    /* Services row: every service tag of each part, coloured by the colour code, linking to that part */
+    const svcList = [];
+    parts.forEach((pt) => {
+      const tg = pt.q.tags || {}, te = pt.q.tags_en || {};
+      ["design", "foto"].forEach((w) => (tg[w] || []).forEach((t, i) => {
+        const label = (EN && te[w] && te[w][i]) || t;
+        const tone = w === "foto" ? (FTONE[t] || "f-work") : (toneOfCat(t) || "print");
+        if (!svcList.some((x) => x.label === label)) svcList.push({ label, tone, id: pt.id });
+      }));
+      if (!svcList.some((x) => x.id === pt.id)) svcList.push({ label: pt.cat, tone: pt.tone, id: pt.id });
+    });
+    $("[data-p-svc]", pj).innerHTML = svcList.map((x) => `<a class="pj__chip" data-tone="${x.tone}" href="#${x.id}">${esc(x.label)}</a>`).join("");
+    const heroBox = $("[data-p-hero]", pj);
+    heroBox.innerHTML = `<img src="${U(hero.src)}" width="${hero.w}" height="${hero.h}" alt="${esc(L(p, "title"))}" fetchpriority="high" decoding="async">`;
+
+    /* Gallery rows: 1, 2, 3, 2 ... images per row, sized by aspect ratio so each row shares one height.
+       A single row is only used for a wide image; a lone tall image joins the row before it. */
+    const ar = (im) => (im.w && im.h ? im.w / im.h : 1.5);
+    const rowsOf = (list) => {
+      const rows = [], pat = [1, 2, 3, 2]; let i = 0, k = 0;
+      while (i < list.length) {
+        let n = pat[k++ % pat.length];
+        if (n === 1 && ar(list[i]) < 1.3) n = 2;
+        rows.push(list.slice(i, i + n)); i += n;
       }
+      const last = rows[rows.length - 1];
+      if (rows.length > 1 && last.length === 1 && ar(last[0]) < 1.3) rows[rows.length - 2].push(rows.pop()[0]);
+      return rows;
+    };
+    let n = 0;
+    const fig = (im, d) => `<figure data-reveal style="--ar:${ar(im).toFixed(3)};--d:${d}ms"><img src="${U(im.src)}" width="${im.w}" height="${im.h}" alt="${esc(L(p, "title"))}, ${T("bilde", "image")} ${++n + 1}" loading="lazy" decoding="async"></figure>`;
+    const gal = $("[data-p-gal]");
+    const one = parts.length === 1;
+    gal.innerHTML = parts.filter((pt) => pt.imgs.length).map((pt) => `<section class="wrap pjs" id="${pt.id}">
+        <header class="pjs__head"><div><p class="eyebrow">${one ? T("Galleri", "Gallery") : worldName(pt.q.world)}</p><h2 class="h-lg">${esc(pt.cat)}</h2></div></header>
+        ${rowsOf(pt.imgs).map((r) => `<div class="pjr">${r.map((im, j) => fig(im, j * 90)).join("")}</div>`).join("")}
+      </section>`).join("");
+    reveal(gal);
+
+    /* Lightbox over the hero and every gallery image */
+    const allImgs = () => [$("img", heroBox), ...$$("figure img", gal)];
+    const openAt = (img) => { const list = allImgs(); lbList = list.map((x) => x.currentSrc || x.src); openLb(Math.max(0, list.indexOf(img))); };
+    heroBox.addEventListener("click", () => openAt($("img", heroBox)));
+    gal.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (f) openAt($("img", f)); });
+
+    /* Sub-menu: jump between the parts, highlight the one in view */
+    const sub = $("[data-p-sub]");
+    if (!one && sub) {
+      sub.hidden = false;
+      $("[data-p-subin]", sub).innerHTML = parts.map((pt) => chip(pt, "a")).join("");
+      const links = $$("a", sub);
+      const sio = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === `#${en.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
+      $$(".pjs", gal).forEach((x) => sio.observe(x));
     }
+    $$("a.pj__chip").forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (!t) return; e.preventDefault(); scrollToEl(t); }));
+
+    /* Next project in the same world */
+    const at = P.indexOf(p), next = P.slice(at + 1).concat(P.slice(0, at)).find((q) => q.world === p.world && q.client !== p.client);
+    const nx = $("[data-p-next]");
+    if (next && nx) {
+      nx.href = `prosjekt.html?p=${next.slug}`;
+      nx.innerHTML = `<span class="pj__next-t"><span class="eyebrow">${T("Neste prosjekt", "Next project")}</span><span class="h-lg">${esc(L(next, "title"))} <span class="arw" aria-hidden="true"></span></span></span><img src="${U(next.images[0].s)}" alt="" loading="lazy">`;
+    } else if (nx) nx.hidden = true;
   }
 
   /* ---------- Blog: listing + single post ---------- */

@@ -1,20 +1,39 @@
 <!-- key: prosjekt | tone: stein | title: Prosjekt~Project | desc: Prosjekt fra EE Studio.~A project by EE Studio. -->
 
 <article class="pj" data-proj>
+  <div class="wrap"><p class="eyebrow pj__eye"><a href="arbeid.html">[[Arbeid||Work]]</a>&nbsp;·&nbsp;<span data-p="world"></span></p></div>
   <div class="wrap pj__grid">
     <aside class="pj__info">
-      <div class="pj__top"><p class="eyebrow"><a href="arbeid.html">[[Arbeid||Work]]</a>&nbsp;·&nbsp;<span data-p="world"></span></p><span class="pj__count" data-p-count></span></div>
-      <h1 class="h-xl" data-p="title"></h1>
+      <h1 class="h-xl pj__title" data-p="title"></h1>
       <p class="lead" data-p="desc"></p>
       <div class="pj__long" data-p-long><div></div></div>
       <button class="pj__more" type="button" data-p-more hidden><span>[[Les mer||Read more]]</span> <span class="arw arw--down" aria-hidden="true"></span></button>
-      <dl class="pj__meta"><dt>[[Kunde||Client]]</dt><dd data-p="client"></dd><dt data-pm="oppdrag">[[Oppdrag||Assignment]]</dt><dd data-pm="oppdrag" data-p="oppdrag"></dd><dt data-pm="bruk">[[Brukes til||Used for]]</dt><dd data-pm="bruk" data-p="bruk"></dd><dt data-pm="sted">[[Sted||Location]]</dt><dd data-pm="sted" data-p="sted"></dd></dl>
-      <div class="pj__svc" data-p-svc role="group" aria-label="[[Vis bilder for tjeneste||Show images for service]]"></div>
-      <a class="pill pill--korall" data-p-cta href="kontakt.html" style="justify-self:start">[[Vil du ha noe lignende?||Want something similar?]] <span class="arw" aria-hidden="true"></span></a>
+      <dl class="pj__meta">
+        <dt>[[Kunde||Client]]</dt><dd data-p="client"></dd>
+        <dt>[[Prosjekt||Project]]</dt><dd data-p="oppdrag"></dd>
+        <dt data-pm="bruk" data-p-bruk-lbl></dt><dd data-pm="bruk" data-p="bruk"></dd>
+        <dt data-pm="sted">[[Sted||Location]]</dt><dd data-pm="sted" data-p="sted"></dd>
+        <dt data-pm="url">[[Nettside||Website]]</dt><dd data-pm="url" data-p="url"></dd>
+        <dt>[[Tjenester||Services]]</dt><dd><div class="pj__svc" data-p-svc></div></dd>
+      </dl>
+      <a class="pill pill--korall pj__go" data-p-cta href="kontakt.html">[[Vil du ha noe lignende?||Want something similar?]] <span class="arw" aria-hidden="true"></span></a>
     </aside>
-    <div class="pj__media" data-p-media></div>
+    <figure class="pj__hero" data-p-hero></figure>
   </div>
 </article>
+
+<nav class="pj__sub" data-p-sub hidden aria-label="[[Deler av prosjektet||Parts of the project]]"><div class="wrap pj__subin" data-p-subin></div></nav>
+
+<div class="pj__gal" data-p-gal></div>
+
+<section class="wrap pj__end">
+  <div class="pj__cta" data-reveal>
+    <p class="eyebrow">[[Neste steg||Next step]]</p>
+    <h2 class="h-xxl">[[Vil du ha noe <span class="s">lignende?</span>||Want something <span class="s">similar?</span>]]</h2>
+    <a class="pill pill--lg pill--korall" data-p-cta2 href="kontakt.html">[[La oss ta en prat!||Let's have a chat!]] <span class="arw" aria-hidden="true"></span></a>
+  </div>
+  <a class="pj__next" data-p-next href="arbeid.html" data-reveal></a>
+</section>
 
 <section class="panel panel--surface" data-wg data-related data-limit="3">
   <div class="wrap">
@@ -22,5 +41,3 @@
     <div class="wg" data-track></div>
   </div>
 </section>
-
-{{> gs}}
