@@ -1793,3 +1793,5 @@ main { --header: 0px; }
   .ftr__review > * { grid-column: 1 / -1 !important; }
   .ftr__cta { justify-self: start; justify-items: start; text-align: left; }
 }
+/* Footer bottom bar: terms link and "Powered by Kilowott" grouped on the right */
+.ftr__links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
