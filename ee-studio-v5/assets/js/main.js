@@ -414,13 +414,26 @@
   /* ---------- Lightbox ---------- */
   let lbList = [], lbI = 0;
   const lb = $("[data-lb]");
-  const openLb = (i) => { lbI = i; $("img", lb).src = lbList[i]; $("[data-lb-count]", lb).textContent = `${i + 1} / ${lbList.length}`; lb.classList.add("is-on"); lb.setAttribute("aria-hidden", "false"); lenis && lenis.stop(); $("[data-lb-close]", lb).focus(); };
+  let lbKey = "";
+  const lbThumbs = () => {
+    const box = $("[data-lb-thumbs]", lb); if (!box) return;
+    const key = lbList.join("|");
+    if (key !== lbKey) {
+      lbKey = key;
+      box.innerHTML = lbList.length > 1 ? lbList.map((src, k) => `<button type="button" class="lb__thumb" data-k="${k}" aria-label="${k + 1} / ${lbList.length}"><img src="${src}" alt="" loading="lazy" decoding="async"></button>`).join("") : "";
+    }
+    box.hidden = lbList.length < 2;
+    $$(".lb__thumb", box).forEach((b, k) => { const on = k === lbI; b.classList.toggle("is-on", on); b.setAttribute("aria-current", on ? "true" : "false"); if (on) { const l = b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; box.scrollTo({ left: l, behavior: lb.classList.contains("is-on") ? "smooth" : "auto" }); } });
+  };
+  const openLb = (i) => { lbI = i; $(".lb__img", lb).src = lbList[i]; $("[data-lb-count]", lb).textContent = `${i + 1} / ${lbList.length}`; lb.classList.add("is-on"); lb.setAttribute("aria-hidden", "false"); lbThumbs(); lenis && lenis.stop(); $("[data-lb-close]", lb).focus(); };
   function closeLb() { if (!lb || !lb.classList.contains("is-on")) return; lb.classList.remove("is-on"); lb.setAttribute("aria-hidden", "true"); lenis && lenis.start(); }
   if (lb) {
     $("[data-lb-close]", lb).addEventListener("click", closeLb);
     $("[data-lb-prev]", lb).addEventListener("click", () => openLb((lbI - 1 + lbList.length) % lbList.length));
     $("[data-lb-next]", lb).addEventListener("click", () => openLb((lbI + 1) % lbList.length));
     lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    const tb = $("[data-lb-thumbs]", lb);
+    tb && tb.addEventListener("click", (e) => { const b = e.target.closest(".lb__thumb"); if (b) openLb(+b.dataset.k); });
     addEventListener("keydown", (e) => { if (!lb.classList.contains("is-on")) return; if (e.key === "ArrowRight") openLb((lbI + 1) % lbList.length); if (e.key === "ArrowLeft") openLb((lbI - 1 + lbList.length) % lbList.length); });
   }
 
