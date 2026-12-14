@@ -141,11 +141,37 @@
       if (!img) { img = document.createElement("img"); img.src = U(src); img.dataset.src = src; img.alt = ""; media.appendChild(img); fit(img); }
       $$("img", media).forEach((x) => x.classList.toggle("is-on", x === img));
     };
+    // Progress line: fills under the open service, then moves on to the next. Hover pauses it.
+    const auto = !reduced;
+    const bar = (row) => {
+      $$(".wid__prog", w).forEach((x) => x.parentNode.removeChild(x));
+      if (!auto) return;
+      const pr = document.createElement("span"); pr.className = "wid__prog"; pr.setAttribute("aria-hidden", "true");
+      const i = document.createElement("i"); pr.appendChild(i); row.appendChild(pr);
+      i.addEventListener("animationend", () => {
+        const rows = $$(".wid__row", row.parentElement);
+        select(rows[(rows.indexOf(row) + 1) % rows.length]);
+      });
+    };
     const select = (row) => {
       const list = row.parentElement;
       $$(".wid__row", list).forEach((r) => { r.classList.toggle("is-on", r === row); $(".wid__btn", r).setAttribute("aria-expanded", String(r === row)); });
       setImg(row.dataset.img);
+      bar(row);
     };
+    if (auto) {
+      w.classList.add("wid--auto");
+      $$(".wid__list", w).forEach((l) => {
+        l.addEventListener("mouseenter", () => w.classList.add("is-paused"));
+        l.addEventListener("mouseleave", () => w.classList.remove("is-paused"));
+        l.addEventListener("focusin", () => w.classList.add("is-paused"));
+        l.addEventListener("focusout", () => w.classList.remove("is-paused"));
+      });
+      new IntersectionObserver((es) => es.forEach((e) => w.classList.toggle("is-away", !e.isIntersecting)), { threshold: 0.25 }).observe(w);
+      const first = $$(".wid__list", w).find((l) => !l.hidden) || w;
+      const on = $(".wid__row.is-on", first) || $(".wid__row", first);
+      if (on) bar(on);
+    }
     $$(".wid__row", w).forEach((r) => {
       $(".wid__btn", r).addEventListener("click", () => select(r));
       if (fine) r.addEventListener("mouseenter", () => select(r));
