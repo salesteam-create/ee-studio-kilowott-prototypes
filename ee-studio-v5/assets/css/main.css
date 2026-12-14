@@ -1643,3 +1643,16 @@ main { --header: 0px; }
 .partner--prose { grid-template-columns: minmax(0, 1fr) auto; }
 .partner--prose .partner__head .h-lg { max-width: 34ch; line-height: 1.08; }
 @media (max-width: 1000px) { .partner--prose { grid-template-columns: minmax(0, 1fr); } .partner--prose .partner__head .h-lg { max-width: none; } }
+/* Button arrows: round badge like the header "Book a call" button (arrow takes the button colour) */
+.btn-ar { display: inline-grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: currentColor; transition: transform .35s var(--ease); }
+.btn-ar .arw { width: .85rem; height: .85rem; transition: color .3s; }
+.ap__btn .btn-ar .arw { color: var(--brun); }
+.ap--korall .ap__btn .btn-ar .arw { color: var(--krem); }
+.partner__btn .btn-ar .arw { color: var(--korall); }
+@media (hover: hover) {
+  .ap__btn:hover .btn-ar, .partner__btn:hover .btn-ar { transform: translate(2px, -2px); }
+  .ap__btn:hover .btn-ar .arw { color: var(--skog); }
+  .ap--korall .ap__btn:hover .btn-ar .arw { color: var(--brun); }
+  .partner--prose .partner__btn:hover .btn-ar .arw { color: var(--krem); }
+}
+@media (hover: hover) { .pill.partner__btn:hover .btn-ar .arw.arw--up:not(.arw--down) { transform: rotate(-45deg); } }
