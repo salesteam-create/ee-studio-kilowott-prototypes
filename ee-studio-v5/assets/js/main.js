@@ -548,7 +548,7 @@
 
   $$("[data-blog]").forEach((box) => {
     const feat = $("[data-feat]", box), track = $("[data-track]", box);
-    let cat = params.get("kategori") || "";
+    let cat = "";
     const f = POSTS[0];
     if (f && feat) {
       feat.href = `innlegg.html?p=${f.slug}`;
