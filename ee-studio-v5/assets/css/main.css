@@ -1447,12 +1447,6 @@ main { --header: 0px; }
 .rcard__tile[data-tone="concept"] { background: var(--t-concept); }
 .rcard__tile[data-tone="foto"] { background: var(--t-foto); }
 [data-theme="foto"] .rcard__tile[data-tone] { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
-.catbar__dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .5rem; vertical-align: .05em; background: var(--t-print); box-shadow: inset 0 0 0 1px rgba(34,45,29,.18); }
-.catbar__b[data-tone="id"] .catbar__dot { background: var(--t-id); }
-.catbar__b[data-tone="pack"] .catbar__dot { background: var(--t-pack); }
-.catbar__b[data-tone="exhib"] .catbar__dot { background: var(--t-exhib); }
-.catbar__b[data-tone="concept"] .catbar__dot { background: var(--t-concept); }
-.catbar__b[data-tone="foto"] .catbar__dot { display: none; }
 /* the projects section gets its own soft coral background so the cards stand out */
 [data-theme="design"] .panel[data-wg], body:not([data-theme="foto"]) section[data-wg].panel--surface { background: color-mix(in srgb, #F07067 9%, #FFFDF9); }
 

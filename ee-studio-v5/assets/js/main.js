@@ -255,7 +255,7 @@
         const rank = (c) => { const i = ORDER.indexOf(c); return i < 0 ? 99 : i; };
         const cats = list.flatMap(G).filter((v, i, a) => a.indexOf(v) === i).sort((x, y) => rank(x) - rank(y));
         if (!cats.includes(cat)) cat = cats[0] || "";
-        catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" data-tone="${world === "foto" ? "foto" : toneOfCat(c)}" aria-pressed="${c === cat}"><i class="catbar__dot" aria-hidden="true"></i>${esc(c)}</button>`).join("");
+        catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" data-tone="${world === "foto" ? "foto" : toneOfCat(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
         $$("button", catbar).forEach((b, i) => b.addEventListener("click", () => { cat = cats[i]; render(); }));
         list = list.filter((p) => G(p).includes(cat));
         if (all) all.href = `arbeid.html?spor=${world}`;
