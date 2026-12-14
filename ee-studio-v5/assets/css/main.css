@@ -1282,3 +1282,15 @@ html { font-size: 16px; }
 /* Hero word: slower, softer change */
 .hero__h .swap > span { transition: transform 1.1s cubic-bezier(.22,.61,.36,1), opacity .9s ease; }
 .hero__h .swap > span.is-up { transition: transform 1.1s cubic-bezier(.22,.61,.36,1), opacity .6s ease; }
+/* What I do (Dec 14): no numbers, big titles like the earlier version, two buttons per service */
+.wid__btn { grid-template-columns: minmax(0, 1fr) auto; }
+.wid__t { font-size: clamp(2.2rem, 4.2vw, 4.4rem); line-height: 1; }
+.wid__desc p { padding-left: 0; }
+.wid__desc p.wid__links { display: flex; flex-wrap: wrap; gap: .7rem; padding-top: .4rem; }
+.wid__desc p.wid__links a { white-space: nowrap; }
+.wid__links .pill { height: 3rem; }
+.wid__desc p a.wid__see { color: var(--ink); }
+[data-theme="foto"] .wid__desc p a.wid__see, .is-dark .wid__desc p a.wid__see { color: var(--krem); }
+.wid__desc p a.pill--korall { color: var(--on-korall); }
+@media (max-width: 640px) { .wid__t { font-size: clamp(1.8rem, 8.5vw, 2.4rem); } .wid__btn { grid-template-columns: minmax(0, 1fr) auto; } }
+@media (hover: hover) { .wid__desc p a.pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); } .wid__desc p a.wid__see:hover { background: var(--ink); border-color: var(--ink); color: var(--page); } }

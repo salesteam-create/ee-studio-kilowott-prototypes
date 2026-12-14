@@ -29,9 +29,7 @@ FOTO = [
   ("Kampanje- og produktbilder", "Campaign and product photos", "Før kunden kjøper produktet, kjøper de inntrykket av det. Bilder som fremhever kvalitet, detaljer og håndverk.", "Before customers buy the product, they buy the impression of it. Images that bring out quality, detail and craft."),
   ("Eventfoto", "Event photography", "Konferanser, messer, seminarer og konserter, dokumentert med et naturlig og dokumentarisk uttrykk.", "Conferences, trade fairs, seminars and concerts, documented in a natural, documentary style.")]),
  ("Privat", "Private", "Bilder som blir mer verdifulle for hvert år, med et naturlig og tidløst uttrykk.", "Photos that become more precious every year, in a natural, timeless style.", "benedicte-isak-3", [
-  ("Familie", "Family", "Nærhet, latter og små øyeblikk, i en avslappet fotografering hvor alle kan være seg selv.", "Closeness, laughter and small moments, in a relaxed shoot where everyone can be themselves."),
-  ("Gravid", "Pregnancy", "Elegante og naturlige bilder som bevarer forventningen og gleden før et nytt familiemedlem kommer.", "Elegant, natural photos that hold on to the anticipation before a new family member arrives."),
-  ("Konfirmasjon", "Confirmation", "En milepæl verdt å huske, fotografert med et personlig og tidløst uttrykk, alene eller med familien.", "A milestone worth remembering, photographed in a personal, timeless style, alone or with family."),
+  ("Par", "Couples", "Nærhet, blikk og det som gjør dere til dere, i en avslappet fotografering for forlovelse, jubileum eller bare fordi.", "Closeness, looks and what makes you you, in a relaxed shoot for an engagement, an anniversary or just because."),
   ("Bryllup", "Wedding", "Historien om dagen dere aldri får tilbake, fortalt gjennom følelsene, menneskene og de små øyeblikkene.", "The story of a day you'll never get back, told through the emotions, the people and the small moments.")]),
 ]
 

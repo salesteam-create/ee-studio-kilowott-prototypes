@@ -49,15 +49,9 @@ BEDRIFT = [
 ]
 
 PRIVAT = [
- ("par-2", "Familie", "Family",
-  "Familiebilder handler om nærhet, latter og små øyeblikk. Jeg legger til rette for en avslappet fotografering hvor både barn og voksne kan være seg selv.",
-  "Family photos are about closeness, laughter and small moments. I keep the shoot relaxed so both children and adults can be themselves."),
- ("par-1", "Gravid", "Pregnancy",
-  "Graviditeten er en unik fase i livet. Sammen skaper vi elegante og naturlige bilder som bevarer forventningen og gleden før et nytt familiemedlem kommer til verden.",
-  "Pregnancy is a unique time. Together we create elegant, natural photos that hold on to the anticipation and joy before a new family member arrives."),
- ("portretter-1", "Konfirmasjon", "Confirmation",
-  "En milepæl verdt å huske. Jeg fotograferer konfirmanten med et personlig og tidløst uttrykk, enten alene eller sammen med familien.",
-  "A milestone worth remembering. I photograph the confirmand in a personal, timeless style, alone or with the family."),
+ ("par-2", "Par", "Couples",
+  "Parbilder handler om dere to: nærheten, blikkene og det som gjør dere til dere. Jeg legger til rette for en avslappet fotografering hvor dere kan være dere selv, enten det er forlovelse, jubileum eller bare fordi.",
+  "Couple photos are about the two of you: the closeness, the looks and what makes you you. I keep the shoot relaxed so you can be yourselves, whether it's an engagement, an anniversary or just because."),
  ("benedicte-isak-3", "Bryllup", "Wedding",
   "Bryllupsdagen går fort, men bildene av minnene blir igjen. Jeg dokumenterer dagen med et naturlig og dokumentarisk uttrykk, med fokus på følelsene, menneskene og de små øyeblikkene.",
   "A wedding day goes fast, but the pictures stay. I document the day in a natural, documentary style, focusing on the emotions, the people and the small moments."),
@@ -69,10 +63,10 @@ def rows(items, link, start=1):
         on = i == 0
         out.append(
             f'<div class="wid__row{" is-on" if on else ""}" data-img="assets/work/{img}.webp">'
-            f'<button class="wid__btn" type="button" aria-expanded="{str(on).lower()}"><span class="wid__n">{start + i:02d}</span>'
+            f'<button class="wid__btn" type="button" aria-expanded="{str(on).lower()}">'
             f'<span class="wid__t">[[{no}||{en}]]</span><span class="wid__go"><span class="arw"></span></span></button>'
             f'<div class="wid__desc"><div><p>[[{tno}||{ten}]]</p>'
-            f'<p class="wid__links"><a class="textlink" href="{link}">[[Se hva jeg tilbyr||See what I offer]] <span class="circ"><span class="arw"></span></span></a></p></div></div></div>')
+            f'<p class="wid__links"><a class="pill wid__see" href="{link}">[[Se hva jeg tilbyr||See what I offer]] <span class="arw" aria-hidden="true"></span></a><a class="pill pill--korall" href="kontakt.html">[[La oss ta en prat||Let&#39;s talk]] <span class="arw" aria-hidden="true"></span></a></p></div></div></div>')
     return "".join(out)
 
 def section(title, toggle, lists, first_img, foot_world):
@@ -85,7 +79,6 @@ def section(title, toggle, lists, first_img, foot_world):
     <figure class="wid__media" data-wid-media><img class="is-on" src="assets/work/{first_img}.webp" alt="" loading="lazy"></figure>
     <div>
       {lists}
-      <div class="wid__foot"><a class="textlink" href="arbeid.html{"?spor=" + foot_world if foot_world else ""}">[[Utforsk mer||Explore more]] <span class="circ"><span class="arw"></span></span></a><a class="pill pill--korall" href="kontakt.html{"?tema=" + foot_world if foot_world else ""}">[[La oss ta en prat||Let's talk]] <span class="arw" aria-hidden="true"></span></a></div>
     </div>
   </div>
 </section>
