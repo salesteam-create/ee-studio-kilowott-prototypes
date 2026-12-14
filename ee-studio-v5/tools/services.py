@@ -110,7 +110,7 @@ DPAGE = [
 dfoot = ('<div class="wid__foot"><a class="textlink wid__more" href="arbeid.html?spor=design">[[Utforsk mer||Explore more]] <span class="circ"><span class="arw"></span></span></a>'
          '<button class="pill pill--korall" type="button" data-drawer-open>[[La oss ta en prat||Let&#39;s talk]]</button></div>')
 (ROOT / "wid-design.html").write_text(section(offer_t, "",
-    f'<div class="wid__list" data-grp="design">{rows(DPAGE, "arbeid.html?spor=design", num=True, see="[[Se prosjekter||See projects]]")}</div>', DPAGE[0][0], "design", " wid--num", dfoot), encoding="utf-8")
+    f'<div class="wid__list" data-grp="design">{rows(DPAGE, "arbeid.html?spor=design", see="[[Se prosjekter||See projects]]")}</div>', DPAGE[0][0], "design", " wid--num", dfoot), encoding="utf-8")
 (ROOT / "wid-foto.html").write_text(section(offer_t, seg("bedrift", "[[Bedrift||Business]]", "privat", "[[Privat||Private]]"),
     f'<div class="wid__list" data-grp="bedrift"><p class="wid__intro">[[Profesjonelle bilder som styrker merkevaren.||Professional photos that strengthen your brand.]]</p>{rows(BEDRIFT, "arbeid.html?spor=foto&amp;kunde=bedrift")}</div>'
     f'<div class="wid__list" data-grp="privat" hidden><p class="wid__intro">[[Bilder som blir mer verdifulle for hvert år.||Photos that become more precious every year.]]</p>{rows(PRIVAT, "arbeid.html?spor=foto&amp;kunde=privat")}</div>', BEDRIFT[0][0], "foto"), encoding="utf-8")
