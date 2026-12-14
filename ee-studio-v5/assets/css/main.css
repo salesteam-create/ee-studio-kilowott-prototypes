@@ -1595,3 +1595,13 @@ main { --header: 0px; }
 @media (max-width: 640px) { .aphead--center h1 br { display: none; } .aphead--center h1 { max-width: 13ch; } }
 /* Prices hero: let the headline wrap naturally on phones */
 @media (max-width: 640px) { [data-page="priser"] .phero h1 br { display: none; } }
+/* Pricing switches: main toggle centred, client type on the right, photo categories centred below */
+.aptoggle { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem 1.4rem; }
+.aptoggle__main { grid-column: 2; grid-row: 1; }
+.aptoggle > .aptoggle__sub:not(.aptoggle__cats) { grid-column: 3; grid-row: 1; justify-self: end; }
+.aptoggle__cats { grid-column: 1 / -1; grid-row: 2; justify-self: center; justify-content: center; }
+.aptoggle__cats[hidden] { display: none; }
+@media (max-width: 900px) {
+  .aptoggle { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .aptoggle__main, .aptoggle > .aptoggle__sub:not(.aptoggle__cats), .aptoggle__cats { grid-column: 1; grid-row: auto; justify-self: center; }
+}
