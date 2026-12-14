@@ -206,12 +206,22 @@
   const services = (p) => [p, ...realSiblings(p)].map((q) => L(q, "cat")).filter((v, i, a) => a.indexOf(v) === i);
   const NOT_CO = /^(Bryllup|Utstilling|Bacheloroppgave|Materialstudie|Parportrett|Universitetet i Bergen|Equinor, Inspirit365 m\.fl\.)$/;
   const cname = (p) => (p.kunde === "privat" || NOT_CO.test(p.client) ? L(p, "title") : L(p, "client"));
-  const TILES = ["salvie", "aprikos", "stein", "fersken", "sage", "sand"];
-  const rcard = (p, n, sub) => {
+  /* Colour code: one colour per service, so visitors learn to read it */
+  const SVC = ["Identitet og logo", "Emballasje", "Utstilling og stand", "Trykksaker", "Konsept og materialer", "Merkevarebygging"];
+  const SVC_EN = ["Identity and logo", "Packaging", "Exhibitions and stands", "Print", "Concept and materials", "Branding"];
+  const TONE = ["id", "pack", "exhib", "print", "concept", "id"];
+  const toneOfCat = (c) => { let i = SVC.indexOf(c); if (i < 0) i = SVC_EN.indexOf(c); return i < 0 ? "" : TONE[i]; };
+  const toneOf = (p, world, cat) => {
+    if (world === "foto" || (!world && p.world === "foto")) return "foto";
+    if (cat && toneOfCat(cat)) return toneOfCat(cat);
+    const t = (p.tags && p.tags.design) || [];
+    return (t.length && toneOfCat(t[0])) || (p.world === "foto" ? "foto" : "print");
+  };
+  const rcard = (p, n, sub, tone) => {
     const imgs = p.images.slice(0, 6).map((im, k) => `<img src="${U(im.s)}" alt="${k ? "" : esc(L(p, "title"))}" class="${k ? "" : "is-on"}" loading="lazy" decoding="async">`).join("");
     const svc = services(p).map((v) => `<span>[${esc(v.toLowerCase())}]</span>`).join(" ");
     return `<a class="rcard" href="prosjekt.html?p=${p.slug}" data-reveal style="--d:${(n % 3) * 90}ms">
-      <div class="rcard__tile rcard__tile--${TILES[n % TILES.length]}" data-cyc><div class="rcard__frame">${imgs}</div></div>
+      <div class="rcard__tile" data-tone="${tone || "print"}" data-cyc><div class="rcard__frame">${imgs}</div></div>
       <span class="rcard__name"><span class="roll" data-t="${esc(cname(p))}">${esc(cname(p))}</span></span>
       <span class="rcard__svc">${svc}</span>${sub ? `<span class="rcard__sub">${services(p).map(esc).join(" · ")}</span>` : ""}</a>`;
   };
@@ -245,7 +255,7 @@
         const rank = (c) => { const i = ORDER.indexOf(c); return i < 0 ? 99 : i; };
         const cats = list.flatMap(G).filter((v, i, a) => a.indexOf(v) === i).sort((x, y) => rank(x) - rank(y));
         if (!cats.includes(cat)) cat = cats[0] || "";
-        catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+        catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" data-tone="${world === "foto" ? "foto" : toneOfCat(c)}" aria-pressed="${c === cat}"><i class="catbar__dot" aria-hidden="true"></i>${esc(c)}</button>`).join("");
         $$("button", catbar).forEach((b, i) => b.addEventListener("click", () => { cat = cats[i]; render(); }));
         list = list.filter((p) => G(p).includes(cat));
         if (all) all.href = `arbeid.html?spor=${world}`;
@@ -253,7 +263,7 @@
       if (limit) list = list.slice(0, limit);
       const total = list.length;
       if (step) list = list.slice(0, shown);
-      const roud = box.hasAttribute("data-roud"), mk = (q, n) => rcard(q, n, !roud);
+      const roud = box.hasAttribute("data-roud"), mk = (q, n) => rcard(q, n, !roud, toneOf(q, world, catbar ? cat : ""));
       track.classList.add("wg--roud");
       track.innerHTML = list.length ? list.map((q, n) => mk(q, n)).join("") : `<p class="empty">${T("Ingen prosjekter her ennå.", "No projects here yet.")}</p>`;
       cyc(track);
