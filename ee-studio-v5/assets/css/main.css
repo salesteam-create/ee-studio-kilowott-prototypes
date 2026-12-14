@@ -1361,3 +1361,8 @@ html { font-size: 16px; }
 /* Dec 14: slower hero word change */
 .hero__h .swap > span, .hero__h .swap > span.is-up { transition: opacity 1.2s ease, filter 1.2s ease; }
 .hero__h .swap > span.is-on { transition: opacity 1.4s ease 1s, filter 1.4s ease 1s; }
+
+/* Dec 14: Get started: more room between text and image, second button "See my work" */
+@media (min-width: 1001px) { .gs__body { padding-right: clamp(56px, 7vw, 120px); } }
+.gs__work { border: 1.5px solid var(--brun); color: var(--brun); background: transparent; }
+@media (hover: hover) { .gs__work:hover { background: var(--brun); color: var(--krem); } }
