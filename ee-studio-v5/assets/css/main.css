@@ -1482,3 +1482,9 @@ main { --header: 0px; }
 }
 /* Short testimonials: narrower line length so they read as a compact block */
 .qx .quote.quote--short blockquote { max-width: 34ch; }
+/* Stronger colour code so each service reads clearly (green = identity/branding, peach = packaging,
+   rose = exhibitions, sand = print, yellow = concept; photo types in deeper earthy tones) */
+:root {
+  --t-id: #CDD3A0; --t-pack: #F9C3A2; --t-exhib: #E9AEA3; --t-print: #D9CAB4; --t-concept: #F3D28C; --t-foto: #C2AE95;
+  --t-f-work: #C2AE95; --t-f-prod: #D2AE98; --t-f-event: #DDA58A; --t-f-int: #CFC3B5; --t-f-port: #E7B9AE; --t-f-wed: #E9D1A8;
+}
