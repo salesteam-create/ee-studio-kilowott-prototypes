@@ -1366,3 +1366,23 @@ html { font-size: 16px; }
 @media (min-width: 1001px) { .gs__body { padding-right: clamp(56px, 7vw, 120px); } }
 .gs__work { border: 1.5px solid var(--brun); color: var(--brun); background: transparent; }
 @media (hover: hover) { .gs__work:hover { background: var(--brun); color: var(--krem); } }
+
+/* Dec 14: service heroes: no side image; headline left, intro + CTA right, aligned to the headline's last line */
+.shero__grid--split { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: clamp(40px, 6vw, 110px); }
+.shero__grid--split .shero__copy { gap: 1.2rem; }
+.shero__grid--split .h-xxl { font-size: clamp(2.8rem, 6vw, 6.4rem); line-height: .98; max-width: 14ch; }
+.shero__side { display: grid; gap: 1.6rem; justify-items: start; padding-bottom: .5em; }
+.shero__side .lead { font-size: clamp(1.05rem, 1.15vw, 1.2rem); line-height: 1.6; max-width: 32rem; opacity: .85; }
+.shero__side .shero__btns { align-items: center; gap: 1.2rem; }
+.shero__more { color: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: .5rem; }
+@media (hover: hover) { .shero__more:hover { color: #F07067; } }
+@media (max-width: 1000px) {
+  .shero__grid--split { grid-template-columns: minmax(0, 1fr); row-gap: 1.6rem; }
+  .shero__grid--split .h-xxl { max-width: none; }
+  .shero__side { padding-bottom: 0; }
+}
+@media (min-width: 1001px) {
+  .shero__grid--split { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .shero__grid--split .h-xxl { max-width: 17ch; font-size: clamp(2.8rem, 5.6vw, 6rem); }
+}
+.shero__side .lead { opacity: .9; }
