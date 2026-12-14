@@ -1301,3 +1301,8 @@ html { font-size: 16px; }
 @media (hover: hover) { .wid__desc p a.wid__see:hover { background: none; color: var(--ink); } .wid__desc p a.wid__see:hover .arw { transform: translateX(4px); } }
 /* What I do: hovered service title in the accent colour */
 @media (hover: hover) { .wid__row:hover .wid__t, .wid__row.is-on:hover .wid__t { color: #E0584E; } [data-theme="foto"] .wid__row:hover .wid__t { color: var(--korall); } }
+
+/* Dec 14: What I do image in a landscape frame; portrait photos shown whole */
+.wid__media { aspect-ratio: 3 / 2; background: #DED6C8; }
+.wid__media img.is-tall { object-fit: contain; }
+@media (max-width: 1000px) { .wid__media { aspect-ratio: 16 / 10; } }

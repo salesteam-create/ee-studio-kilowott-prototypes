@@ -134,9 +134,11 @@
   /* ---------- What I do: hover / click a service ---------- */
   $$("[data-wid]").forEach((w) => {
     const media = $("[data-wid-media]", w);
+    const fit = (img) => { const f = () => img.classList.toggle("is-tall", img.naturalHeight > img.naturalWidth); img.complete ? f() : img.addEventListener("load", f, { once: true }); };
+    $$("img", media).forEach(fit);
     const setImg = (src) => {
       let img = $$("img", media).find((x) => x.getAttribute("src") === U(src) || x.dataset.src === src);
-      if (!img) { img = document.createElement("img"); img.src = U(src); img.dataset.src = src; img.alt = ""; media.appendChild(img); }
+      if (!img) { img = document.createElement("img"); img.src = U(src); img.dataset.src = src; img.alt = ""; media.appendChild(img); fit(img); }
       $$("img", media).forEach((x) => x.classList.toggle("is-on", x === img));
     };
     const select = (row) => {
