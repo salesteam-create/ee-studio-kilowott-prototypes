@@ -578,35 +578,37 @@
     document.title = `${plain(PL(p.title))} | EE Studio`;
     $$("[data-crumb-cur]").forEach((el) => { el.textContent = plain(PL(p.title)); });
     const alt = (k) => `${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k}`;
-    const fig = (k, cls = "") => `<figure class="${cls}" data-lbfig><img src="${pimg(p, k)}" alt="${alt(k)}" loading="lazy" decoding="async"></figure>`;
+    const img = (k, lazy = true) => `<img src="${pimg(p, k)}" alt="${alt(k)}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
     $("[data-post-cat]", art).textContent = PL(CATS[p.cat]);
     $("[data-post-title]", art).innerHTML = accent(PL(p.title));
     $("[data-post-lead]", art).textContent = PL(p.lead);
-    $("[data-post-facts]", art).innerHTML = [[T("Kategori", "Category"), PL(CATS[p.cat])], [T("Publisert", "Published"), fdate(p.date)], [T("Lesetid", "Reading time"), `${mins(p)} ${T("min", "min")}`], [T("Av", "By"), "Elisabet Edvardsen"]]
+    $$("figure[data-k]", art).forEach((f) => { f.innerHTML = img(+f.dataset.k, f.dataset.k !== "1"); });
+    const blocks = p.body.filter((b) => !b.q), q = p.body.find((b) => b.q);
+    const first = [], secs = [];
+    blocks.forEach((b) => { if (b.h) secs.push({ h: PL(b.h), ps: [] }); else (secs.length ? secs[secs.length - 1].ps : first).push(PL(b.p)); });
+    $("[data-post-first]", art).innerHTML = first.map((t) => `<p>${esc(t)}</p>`).join("");
+    const keyFor = (n) => (p.n > 2 ? 3 + (n % (p.n - 2)) : 1);
+    const qAt = Math.min(1, secs.length);
+    $("[data-post-body]", art).innerHTML = secs.map((s, n) =>
+      (q && n === qAt ? `<blockquote class="pst__quote">${esc(PL(q.q))}</blockquote>` : "") +
+      `<section class="pst__sec" data-sec="${keyFor(n)}"><h2>${esc(s.h)}</h2><div>${s.ps.map((t) => `<p>${esc(t)}</p>`).join("")}${n < p.n - 2 ? `<figure class="pst__inl" data-k="${keyFor(n)}">${img(keyFor(n))}</figure>` : ""}</div></section>`).join("") +
+      (q && qAt >= secs.length ? `<blockquote class="pst__quote">${esc(PL(q.q))}</blockquote>` : "");
+    $("[data-post-facts]", art).innerHTML = [[T("Kategori", "Category"), PL(CATS[p.cat])], [T("Publisert", "Published"), fdate(p.date)], [T("Lesetid", "Reading time"), `${mins(p)} min`], [T("Skrevet av", "Written by"), "Elisabet Edvardsen"]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    const hero = $(".pst__hero", art);
-    hero.innerHTML = `<img src="${pimg(p, 1)}" alt="${alt(1)}" fetchpriority="high">`;
-    const q = p.body.find((b) => b.q);
-    $("[data-post-aside]", art).innerHTML = (q ? `<blockquote class="pst__quote">${esc(PL(q.q))}</blockquote>` : "") +
-      `<div class="pst__by"><img src="${U("assets/work/elisabet.webp")}" alt="" loading="lazy"><div><b>Elisabet Edvardsen</b><span>${T("Grafisk designer og fotograf", "Graphic designer and photographer")}</span></div></div>`;
-    const blocks = p.body.filter((b) => !b.q);
-    const html = (b) => b.h ? `<h2>${esc(PL(b.h))}</h2>` : `<p>${esc(PL(b.p))}</p>`;
-    // split before the heading nearest the middle, so the wide photo sits between two sections
-    const hs = blocks.map((b, k) => (b.h && k > 0 ? k : -1)).filter((k) => k > 0);
-    const cut = hs.length ? hs.reduce((a, k) => (Math.abs(k - blocks.length / 2) < Math.abs(a - blocks.length / 2) ? k : a)) : blocks.length;
-    const rest = Array.from({ length: Math.max(0, p.n - 2) }, (_, k) => fig(k + 3)).join("");
-    $("[data-post-body]", art).innerHTML =
-      `<div class="pst__cols">${blocks.slice(0, cut).map(html).join("")}</div>` +
-      (p.n > 1 ? fig(2, "pst__wide") : "") +
-      (cut < blocks.length ? `<div class="pst__cols">${blocks.slice(cut).map(html).join("")}</div>` : "") +
-      (rest ? `<div class="pst__grid">${rest}</div>` : "");
+    const stage = $("[data-post-stage]", art);
+    stage.innerHTML = Array.from({ length: p.n }, (_, k) => `<figure data-k="${k + 1}"${k ? "" : ' class="is-on"'}>${img(k + 1, k > 0)}</figure>`).join("");
+    const show = (k) => $$("figure", stage).forEach((f) => f.classList.toggle("is-on", f.dataset.k === String(k)));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(e.target.dataset.sec); }), { rootMargin: "-45% 0px -45% 0px" });
+      $$("[data-sec]", art).forEach((el) => io.observe(el));
+    }
     const prev = POSTS[i + 1], next = POSTS[i - 1];
     $("[data-post-nav]", art).innerHTML =
       (prev ? `<a class="pnav__a" href="innlegg.html?p=${prev.slug}"><small><span class="arw arw--back"></span> ${T("Forrige innlegg", "Previous post")}</small><b>${esc(plain(PL(prev.title)))}</b></a>` : "<span></span>") +
       (next ? `<a class="pnav__a pnav__a--next" href="innlegg.html?p=${next.slug}"><small>${T("Neste innlegg", "Next post")} <span class="arw"></span></small><b>${esc(plain(PL(next.title)))}</b></a>` : "<span></span>");
     const rel = POSTS.filter((q) => q !== p).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 3);
     $("[data-post-related]").innerHTML = rel.map(postCard).join("");
-    art.addEventListener("click", (e) => { const f = e.target.closest("[data-lbfig]"); if (!f) return; const figs = $$("[data-lbfig]", art); lbList = figs.map((x) => $("img", x).src); openLb(figs.indexOf(f)); });
+    art.addEventListener("click", (e) => { const f = e.target.closest("figure[data-k]"); if (!f) return; lbList = Array.from({ length: p.n }, (_, k) => pimg(p, k + 1)); openLb(+f.dataset.k - 1); });
     reveal(document);
   }
 
