@@ -152,6 +152,22 @@ GRP = {"Visuell identitet": ("Identitet og logo", "Identity and logo"), "Logo": 
        "Trykksak": ("Trykksaker", "Print"), "Platecover": ("Trykksaker", "Print"), "Nettside": ("Digitalt", "Digital"),
        "Materialdesign": ("Konsept og materialer", "Concept and materials")}
 
+# Categories per project, from Elisabet's own descriptions. A project can sit in several
+# categories, and in both worlds when the job covered design and photo.
+DLAB = {"brand": ("Merkevarebygging", "Branding"), "pack": ("Emballasje", "Packaging"),
+        "exhib": ("Utstilling og stand", "Exhibitions and stands"), "print": ("Trykksaker", "Print"),
+        "concept": ("Konsept og materialer", "Concept and materials")}
+DTAGS = {"bolgen": ["brand"], "jaerenkaffiglede": ["pack"], "sandnes-havneterminal": ["brand"],
+         "not-so-far": ["exhib", "brand", "print"], "ma-exhibition": ["exhib", "brand", "print"],
+         "otd-energy": ["exhib"], "beyond-sight": ["exhib"], "fomo-works": ["print"], "sart": ["concept"],
+         "pluggi": ["brand"], "tyee": ["brand"], "ung-kreft": ["pack"], "fjordxplore": ["brand", "print"],
+         "kombucha-leather": ["concept"], "tilbring": ["brand"], "aud-horpestad": ["brand", "print"],
+         "bemba": ["brand"], "catharina": ["brand"], "knut-roertveit": ["print"], "diego-barretta": ["brand"],
+         # photo jobs that also included design work
+         "objektsikring": ["print"], "private-cruise": ["print"], "scantech": ["print"]}
+# design jobs that also included photography (photo category)
+FTAGS = {"jaerenkaffiglede": ("Produktbilder", "Product"), "fjordxplore": ("Situasjonsbilder", "Workplace")}
+
 src = DATA.read_text(encoding="utf-8")
 head, body = src.split("window.EE_PROJECTS = ", 1)
 data = json.loads(body.strip().rstrip(";"))
@@ -163,5 +179,18 @@ for p in data:
         p["grp"], p["grp_en"] = GRP[p["cat"]]
     if p["slug"] in P:
         p.update(P[p["slug"]])
+    if p["slug"] == "tilbring":
+        p["cat"], p["cat_en"] = "Visuell identitet og nettside", "Visual identity and website"
+    tags = {}
+    if p["slug"] in DTAGS:
+        k = DTAGS[p["slug"]]
+        tags["design"] = ([DLAB[x][0] for x in k], [DLAB[x][1] for x in k])
+    if p["world"] == "foto":
+        tags["foto"] = ([p["cat"]], [p["cat_en"]])
+    if p["slug"] in FTAGS:
+        tags["foto"] = ([FTAGS[p["slug"]][0]], [FTAGS[p["slug"]][1]])
+    p["tags"] = {w: v[0] for w, v in tags.items()}
+    p["tags_en"] = {w: v[1] for w, v in tags.items()}
+    p.pop("grp", None); p.pop("grp_en", None)
 DATA.write_text(head + "window.EE_PROJECTS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
 print("updated", sum(p["slug"] in P for p in data), "projects")

@@ -195,6 +195,8 @@
       <div class="wcard__img"><span class="wcard__badge">${worldName(p.world)}</span><img src="${U(p.images[0].s)}" alt="${esc(L(p, "title"))}" loading="lazy" decoding="async">${second}<span class="wcard__go"><span class="arw arw--up"></span></span></div>
       <span class="wcard__name"><span class="roll" data-t="${esc(cname(p))}">${esc(cname(p))}</span></span><span class="wcard__svc">${services(p).map(esc).join(" · ")}</span></a>`;
   };
+  const inW = (p, w) => !w || p.world === w || !!(p.tags && p.tags[w]);
+  const tagsIn = (p, w) => { const t = (EN ? p.tags_en : p.tags) || {}; return t[w || p.world] || [L(p, "cat")]; };
   $$("[data-wg]").forEach((box) => {
     const track = $("[data-track]", box), count = $("[data-count]", box);
     const limit = +box.dataset.limit || 0, step = +box.dataset.step || 0;
@@ -210,14 +212,14 @@
     if (step) { moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "pill pill--lg more"; track.after(moreBtn); moreBtn.addEventListener("click", () => { if (moreBtn.dataset.mode === "less") { shown = step; render(); scrollToEl(box); } else { shown += step; render(); } }); }
     const catbar = $("[data-catbar]", box); let cat = "";
     function render() {
-      let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => (!world || p.world === world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
+      let list = picks[world] ? picks[world].map(bySlug).filter(Boolean) : P.filter((p) => inW(p, world) && (!kunde || p.kunde === kunde) && p.slug !== exclude);
       if (catbar) {
-        const G = (p) => (p.grp ? L(p, "grp") : L(p, "cat"));
-        const cats = list.map(G).filter((v, i, a) => a.indexOf(v) === i);
+        const G = (p) => tagsIn(p, world);
+        const cats = list.flatMap(G).filter((v, i, a) => a.indexOf(v) === i);
         if (!cats.includes(cat)) cat = cats[0] || "";
         catbar.innerHTML = cats.map((c) => `<button type="button" class="catbar__b" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
         $$("button", catbar).forEach((b, i) => b.addEventListener("click", () => { cat = cats[i]; render(); }));
-        list = list.filter((p) => G(p) === cat);
+        list = list.filter((p) => G(p).includes(cat));
         if (all) all.href = `arbeid.html?spor=${world}`;
       }
       if (limit) list = list.slice(0, limit);
@@ -236,7 +238,7 @@
       }
       $$("[data-w]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
       $$("[data-k]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kunde)));
-      $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => (!w || p.world === w) && (!kunde || p.kunde === kunde)).length; });
+      $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => inW(p, w) && (!kunde || p.kunde === kunde)).length; });
       seg(box);
       reveal(track);
     }
