@@ -1774,3 +1774,6 @@ main { --header: 0px; }
 .ableed__frame img { transform: scale(calc(1.18 - var(--p) * .18)); transform-origin: center; will-change: transform; }
 @media (max-width: 900px) { .ableed__frame { aspect-ratio: 4 / 3; clip-path: inset(calc((1 - var(--p)) * 10%) calc((1 - var(--p)) * 12%) round calc(var(--r) + (1 - var(--p)) * 8px)); } }
 @media (prefers-reduced-motion: reduce) { .aflow > .ableed { --p: 1 !important; } }
+
+/* About bio: sticky statement clears the fixed header (--header is 0 inside main) */
+.abio2__l { top: calc(84px + var(--g) + 24px); }
