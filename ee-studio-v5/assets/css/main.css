@@ -1593,3 +1593,5 @@ main { --header: 0px; }
 .aphead--center .eyebrow { justify-content: center; }
 .aphead--center .h-xl { max-width: none; margin-top: .9rem; }
 @media (max-width: 640px) { .aphead--center h1 br { display: none; } .aphead--center h1 { max-width: 13ch; } }
+/* Prices hero: let the headline wrap naturally on phones */
+@media (max-width: 640px) { [data-page="priser"] .phero h1 br { display: none; } }
