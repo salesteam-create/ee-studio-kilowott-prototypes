@@ -558,9 +558,9 @@
         <span class="textlink">${T("Les innlegget", "Read the post")} <span class="circ"><span class="arw"></span></span></span></div>`;
     }
     const render = () => {
-      const list = POSTS.filter((p) => p !== f || cat).filter((p) => !cat || p.cat === cat);
+      const list = POSTS.filter((p) => !cat || p.cat === cat);
       track.innerHTML = list.length ? list.map(postCard).join("") : `<p class="empty">${T("Ingen innlegg her ennå.", "No posts here yet.")}</p>`;
-      $$("[data-bc]", box).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.bc === cat)); $("i", b).textContent = POSTS.filter((p) => !b.dataset.bc || p.cat === b.dataset.bc).length; });
+      $$("[data-bc]", box).forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.bc === cat)); });
       if (feat) feat.hidden = !!cat;
       reveal(box);
     };
