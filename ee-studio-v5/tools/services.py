@@ -66,7 +66,7 @@ def rows(items, link, start=1):
             f'<button class="wid__btn" type="button" aria-expanded="{str(on).lower()}">'
             f'<span class="wid__t">[[{no}||{en}]]</span><span class="wid__go"><span class="arw"></span></span></button>'
             f'<div class="wid__desc"><div><p>[[{tno}||{ten}]]</p>'
-            f'<p class="wid__links"><a class="pill wid__see" href="{link}">[[Se hva jeg tilbyr||See what I offer]] <span class="arw" aria-hidden="true"></span></a><a class="pill pill--korall" href="kontakt.html">[[La oss ta en prat||Let&#39;s talk]] <span class="arw" aria-hidden="true"></span></a></p></div></div></div>')
+            f'<p class="wid__links"><a class="wid__see" href="{link}">[[Se hva jeg tilbyr||See what I offer]] <span class="arw" aria-hidden="true"></span></a></p></div></div></div>')
     return "".join(out)
 
 def section(title, toggle, lists, first_img, foot_world):

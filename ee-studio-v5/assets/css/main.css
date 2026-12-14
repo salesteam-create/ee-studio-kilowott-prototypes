@@ -1295,3 +1295,7 @@ html { font-size: 16px; }
 @media (max-width: 640px) { .wid__t { font-size: clamp(1.8rem, 8.5vw, 2.4rem); } .wid__btn { grid-template-columns: minmax(0, 1fr) auto; } }
 @media (hover: hover) { .wid__desc p a.pill--korall:hover { background: var(--brun); border-color: var(--brun); color: var(--krem); } .wid__desc p a.wid__see:hover { background: var(--ink); border-color: var(--ink); color: var(--page); } }
 @media (hover: hover) { .wid__btn:hover .wid__t { transform: none; } }
+/* What I do: "See what I offer" as a plain text link */
+.wid__desc p a.wid__see { display: inline-flex; align-items: center; gap: .55rem; height: auto; padding: 0; border: 0; background: none; font-family: var(--f-text); font-weight: 600; font-size: 1.05rem; color: #C9473D; }
+.wid__desc p a.wid__see .arw { width: 1rem; height: 1rem; transition: transform .35s var(--ease); }
+@media (hover: hover) { .wid__desc p a.wid__see:hover { background: none; color: var(--ink); } .wid__desc p a.wid__see:hover .arw { transform: translateX(4px); } }
