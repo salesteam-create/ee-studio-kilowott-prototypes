@@ -1614,3 +1614,12 @@ main { --header: 0px; }
 .partner--prose .partner__body { display: grid; gap: 1rem; justify-items: start; }
 .partner--prose .partner__body .pill { margin-top: .6rem; }
 @media (max-width: 1000px) { .partner--prose { grid-template-columns: minmax(0, 1fr); } }
+/* Partner box: headline and text start on the same top line */
+.partner--prose { align-items: start; }
+.partner--prose .partner__head .h-lg { margin-top: .4rem; }
+.partner--prose { row-gap: .9rem; }
+.partner--prose .partner__head { display: contents; }
+.partner--prose .partner__head .eyebrow { grid-column: 1 / -1; grid-row: 1; }
+.partner--prose .partner__head .h-lg { grid-column: 1; grid-row: 2; margin: 0; }
+.partner--prose .partner__body { grid-column: 2; grid-row: 2; }
+@media (max-width: 1000px) { .partner--prose .partner__head .h-lg, .partner--prose .partner__body { grid-column: 1; grid-row: auto; } }
