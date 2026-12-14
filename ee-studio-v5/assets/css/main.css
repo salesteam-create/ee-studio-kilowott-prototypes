@@ -1779,6 +1779,7 @@ main { --header: 0px; }
 @media (min-width: 901px) { .ahero2__r { padding-top: calc(clamp(1.2rem, 1.6vw, 1.6rem) * 1.6 + .3rem); } .ahero2__lead { margin-top: -.12em; } }
 /* About hero: EE Studio wordmark between the name and the facts */
 .ahero2__mark { display: flex; align-items: center; gap: 4%; width: min(100%, 30rem); color: var(--brun); }
+.ahero2__mark span { opacity: .3; }
 .ahero2__mark span { display: block; background: currentColor; -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
 .ahero2__mark .wm-ee { --m: url("../img/wm-ee.png"); aspect-ratio: 845 / 661; width: 27%; }
 .ahero2__mark .wm-studio { --m: url("../img/wm-studio.png"); aspect-ratio: 2197 / 661; width: 69%; }
