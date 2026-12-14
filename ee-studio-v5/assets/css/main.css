@@ -1335,3 +1335,8 @@ html { font-size: 16px; }
   .qx__arw[data-prev] { left: clamp(18px, 2.4vw, 40px); }
   .qx__arw[data-next] { right: clamp(18px, 2.4vw, 40px); }
 }
+
+/* Dec 14: "One contact" note inside Get started */
+.gs__one { margin-top: 1.4rem; padding-left: 1rem; border-left: 3px solid #F07067; }
+.gs__one h3 { font-family: var(--f-head); font-size: clamp(1.4rem, 1.8vw, 1.8rem); line-height: 1.1; color: #C9473D; }
+.gs__one p { margin-top: .4rem; }
