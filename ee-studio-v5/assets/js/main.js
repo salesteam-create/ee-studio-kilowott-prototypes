@@ -370,25 +370,25 @@
     sync(); auto();
   });
 
-  /* ---------- Pricing toggles ---------- */
+  /* ---------- Pricing categories ---------- */
   $$("[data-pricing]").forEach((pr) => {
-    let type = params.get("spor") === "design" ? "design" : (params.get("spor") === "foto" ? "foto" : (path() || "foto"));
-    let kunde = params.get("kunde") === "privat" ? "privat" : "bedrift";
-    let pcat = params.get("kategori") || "familie";
-    const apply = () => {
-      const key = type === "design" ? `design-${kunde}` : kunde === "privat" ? `foto-privat-${pcat}` : "foto-bedrift";
-      const scope = `${type}-${kunde}`;
-      $$("[data-type]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
-      $$("[data-kunde]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kunde === kunde)));
-      $$("[data-pcat]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pcat === pcat)));
-      $$("[data-panel]", pr).forEach((p) => { p.hidden = p.dataset.panel !== key; });
-      $$("[data-only]", pr).forEach((el) => { el.hidden = !(el.dataset.only === scope || el.dataset.only === type); });
-      reveal(pr); seg(pr);
+    const PANELS = { merkevare: ["design-bedrift"], bedriftsfoto: ["foto-bedrift"], bryllup: ["foto-privat-bryllup"], familie: ["foto-privat-familie", "foto-privat-gravid"], konfirmasjon: ["foto-privat-konfirmasjon"], personlig: ["design-privat"] };
+    const OLD = { gravid: "familie" };
+    let cat = params.get("kategori");
+    cat = OLD[cat] || cat;
+    if (!PANELS[cat]) {
+      const spor = params.get("spor") || path() || "foto", kunde = params.get("kunde");
+      cat = spor === "design" ? (kunde === "privat" ? "personlig" : "merkevare") : (kunde === "privat" ? "familie" : "bedriftsfoto");
+    }
+    const apply = (scroll) => {
+      $$("[data-cat]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+      $$("[data-panel]", pr).forEach((p) => { p.hidden = !PANELS[cat].includes(p.dataset.panel); });
+      $$("[data-only]", pr).forEach((el) => { el.hidden = !el.dataset.only.split(" ").includes(cat); });
+      reveal(pr);
+      if (scroll) { const first = $$("[data-panel]", pr).find((p) => !p.hidden); const prev = first && first.previousElementSibling; const t = prev && prev.matches(".apsub, .apjourney") && !prev.hidden ? prev : first; t && t.getBoundingClientRect().top > innerHeight * 0.8 && scrollToEl(t); }
     };
-    $$("[data-type]", pr).forEach((b) => b.addEventListener("click", () => { type = b.dataset.type; apply(); }));
-    $$("[data-kunde]", pr).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.kunde; apply(); }));
-    $$("[data-pcat]", pr).forEach((b) => b.addEventListener("click", () => { pcat = b.dataset.pcat; apply(); }));
-    apply();
+    $$("[data-cat]", pr).forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; apply(true); }));
+    apply(false);
   });
 
   /* ---------- FAQ ---------- */
