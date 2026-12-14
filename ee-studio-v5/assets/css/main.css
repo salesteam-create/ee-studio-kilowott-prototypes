@@ -1328,7 +1328,7 @@ html { font-size: 16px; }
 }
 
 /* Dec 14: reviews: wider quote text, arrows on the left and right edges of the card */
-.qx .quote blockquote { max-width: 40ch; }
+.qx .quote blockquote { max-width: 46ch; }
 @media (min-width: 641px) {
   .qx__card { padding-inline: clamp(84px, 9vw, 150px); }
   .qx__arw { position: absolute; top: 50%; translate: 0 -50%; width: 3.2rem; height: 3.2rem; z-index: 2; background: rgba(255,251,246,.55); border-color: rgba(34,45,29,.35); }
