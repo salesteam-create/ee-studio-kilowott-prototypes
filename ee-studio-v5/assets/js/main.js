@@ -536,6 +536,32 @@
     });
   });
 
+  /* Two-tone ornament: cut exactly along the slanted panel edge; below the edge turns brand green */
+  $$(".diag__orn").forEach((o) => {
+    const host = o.closest(".diag:not(.aflow)") || (o.parentElement.classList.contains("aflow") ? o.previousElementSibling : null);
+    if (!host) return;
+    const four = "<span></span><span></span><span></span><span></span>";
+    o.insertAdjacentHTML("beforeend", `<i class="orn__l orn__hi">${four}</i><i class="orn__l orn__lo">${four}</i>`);
+    o.classList.add("orn--split");
+    const hi = $(".orn__hi", o), lo = $(".orn__lo", o);
+    const cut = () => {
+      if (!o.offsetWidth) return;
+      const a = getComputedStyle(host, "::after"), m = a.transform.match(/matrix\(([^)]+)\)/);
+      const k = m ? parseFloat(m[1].split(",")[1]) : 0;
+      const hr = host.getBoundingClientRect(), r = o.getBoundingClientRect();
+      const base = hr.bottom - (parseFloat(a.bottom) || 0);
+      const y = (x) => base + (x - hr.right) * k - r.top;
+      const pad = 20, w = r.width, y0 = y(r.left - pad).toFixed(2), y1 = y(r.right + pad).toFixed(2);
+      hi.style.clipPath = `polygon(-${pad}px -${pad}px, ${w + pad}px -${pad}px, ${w + pad}px ${y1}px, -${pad}px ${y0}px)`;
+      lo.style.clipPath = `polygon(-${pad}px ${y0}px, ${w + pad}px ${y1}px, ${w + pad}px calc(100% + ${pad}px), -${pad}px calc(100% + ${pad}px))`;
+    };
+    cut();
+    o.addEventListener("animationend", cut);
+    addEventListener("resize", cut, { passive: true });
+    addEventListener("load", cut);
+    if (document.fonts) document.fonts.ready.then(cut);
+  });
+
   reveal();
   $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
