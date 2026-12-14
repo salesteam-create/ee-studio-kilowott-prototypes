@@ -1275,3 +1275,7 @@ html { font-size: 16px; }
 .hdr__book .hdr__book-ar .arw { color: var(--brun); }
 [data-hdr="light"] .hdr:not(.is-solid) .hdr__book .hdr__book-ar .arw { color: var(--krem); }
 @media (hover: hover) { .hdr__book:hover .hdr__book-ar .arw { color: var(--korall); } [data-hdr="light"] .hdr:not(.is-solid) .hdr__book:hover { background: var(--korall); color: var(--brun); } }
+/* Hero rotating word: room for descenders (g, j, y) */
+.hero__h .swap { height: 1.6em; }
+.hero__h .swap > span { line-height: 1.35; padding-bottom: .15em; }
+@media (max-width: 760px) { .hero__h .swap { height: 1.75em; } }
