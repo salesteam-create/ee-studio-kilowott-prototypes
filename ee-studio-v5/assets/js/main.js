@@ -190,6 +190,7 @@
     if (a && pill) { pill.style.width = a.offsetWidth + "px"; pill.style.transform = `translateX(${a.offsetLeft}px)`; }
   });
   addEventListener("resize", () => seg(document));
+  document.fonts && document.fonts.ready.then(() => seg(document));
 
   /* ---------- Roud-style hover: images keep changing while hovered ---------- */
   const cyc = (scope) => $$("[data-cyc]", scope).forEach((t) => {
