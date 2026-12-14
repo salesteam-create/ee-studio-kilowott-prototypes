@@ -577,18 +577,36 @@
     const p = POSTS[i];
     document.title = `${plain(PL(p.title))} | EE Studio`;
     $$("[data-crumb-cur]").forEach((el) => { el.textContent = plain(PL(p.title)); });
-    $("[data-post-meta]", art).textContent = meta(p);
+    const alt = (k) => `${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k}`;
+    const fig = (k, cls = "") => `<figure class="${cls}" data-lbfig><img src="${pimg(p, k)}" alt="${alt(k)}" loading="lazy" decoding="async"></figure>`;
+    $("[data-post-cat]", art).textContent = PL(CATS[p.cat]);
     $("[data-post-title]", art).innerHTML = accent(PL(p.title));
     $("[data-post-lead]", art).textContent = PL(p.lead);
-    $("[data-post-gallery]", art).innerHTML = Array.from({ length: p.n }, (_, k) => `<figure><img src="${pimg(p, k + 1)}" alt="${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k + 1}" ${k > 1 ? 'loading="lazy"' : ""}></figure>`).join("");
-    $("[data-post-body]", art).innerHTML = p.body.map((b) => b.h ? `<h2>${esc(PL(b.h))}</h2>` : b.q ? `<blockquote>${esc(PL(b.q))}</blockquote>` : `<p>${esc(PL(b.p))}</p>`).join("");
+    $("[data-post-facts]", art).innerHTML = [[T("Kategori", "Category"), PL(CATS[p.cat])], [T("Publisert", "Published"), fdate(p.date)], [T("Lesetid", "Reading time"), `${mins(p)} ${T("min", "min")}`], [T("Av", "By"), "Elisabet Edvardsen"]]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const hero = $(".pst__hero", art);
+    hero.innerHTML = `<img src="${pimg(p, 1)}" alt="${alt(1)}" fetchpriority="high">`;
+    const q = p.body.find((b) => b.q);
+    $("[data-post-aside]", art).innerHTML = (q ? `<blockquote class="pst__quote">${esc(PL(q.q))}</blockquote>` : "") +
+      `<div class="pst__by"><img src="${U("assets/work/elisabet.webp")}" alt="" loading="lazy"><div><b>Elisabet Edvardsen</b><span>${T("Grafisk designer og fotograf", "Graphic designer and photographer")}</span></div></div>`;
+    const blocks = p.body.filter((b) => !b.q);
+    const html = (b) => b.h ? `<h2>${esc(PL(b.h))}</h2>` : `<p>${esc(PL(b.p))}</p>`;
+    // split before the heading nearest the middle, so the wide photo sits between two sections
+    const hs = blocks.map((b, k) => (b.h && k > 0 ? k : -1)).filter((k) => k > 0);
+    const cut = hs.length ? hs.reduce((a, k) => (Math.abs(k - blocks.length / 2) < Math.abs(a - blocks.length / 2) ? k : a)) : blocks.length;
+    const rest = Array.from({ length: Math.max(0, p.n - 2) }, (_, k) => fig(k + 3)).join("");
+    $("[data-post-body]", art).innerHTML =
+      `<div class="pst__cols">${blocks.slice(0, cut).map(html).join("")}</div>` +
+      (p.n > 1 ? fig(2, "pst__wide") : "") +
+      (cut < blocks.length ? `<div class="pst__cols">${blocks.slice(cut).map(html).join("")}</div>` : "") +
+      (rest ? `<div class="pst__grid">${rest}</div>` : "");
     const prev = POSTS[i + 1], next = POSTS[i - 1];
     $("[data-post-nav]", art).innerHTML =
       (prev ? `<a class="pnav__a" href="innlegg.html?p=${prev.slug}"><small><span class="arw arw--back"></span> ${T("Forrige innlegg", "Previous post")}</small><b>${esc(plain(PL(prev.title)))}</b></a>` : "<span></span>") +
       (next ? `<a class="pnav__a pnav__a--next" href="innlegg.html?p=${next.slug}"><small>${T("Neste innlegg", "Next post")} <span class="arw"></span></small><b>${esc(plain(PL(next.title)))}</b></a>` : "<span></span>");
     const rel = POSTS.filter((q) => q !== p).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 3);
     $("[data-post-related]").innerHTML = rel.map(postCard).join("");
-    $("[data-post-gallery]", art).addEventListener("click", (e) => { const fig = e.target.closest("figure"); if (!fig) return; const figs = $$("figure", e.currentTarget); lbList = figs.map((x) => $("img", x).src); openLb(figs.indexOf(fig)); });
+    art.addEventListener("click", (e) => { const f = e.target.closest("[data-lbfig]"); if (!f) return; const figs = $$("[data-lbfig]", art); lbList = figs.map((x) => $("img", x).src); openLb(figs.indexOf(f)); });
     reveal(document);
   }
 

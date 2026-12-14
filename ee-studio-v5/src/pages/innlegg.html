@@ -1,18 +1,21 @@
 <!-- key: innlegg | tone: salvie | title: Blogg~Blog | desc: Et innlegg fra EE Studio.~A post from EE Studio. -->
 
-<article data-post>
-  <section class="panel phero is-light">
-    <div class="wrap phero__in">
-      <p class="eyebrow" data-post-meta></p>
-      <h1 class="h-xxl" data-post-title></h1>
-      <p class="lead" data-post-lead></p>
+<article data-post class="pst">
+  <section class="wrap pst__top">
+    <div class="pst__left">
+      <p class="eyebrow" data-post-cat></p>
+      <h1 class="h-xxl pst__title" data-post-title></h1>
+      <dl class="pst__facts" data-post-facts></dl>
+    </div>
+    <div class="pst__right">
+      <p class="pst__lead" data-post-lead></p>
+      <figure class="pst__hero" data-lbfig></figure>
     </div>
   </section>
-  <section class="bgal" data-bgal>
-    <div class="bgal__track" data-track data-post-gallery></div>
-    <div class="wrap bgal__ctrl"><button class="circ" type="button" data-prev aria-label="[[Forrige bilde||Previous image]]"><span class="arw arw--back"></span></button><button class="circ" type="button" data-next aria-label="[[Neste bilde||Next image]]"><span class="arw"></span></button></div>
+  <section class="wrap pst__body">
+    <aside class="pst__aside" data-post-aside></aside>
+    <div class="pst__main" data-post-body></div>
   </section>
-  <div class="wrap article" data-post-body></div>
   <div class="wrap article">
     <div class="author">
       <img src="assets/work/elisabet.webp" alt="" loading="lazy">
