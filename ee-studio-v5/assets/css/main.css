@@ -1261,3 +1261,17 @@ html { font-size: 16px; }
 /* Book a call on dark heroes (light header text): cream pill */
 [data-hdr="light"] .hdr:not(.is-solid) .hdr__book { background: var(--krem); color: var(--brun); }
 @media (max-width: 760px) { .hero__svc .swap { height: 1.35em; font-size: 1em; } .hero__svc .swap > span { top: 0; } }
+/* Hero title = "I help your business with [word]" */
+.hero__h .swap { display: block; height: 1.3em; margin-top: .05em; font-size: 1em; }
+.hero__h .swap > span { left: 50%; translate: -50% 0; top: 0; color: #F07067; }
+@media (max-width: 760px) { .hero__h .swap { height: 1.35em; font-size: 1em; } .hero__h .swap > span { top: 0; } }
+@media (max-width: 760px) { .hero__h .swap { font-size: .7em; height: 1.4em; } }
+/* Book a call: filled circle behind the photo, site arrow icon */
+.hdr__book img { background: var(--fersken); object-position: 50% 12%; }
+.hdr__book-ar { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: currentColor; }
+.hdr__book-ar .arw { width: .85rem; height: .85rem; color: var(--krem); }
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__book-ar .arw { color: var(--krem); }
+.hdr__book:hover .hdr__book-ar .arw { color: var(--korall); }
+.hdr__book .hdr__book-ar .arw { color: var(--brun); }
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__book .hdr__book-ar .arw { color: var(--krem); }
+@media (hover: hover) { .hdr__book:hover .hdr__book-ar .arw { color: var(--korall); } [data-hdr="light"] .hdr:not(.is-solid) .hdr__book:hover { background: var(--korall); color: var(--brun); } }
