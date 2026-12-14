@@ -115,3 +115,39 @@ dfoot = ('<div class="wid__foot">'
     f'<div class="wid__list" data-grp="bedrift"><p class="wid__intro">[[Profesjonelle bilder som styrker merkevaren.||Professional photos that strengthen your brand.]]</p>{rows(BEDRIFT, "arbeid.html?spor=foto&amp;kunde=bedrift")}</div>'
     f'<div class="wid__list" data-grp="privat" hidden><p class="wid__intro">[[Bilder som blir mer verdifulle for hvert år.||Photos that become more precious every year.]]</p>{rows(PRIVAT, "arbeid.html?spor=foto&amp;kunde=privat")}</div>', BEDRIFT[0][0], "foto"), encoding="utf-8")
 print("ok")
+
+# Photo page: same list design as the Design page, short texts, Business / Private toggle
+FBED = [
+ ("portretter-2", "Ansattfoto", "Staff portraits",
+  "Naturlige portretter av ansatte, ledere og gründere, i studio eller på arbeidsplassen.",
+  "Natural portraits of staff, leaders and founders, in the studio or at your workplace."),
+ ("havneterminalen-2", "Situasjonsbilder", "Workplace photography",
+  "Ekte bilder av arbeidsdagen, kulturen og menneskene i virksomheten.",
+  "Genuine images of the working day, the culture and the people in your business."),
+ ("electrocompaniet-4", "Produktbilder", "Product photography",
+  "Bilder som viser kvalitet og detaljer, til nettbutikk, kataloger og annonser.",
+  "Images that show quality and detail, for online shops, catalogues and ads."),
+ ("ons-afterparty-2", "Event og konferanser", "Events and conferences",
+  "Konferanser, messer, seminarer og konserter, fanget på en naturlig måte.",
+  "Conferences, trade fairs, seminars and concerts, captured naturally."),
+ ("woodling-1", "Kampanjer", "Campaigns",
+  "Kampanjebilder med en tydelig idé, til nett, sosiale medier og trykk.",
+  "Campaign images built on a clear idea, for web, social media and print."),
+ ("fomo-interior-1", "Interiør", "Interiors",
+  "Lokaler, butikker og hotell, fotografert med lys og atmosfære.",
+  "Offices, shops and hotels, photographed with light and atmosphere."),
+]
+FPRI = [
+ ("par-2", "Par", "Couples",
+  "En avslappet fotografering for forlovelse, jubileum eller bare fordi.",
+  "A relaxed shoot for an engagement, an anniversary or just because."),
+ ("benedicte-isak-3", "Bryllup", "Wedding",
+  "Bryllupsdagen fortalt naturlig, med følelsene, menneskene og de små øyeblikkene.",
+  "Your wedding day told naturally, with the emotions, the people and the small moments."),
+]
+see_p = "[[Se prosjekter||See projects]]"
+(ROOT / "wid-foto.html").write_text(section(offer_t, seg("bedrift", "[[Bedrift||Business]]", "privat", "[[Privat||Private]]"),
+    f'<div class="wid__list" data-grp="bedrift">{rows(FBED, "arbeid.html?spor=foto&amp;kunde=bedrift", see=see_p)}</div>'
+    f'<div class="wid__list" data-grp="privat" hidden>{rows(FPRI, "arbeid.html?spor=foto&amp;kunde=privat", see=see_p)}</div>',
+    FBED[0][0], "foto", " wid--num", dfoot), encoding="utf-8")
+print("foto ok")

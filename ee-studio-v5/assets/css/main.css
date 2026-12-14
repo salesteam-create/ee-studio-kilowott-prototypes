@@ -1408,9 +1408,9 @@ html { font-size: 16px; }
 @media (max-width: 640px) { .catrow__all { margin-left: 0; } }
 
 /* Dec 14: centre the "Services I can offer you" heading on the Design page */
-.wid--num > .head { display: block; text-align: center; }
-.wid--num > .head > div { margin-inline: auto; }
-.wid--num > .head .eyebrow { justify-content: center; }
+.wid--num > .head:not(:has(.seg2)) { display: block; text-align: center; }
+.wid--num > .head:not(:has(.seg2)) > div { margin-inline: auto; }
+.wid--num > .head:not(:has(.seg2)) .eyebrow { justify-content: center; }
 
 /* Dec 14: proper full-width header instead of a floating bar */
 .hdr { padding: 0; background: var(--surface); border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); pointer-events: auto; transition: transform .5s var(--ease), box-shadow .35s; }
@@ -1427,9 +1427,12 @@ html { font-size: 16px; }
 :root { --hh: var(--header); }
 body { padding-top: var(--hh); }
 main { --header: 0px; }
-.wid__media { top: calc(var(--hh) + 24px); }
+@media (min-width: 1001px) { .wid__media { top: calc(var(--hh) + 24px); } }
 .proc__head, .unsure__copy, .contact__info, .pj__info, .svx__head { top: calc(var(--hh) + 30px); }
 .step { top: calc(var(--hh) + 30px + var(--i) * 22px); }
 .pstage__pin { top: var(--hh); height: calc(100vh - var(--hh)); }
 .crumbs.wrap { top: calc(var(--g) + 22px); }
 .panel > .crumbs.wrap { top: 22px; }
+
+/* Photo theme: dark letterbox behind portrait images in the services list */
+[data-theme="foto"] .wid__media { background: color-mix(in srgb, var(--krem) 7%, transparent); }
