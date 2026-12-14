@@ -1668,3 +1668,6 @@ main { --header: 0px; }
   .aptoggle__cats { flex-wrap: wrap; justify-content: center; border-radius: 26px; }
 }
 @media (max-width: 640px) { .aptoggle__cats { flex-wrap: nowrap; border-radius: 999px; padding: 4px; } .aptoggle__cats button { height: 2.6rem; padding: 0 .7rem; font-size: .98rem; } }
+/* Pricing switches: own colour per level (palette: Mørk grønn for client type, Oliven for photo categories) */
+.aptoggle__sub button[aria-pressed="true"] { background: #222D1D; color: #FAF3EA; }
+.aptoggle__cats button[aria-pressed="true"] { background: #9B9575; color: #222D1D; }
