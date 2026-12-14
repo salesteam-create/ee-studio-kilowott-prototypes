@@ -1623,3 +1623,9 @@ main { --header: 0px; }
 .partner--prose .partner__head .h-lg { grid-column: 1; grid-row: 2; margin: 0; }
 .partner--prose .partner__body { grid-column: 2; grid-row: 2; }
 @media (max-width: 1000px) { .partner--prose .partner__head .h-lg, .partner--prose .partner__body { grid-column: 1; grid-row: auto; } }
+
+/* Partner box without eyebrow: headline and text share the first row */
+.partner--prose .partner__head .h-lg, .partner--prose .partner__body { grid-row: 1; }
+.partner--prose .partner__head .h-lg { max-width: 15ch; }
+@media (max-width: 1000px) { .partner--prose .partner__head .h-lg, .partner--prose .partner__body { grid-row: auto; } }
+@media (max-width: 1000px) { .partner--prose .partner__head .h-lg { max-width: none; } }
