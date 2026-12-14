@@ -1781,3 +1781,8 @@ main { --header: 0px; }
 /* Accent word visible on light peach panels; no dot before eyebrow headings */
 .panel--fersken .s { color: #E0584E; }
 .eyebrow::before { display: none; }
+
+/* Footer: "Got a story to tell?" on its own row below the review, aligned right */
+.ftr__review { grid-template-columns: 1fr !important; }
+.ftr__review > * { grid-column: 1 / -1; }
+.ftr__cta { justify-self: end; justify-items: end; text-align: right; }
