@@ -1777,3 +1777,7 @@ main { --header: 0px; }
 
 /* About bio: sticky statement clears the fixed header (--header is 0 inside main) */
 .abio2__l { top: calc(84px + var(--g) + 24px); }
+
+/* Accent word visible on light peach panels; no dot before eyebrow headings */
+.panel--fersken .s { color: #E0584E; }
+.eyebrow::before { display: none; }
