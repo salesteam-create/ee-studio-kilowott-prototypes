@@ -1607,3 +1607,10 @@ main { --header: 0px; }
 }
 /* Prices: same breathing room under the symbol as on the Work page */
 [data-page="priser"] .aprices { padding-top: clamp(72px, 9vw, 130px); }
+
+/* Partner box: headline left, running text right (no bullets) */
+.partner--prose { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+.partner--prose .partner__head .h-lg { margin-bottom: 0; }
+.partner--prose .partner__body { display: grid; gap: 1rem; justify-items: start; }
+.partner--prose .partner__body .pill { margin-top: .6rem; }
+@media (max-width: 1000px) { .partner--prose { grid-template-columns: minmax(0, 1fr); } }
