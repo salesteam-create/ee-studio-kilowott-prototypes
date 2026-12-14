@@ -1770,3 +1770,8 @@ main { --header: 0px; }
 }
 /* Footer: three columns now that Services is gone */
 @media (min-width: 1001px) { .ftr__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* About facts: larger text */
+.ahero2__facts div { grid-template-columns: 8rem 1fr; padding: 1rem 0; font-size: clamp(1.02rem, 1.15vw, 1.15rem); }
+.ahero2__facts dd { font-size: clamp(1.15rem, 1.4vw, 1.4rem); line-height: 1.25; }
+.ahero2__facts small { margin-top: .3rem; font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.4; }
+@media (max-width: 900px) { .ahero2__facts div { grid-template-columns: 6.5rem 1fr; } }
