@@ -1411,3 +1411,25 @@ html { font-size: 16px; }
 .wid--num > .head { display: block; text-align: center; }
 .wid--num > .head > div { margin-inline: auto; }
 .wid--num > .head .eyebrow { justify-content: center; }
+
+/* Dec 14: proper full-width header instead of a floating bar */
+.hdr { padding: 0; background: var(--surface); border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); pointer-events: auto; transition: transform .5s var(--ease), box-shadow .35s; }
+.hdr.is-solid { box-shadow: 0 8px 24px -18px rgba(20,14,14,.45); }
+.hdr .hdr__bar, .hdr.is-solid .hdr__bar { height: var(--header); border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0 calc(var(--g) + max(16px, calc(var(--pad) - 4px))); }
+.hdr.is-hidden { transform: translateY(-101%); }
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__bar { color: var(--ink); }
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__book { background: var(--brun); color: var(--krem); }
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__book .hdr__book-ar .arw { color: var(--brun); }
+@media (hover: hover) { [data-hdr="light"] .hdr:not(.is-solid) .hdr__book:hover { background: var(--korall); color: var(--brun); } [data-hdr="light"] .hdr:not(.is-solid) .hdr__book:hover .hdr__book-ar .arw { color: var(--korall); } }
+.menu-open .hdr { background: transparent; border-bottom-color: transparent; box-shadow: none; }
+.crumbs.wrap { top: calc(var(--header) + 10px); }
+/* content starts below the header; offsets inside main no longer add the header height */
+:root { --hh: var(--header); }
+body { padding-top: var(--hh); }
+main { --header: 0px; }
+.wid__media { top: calc(var(--hh) + 24px); }
+.proc__head, .unsure__copy, .contact__info, .pj__info, .svx__head { top: calc(var(--hh) + 30px); }
+.step { top: calc(var(--hh) + 30px + var(--i) * 22px); }
+.pstage__pin { top: var(--hh); height: calc(100vh - var(--hh)); }
+.crumbs.wrap { top: calc(var(--g) + 22px); }
+.panel > .crumbs.wrap { top: 22px; }
