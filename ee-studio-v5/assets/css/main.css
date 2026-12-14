@@ -1452,12 +1452,5 @@ main { --header: 0px; }
 
 /* Dec 14: service images always fill the frame (no letterbox); portraits keep the face in view */
 .wid__media img.is-tall { object-fit: cover; object-position: 50% 28%; }
-
-/* Two-tone ornament on the slanted edge: top keeps its colour, below the edge is brand green */
-.orn--split { position: absolute; }
-.aflow > .orn--split { position: relative; }
-.orn--split > span { visibility: hidden; }
-.orn__l { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-.orn__hi span { background: currentColor !important; }
-.orn__lo span { background: var(--skog) !important; }
-[data-theme="foto"] .orn__lo span { background: var(--krem) !important; }
+/* Hero slant without the ornament: drop the space that was reserved for it */
+.diag:not(.aflow), .aflow > .abio { margin-bottom: var(--diag); }
