@@ -382,6 +382,7 @@
       $$("[data-kunde]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kunde === kunde)));
       $$("[data-pcat]", pr).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pcat === pcat)));
       $$("[data-panel]", pr).forEach((p) => { p.hidden = p.dataset.panel !== key; });
+      $$("[data-shots]", pr).forEach((p) => { p.hidden = p.dataset.shots !== key; });
       $$("[data-only]", pr).forEach((el) => { el.hidden = !(el.dataset.only === scope || el.dataset.only === type); });
       reveal(pr); seg(pr);
     };
