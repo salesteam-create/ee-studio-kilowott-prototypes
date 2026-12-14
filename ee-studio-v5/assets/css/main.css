@@ -1454,7 +1454,7 @@ main { --header: 0px; }
 .catbar__b[data-tone="concept"] .catbar__dot { background: var(--t-concept); }
 .catbar__b[data-tone="foto"] .catbar__dot { display: none; }
 /* the projects section gets its own soft coral background so the cards stand out */
-[data-theme="design"] .panel[data-wg], body:not([data-theme="foto"]) section[data-wg].panel--surface { background: color-mix(in srgb, #F07067 9%, #FFFDF9); }
+[data-theme="design"] .panel[data-wg], body:not([data-theme="foto"]) section[data-wg].panel--surface { background: color-mix(in srgb, #F07067 22%, #FFFDF9); }
 
 /* Dec 14: service images always fill the frame (no letterbox); portraits keep the face in view */
 .wid__media img.is-tall { object-fit: cover; object-position: 50% 28%; }
