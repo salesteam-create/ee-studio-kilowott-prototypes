@@ -1799,3 +1799,6 @@ main { --header: 0px; }
 /* Avatar photo always fills its circle (portrait photos could stretch it) */
 .avatar { position: relative; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* About bio: no ornament on the diagonal edge, so no extra space reserved below it */
+.aflow > .abio { margin-bottom: calc(var(--diag) + clamp(28px, 3vw, 52px)); }
