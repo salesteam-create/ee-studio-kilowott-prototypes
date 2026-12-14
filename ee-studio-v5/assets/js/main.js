@@ -307,8 +307,12 @@
         c.style.opacity = String(0.4 + 0.6 * t);
       });
     };
+    /* Pin the content-height card centred in the space below the header */
+    const pin = $(".pstage__pin", st);
+    const place = () => { const hh = ($(".hdr") || {}).offsetHeight || 0; st.style.setProperty("--pt", Math.max(hh + 12, (innerHeight + hh) / 2 - pin.offsetHeight / 2) + "px"); };
+    place();
     let seen = -1; const tick = () => { if (scrollY !== seen) { seen = scrollY; run(); } requestAnimationFrame(tick); }; tick();
-    addEventListener("resize", run);
+    addEventListener("resize", () => { place(); run(); });
   });
 
   /* ---------- Rotating framed images (service heroes) ---------- */
@@ -339,6 +343,8 @@
   /* ---------- Testimonials: fade, auto-advance, arrows, swipe/drag, keyboard ---------- */
   $$("[data-slider]").forEach((sl) => {
     const track = $("[data-track]", sl), dots = $("[data-dots]", sl), items = Array.from(track.children);
+    /* Short quotes get a narrower measure; long ones keep the full width */
+    items.forEach((q) => { const b = $("blockquote", q); if (b && b.textContent.trim().length < 160) q.classList.add("quote--short"); });
     const DUR = 7000;
     dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="${T("Omtale", "Review")} ${j + 1}"><i></i></button>`).join("");
     let i = 0, t = 0, paused = false;

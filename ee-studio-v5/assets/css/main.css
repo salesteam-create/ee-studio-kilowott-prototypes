@@ -1453,7 +1453,7 @@ main { --header: 0px; }
 /* Dec 14: service images always fill the frame (no letterbox); portraits keep the face in view */
 .wid__media img.is-tall { object-fit: cover; object-position: 50% 28%; }
 /* Hero slant without the ornament: drop the space that was reserved for it */
-[data-page="design"] .diag { margin-bottom: var(--diag); }
+.shero.diag { margin-bottom: var(--diag); }
 /* Two-tone ornament on the slanted edge: top keeps its colour, below the edge takes the coral accent */
 .orn--split { position: absolute; }
 .aflow > .orn--split { position: relative; }
@@ -1475,3 +1475,10 @@ main { --header: 0px; }
 .rcard__tile[data-tone="f-port"] { background: var(--t-f-port); }
 .rcard__tile[data-tone="f-wed"] { background: var(--t-f-wed); }
 [data-theme="foto"] .rcard__tile[data-tone] { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
+/* Process: card fits its content (less empty space above and below) and stays centred while pinned */
+@media (min-width: 1001px) {
+  .pstage .pstage__pin { height: auto; top: var(--pt, var(--hh)); padding-block: clamp(48px, 5vw, 80px); }
+  .pstage .pstage__in { padding-top: 0; }
+}
+/* Short testimonials: narrower line length so they read as a compact block */
+.qx .quote.quote--short blockquote { max-width: 34ch; }
