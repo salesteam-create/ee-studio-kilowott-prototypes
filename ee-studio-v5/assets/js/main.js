@@ -316,6 +316,18 @@
     addEventListener("resize", () => { place(); run(); });
   });
 
+  /* ---------- Image that opens up to full width as it scrolls into view ---------- */
+  $$("[data-expand]").forEach((el) => {
+    if (reduced) { el.style.setProperty("--p", "1"); return; }
+    const run = () => {
+      const r = el.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.8)));
+      el.style.setProperty("--p", (t * t * (3 - 2 * t)).toFixed(4));
+    };
+    let seen = -1; const tick = () => { if (scrollY !== seen) { seen = scrollY; run(); } requestAnimationFrame(tick); }; tick();
+    addEventListener("resize", run);
+  });
+
   /* ---------- Rotating framed images (service heroes) ---------- */
   $$("[data-cycle]").forEach((f) => {
     const ims = $$("img", f); let k = 0;
