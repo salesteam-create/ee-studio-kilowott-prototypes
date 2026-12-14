@@ -1340,3 +1340,8 @@ html { font-size: 16px; }
 .gs__one { margin-top: 1.4rem; padding-left: 1rem; border-left: 3px solid #F07067; }
 .gs__one h3 { font-family: var(--f-head); font-size: clamp(1.4rem, 1.8vw, 1.8rem); line-height: 1.1; color: #C9473D; }
 .gs__one p { margin-top: .4rem; }
+
+/* Dec 14: One contact, between reviews and Get started */
+.one { text-align: center; max-width: 46rem; padding-block: clamp(24px, 3vw, 48px) clamp(40px, 5vw, 80px); }
+.one h2 { color: #E0584E; }
+.one p { margin-top: 1rem; font-size: clamp(1.1rem, 1.3vw, 1.3rem); line-height: 1.6; color: var(--ink-2); }
