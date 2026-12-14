@@ -107,7 +107,7 @@ DPAGE = [
   "With skilled developers: modern, user-friendly websites and apps where strategy, design and content work together."),
  DESIGN[8],
 ]
-dfoot = ('<div class="wid__foot"><a class="textlink wid__more" href="arbeid.html?spor=design">[[Utforsk mer||Explore more]] <span class="circ"><span class="arw"></span></span></a>'
+dfoot = ('<div class="wid__foot">'
          '<button class="pill pill--korall" type="button" data-drawer-open>[[La oss ta en prat||Let&#39;s talk]]</button></div>')
 (ROOT / "wid-design.html").write_text(section(offer_t, "",
     f'<div class="wid__list" data-grp="design">{rows(DPAGE, "arbeid.html?spor=design", see="[[Se prosjekter||See projects]]")}</div>', DPAGE[0][0], "design", " wid--num", dfoot), encoding="utf-8")
