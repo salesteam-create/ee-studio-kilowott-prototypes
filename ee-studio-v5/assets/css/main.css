@@ -1605,3 +1605,5 @@ main { --header: 0px; }
   .aptoggle { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .aptoggle__main, .aptoggle > .aptoggle__sub:not(.aptoggle__cats), .aptoggle__cats { grid-column: 1; grid-row: auto; justify-self: center; }
 }
+/* Prices: same breathing room under the symbol as on the Work page */
+[data-page="priser"] .aptoggle { margin-top: clamp(72px, 9vw, 130px); }
