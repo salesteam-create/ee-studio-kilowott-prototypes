@@ -1406,3 +1406,8 @@ html { font-size: 16px; }
 .catrow .catbar { margin: 0; }
 .catrow__all { flex: none; margin-left: auto; }
 @media (max-width: 640px) { .catrow__all { margin-left: 0; } }
+
+/* Dec 14: centre the "Services I can offer you" heading on the Design page */
+.wid--num > .head { display: block; text-align: center; }
+.wid--num > .head > div { margin-inline: auto; }
+.wid--num > .head .eyebrow { justify-content: center; }
