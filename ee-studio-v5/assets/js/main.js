@@ -276,7 +276,6 @@
       }
       $$("[data-w]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === world)));
       $$("[data-k]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kunde)));
-      $$("[data-w] i", box).forEach((n) => { const w = n.parentElement.dataset.w; n.textContent = P.filter((p) => inW(p, w) && (!kunde || p.kunde === kunde)).length; });
       seg(box);
       reveal(track);
     }
