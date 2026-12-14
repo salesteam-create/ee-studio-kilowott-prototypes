@@ -580,7 +580,7 @@
     const alt = (k) => `${esc(plain(PL(p.title)))}, ${T("bilde", "image")} ${k}`;
     const img = (k, lazy = true) => `<img src="${pimg(p, k)}" alt="${alt(k)}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
     $("[data-post-cat]", art).textContent = PL(CATS[p.cat]);
-    $("[data-post-title]", art).innerHTML = accent(PL(p.title));
+    $("[data-post-title]", art).textContent = plain(PL(p.title));
     $("[data-post-lead]", art).textContent = PL(p.lead);
     $$("figure[data-k]", art).forEach((f) => { f.innerHTML = img(+f.dataset.k, f.dataset.k !== "1"); });
     const blocks = p.body.filter((b) => !b.q), q = p.body.find((b) => b.q);
