@@ -1462,3 +1462,16 @@ main { --header: 0px; }
 .orn__hi span { background: currentColor !important; }
 .orn__lo span { background: var(--korall) !important; }
 [data-theme="foto"] .orn__lo span { background: var(--krem) !important; }
+/* Hero marquee: mixed portrait and landscape cards, images fill each frame */
+.imq__row a.imq__l { aspect-ratio: 3 / 2; }
+.imq__row a.imq__p { aspect-ratio: 4 / 5; }
+.imq__row a.imq__l img, .imq__row a.imq__p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Photo cards: one earthy colour per photo type (workplace, product, event, interior, portrait, wedding) */
+:root { --t-f-work: #CDBDA8; --t-f-prod: #D8C3B4; --t-f-event: #E2BCA6; --t-f-int: #D6CEC4; --t-f-port: #E8CBC2; --t-f-wed: #EADBC1; }
+.rcard__tile[data-tone="f-work"] { background: var(--t-f-work); }
+.rcard__tile[data-tone="f-prod"] { background: var(--t-f-prod); }
+.rcard__tile[data-tone="f-event"] { background: var(--t-f-event); }
+.rcard__tile[data-tone="f-int"] { background: var(--t-f-int); }
+.rcard__tile[data-tone="f-port"] { background: var(--t-f-port); }
+.rcard__tile[data-tone="f-wed"] { background: var(--t-f-wed); }
+[data-theme="foto"] .rcard__tile[data-tone] { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }

@@ -211,8 +211,14 @@
   const SVC_EN = ["Identity and logo", "Packaging", "Exhibitions and stands", "Print", "Concept and materials", "Branding"];
   const TONE = ["id", "pack", "exhib", "print", "concept", "id"];
   const toneOfCat = (c) => { let i = SVC.indexOf(c); if (i < 0) i = SVC_EN.indexOf(c); return i < 0 ? "" : TONE[i]; };
+  /* Photo cards get their own earthy colour per photo type */
+  const FTONE = { Situasjonsbilder: "f-work", Produktbilder: "f-prod", Eventfoto: "f-event", "Interiørbilder": "f-int", Portretter: "f-port", Bryllup: "f-wed",
+    Workplace: "f-work", Product: "f-prod", Events: "f-event", Interiors: "f-int", Portraits: "f-port", Wedding: "f-wed" };
   const toneOf = (p, world, cat) => {
-    if (world === "foto" || (!world && p.world === "foto")) return "foto";
+    if (world === "foto" || (!world && p.world === "foto")) {
+      const ft = (p.tags && p.tags.foto) || [];
+      return FTONE[cat] || FTONE[p.world === "foto" ? p.cat : ft[0]] || FTONE[ft[0]] || "f-work";
+    }
     if (cat && toneOfCat(cat)) return toneOfCat(cat);
     const t = (p.tags && p.tags.design) || [];
     return (t.length && toneOfCat(t[0])) || (p.world === "foto" ? "foto" : "print");
@@ -313,8 +319,20 @@
 
   /* ---------- Image marquee in service heroes ---------- */
   $$("[data-imq]").forEach((m) => {
-    const list = P.filter((p) => p.world === m.dataset.imq).slice(0, 12);
-    const html = list.map((p) => `<a href="prosjekt.html?p=${p.slug}" tabindex="-1"><img src="${U(p.images[0].s)}" alt="" loading="lazy"></a>`).join("");
+    const isP = (im) => im.h > im.w * 1.05;
+    const pool = P.filter((p) => p.world === m.dataset.imq);
+    const tallQ = pool.filter((p) => p.images.some(isP)), wideQ = pool.filter((p) => !p.images.some(isP));
+    const list = [];
+    for (let i = 0; i < 12 && (tallQ.length || wideQ.length); i++) {
+      const want = i % 3 === 1 ? tallQ : wideQ, alt = want === tallQ ? wideQ : tallQ;
+      list.push((want.length ? want : alt).shift());
+    }
+    /* Mixed rhythm: landscape, portrait, landscape, landscape, portrait ... Each slot prefers a real image of that shape from the project */
+    const html = list.map((p, i) => {
+      const tall = i % 3 === 1, fit = (im) => (tall ? isP(im) : im.w >= im.h);
+      const im = p.images.find(fit) || p.images[0];
+      return `<a class="${tall ? "imq__p" : "imq__l"}" href="prosjekt.html?p=${p.slug}" tabindex="-1"><img src="${U(im.s)}" alt="" loading="lazy"></a>`;
+    }).join("");
     $(".imq__row", m).innerHTML = html + html;
   });
 
