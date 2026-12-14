@@ -1782,8 +1782,14 @@ main { --header: 0px; }
 .panel--fersken .s { color: #E0584E; }
 .eyebrow::before { display: none; }
 
-/* Footer: "Got a story to tell?" on its own row below the review, aligned right */
-.ftr__review { grid-template-columns: 1fr !important; }
-.ftr__review > * { grid-column: 1 / -1; }
-.ftr__cta { justify-self: end; justify-items: end; text-align: right; }
+/* Footer: review left, call to action right, both resting on the same bottom line */
+.ftr__review { grid-template-columns: minmax(0, 1fr) auto !important; align-items: end; }
+.ftr__review > * { grid-column: auto !important; }
 .ftr__review blockquote { max-width: 26ch; }
+.ftr__review figcaption { line-height: 1; }
+.ftr__cta { justify-self: end; justify-items: end; text-align: right; }
+@media (max-width: 738px) {
+  .ftr__review { grid-template-columns: 1fr !important; }
+  .ftr__review > * { grid-column: 1 / -1 !important; }
+  .ftr__cta { justify-self: start; justify-items: start; text-align: left; }
+}
