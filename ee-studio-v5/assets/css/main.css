@@ -1671,10 +1671,3 @@ main { --header: 0px; }
 /* Pricing switches: own colour per level (palette: Mørk grønn for client type, Oliven for photo categories) */
 .aptoggle__sub button[aria-pressed="true"] { background: #222D1D; color: #FAF3EA; }
 .aptoggle__cats button[aria-pressed="true"] { background: #9B9575; color: #222D1D; }
-
-/* Three photos above the price cards, per category */
-.apshots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin: 0 0 clamp(12px, 1.4vw, 22px); }
-.apshots[hidden] { display: none; }
-.apshots figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #EDE4D8; }
-.apshots img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 640px) { .apshots { gap: 8px; } .apshots figure { border-radius: 12px; aspect-ratio: 3 / 4; } }
