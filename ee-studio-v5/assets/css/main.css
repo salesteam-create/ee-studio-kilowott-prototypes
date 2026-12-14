@@ -1349,7 +1349,7 @@ html { font-size: 16px; }
 /* Dec 14: auto-advancing services with a progress line (pauses on hover) */
 .wid__row { position: relative; }
 .wid__prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
-.wid__prog i { display: block; height: 100%; background: #F07067; transform: scaleX(0); transform-origin: left; animation: widp 7s linear forwards; }
+.wid__prog i { display: block; height: 100%; background: #F07067; transform: scaleX(0); transform-origin: left; animation: widp 3s linear forwards; }
 [data-theme="foto"] .wid__prog i, .is-dark .wid__prog i { background: #F8DEC9; }
 .is-paused .wid__prog i, .is-away .wid__prog i { animation-play-state: paused; }
 @keyframes widp { to { transform: none; } }
