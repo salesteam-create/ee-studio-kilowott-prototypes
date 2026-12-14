@@ -388,6 +388,12 @@
     $$("[data-type]", pr).forEach((b) => b.addEventListener("click", () => { type = b.dataset.type; apply(); }));
     $$("[data-kunde]", pr).forEach((b) => b.addEventListener("click", () => { kunde = b.dataset.kunde; apply(); }));
     $$("[data-pcat]", pr).forEach((b) => b.addEventListener("click", () => { pcat = b.dataset.pcat; apply(); }));
+    $$("[data-pgo]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      type = a.dataset.typeGo; kunde = a.dataset.kundeGo; if (a.dataset.pcatGo) pcat = a.dataset.pcatGo;
+      apply(); lenis && lenis.resize && lenis.resize();
+      requestAnimationFrame(() => scrollToEl($(".aptoggle", pr) || pr));
+    }));
     apply();
   });
 

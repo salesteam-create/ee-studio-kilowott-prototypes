@@ -1671,3 +1671,26 @@ main { --header: 0px; }
 /* Pricing switches: own colour per level (palette: Mørk grønn for client type, Oliven for photo categories) */
 .aptoggle__sub button[aria-pressed="true"] { background: #222D1D; color: #FAF3EA; }
 .aptoggle__cats button[aria-pressed="true"] { background: #9B9575; color: #222D1D; }
+
+/* Prices: category overview (photo, name, packages) above the switches */
+[data-page="priser"] .aprices { padding-top: clamp(56px, 6vw, 96px); }
+.pcats { padding-top: clamp(72px, 9vw, 130px); }
+.pcats__eye { margin-bottom: clamp(1rem, 1.6vw, 1.6rem); }
+.pcats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.pcat { display: grid; align-content: start; }
+.pcat__img { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--surface); margin-bottom: 1rem; }
+.pcat__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.pcat__k { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.pcat__name { font-family: var(--f-head); font-size: clamp(1.35rem, 1.8vw, 1.8rem); line-height: 1.1; margin: .3rem 0 .8rem; }
+.pcat__name a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); transition: color .25s, text-decoration-color .25s; }
+.pcat__list { border-top: 1px solid var(--line); }
+.pcat__list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: .98rem; transition: color .25s, padding .3s var(--ease); }
+.pcat__chev { width: .5rem; height: .5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); opacity: .55; flex: none; }
+@media (hover: hover) {
+  .pcat:hover .pcat__img img { transform: scale(1.04); }
+  .pcat__name a:hover { color: #C9473D; text-decoration-color: currentColor; }
+  .pcat__list a:hover { color: #C9473D; padding-left: .4rem; }
+  .pcat__list a:hover .pcat__chev { opacity: 1; }
+}
+@media (max-width: 1000px) { .pcats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; } }
+@media (max-width: 560px) { .pcats__grid { grid-template-columns: minmax(0, 1fr); } .pcat__img { aspect-ratio: 3 / 2; } }
