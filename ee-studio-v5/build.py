@@ -70,7 +70,6 @@ for page in sorted((SRC / "pages").glob("*.html")):
     body = re.sub(r'<span class="cl" data-logo="([\w-]+)">([^<]+)</span>', logo, body)
     # Breadcrumbs on every page except the home page (project and post names are filled in by main.js).
     TRAIL = {
-        "tjenester": [("[[Tjenester||Services]]", None)],
         "prosjekt": [("[[Arbeid||Work]]", "arbeid.html")],
         "innlegg": [("[[Blogg||Blog]]", "blogg.html")],
     }
@@ -92,7 +91,8 @@ for page in sorted((SRC / "pages").glob("*.html")):
 
         title = tx(meta.get("title", "EE Studio"))
         title = "EE Studio" if title == "EE Studio" else f"{title} | EE Studio"
-        hdr = header.replace(f'data-nav="{NAVKEY.get(meta["key"], meta["key"])}"', f'data-nav="{NAVKEY.get(meta["key"], meta["key"])}" aria-current="page"')
+        nk = {"design.html": "design", "foto.html": "foto"}.get(page.name, NAVKEY.get(meta["key"], meta["key"]))
+        hdr = header.replace(f'data-nav="{nk}"', f'data-nav="{nk}" aria-current="page"')
         hdr = hdr.replace("{{lang_href}}", ("../" if en else "en/") + page.name)
         hdr = hdr.replace("{{back_href}}", PARENT.get(meta["key"], "index.html"))
         html = (

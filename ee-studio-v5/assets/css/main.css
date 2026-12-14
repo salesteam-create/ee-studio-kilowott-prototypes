@@ -1234,3 +1234,30 @@ html { font-size: 16px; }
 /* Card title roll on pink/coral backgrounds: dark instead of coral */
 .panel--fersken .roll::after, .panel--korall .roll::after, .curious .roll::after { color: var(--brun); }
 .pj__more .arw--up, [data-roud] .more .arw--up { transform: rotate(-90deg); }
+
+/* ===== Dec 14 feedback ===== */
+/* Hero: headline on two lines, services line + offer link under it */
+.hero__copy .hero__h { max-width: none; font-size: clamp(2.4rem, 4.4vw, 5rem); }
+.hero__h .hl { display: block; }
+@media (min-width: 900px) { .hero__h .hl { white-space: nowrap; } }
+.hero__svc { font-family: var(--f-head); font-size: clamp(1.4rem, 2.1vw, 2.2rem); line-height: 1.15; color: var(--krem); }
+.hero__svc .swap { display: block; height: 1.3em; margin-top: .1em; }
+.hero__svc .swap > span { left: 50%; translate: -50% 0; color: #F07067; font-size: 1.15em; }
+.hero__side { display: grid; justify-items: center; gap: clamp(1rem, 1.6vw, 1.5rem); }
+.hero__offer { color: #fff; }
+.hero__meta { justify-content: flex-end; }
+@media (max-width: 900px) { .hero__meta { justify-content: center; } }
+/* Header: Book a call pill with photo */
+.hdr__book { display: inline-flex; align-items: center; gap: .7rem; height: 3rem; padding: 0 1.2rem 0 .3rem; border-radius: 999px; background: var(--brun); color: var(--krem); font-family: var(--f-text); font-weight: 600; font-size: 1rem; border: 0; cursor: pointer; transition: background .3s, color .3s; }
+.hdr__book img { width: 2.4rem; height: 2.4rem; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.hdr__book-ar { font-size: 1.05rem; transition: transform .35s var(--ease); }
+@media (hover: hover) { .hdr__book:hover { background: var(--korall); color: var(--brun); } .hdr__book:hover .hdr__book-ar { transform: translate(2px, -2px); } }
+
+@media (max-width: 1000px) { .hdr__end .hdr__book { display: none; } }
+/* Clients strip: more air */
+.clients__lead { padding-block: 2rem; padding-right: clamp(28px, 3.4vw, 60px); }
+.clients__mq { padding-left: clamp(16px, 2vw, 32px); }
+.cl { gap: clamp(2.2rem, 4vw, 4.2rem); padding-right: clamp(2.2rem, 4vw, 4.2rem); padding-block: 2.2rem; }
+/* Book a call on dark heroes (light header text): cream pill */
+[data-hdr="light"] .hdr:not(.is-solid) .hdr__book { background: var(--krem); color: var(--brun); }
+@media (max-width: 760px) { .hero__svc .swap { height: 1.35em; font-size: 1em; } .hero__svc .swap > span { top: 0; } }

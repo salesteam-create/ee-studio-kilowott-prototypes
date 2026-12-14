@@ -106,7 +106,7 @@
       slides.forEach((s) => s.classList.remove("is-on", "is-prev"));
       if (prev && prev !== list[i]) prev.classList.add("is-prev");
       list[i].classList.add("is-on");
-      cap.textContent = list[i].dataset.name;
+      if (cap) cap.textContent = list[i].dataset.name;
       bars.innerHTML = list.map((_, j) => `<i class="${j < i ? "is-done" : j === i ? "is-on" : ""}" style="--dur:${DUR}ms"></i>`).join("");
     };
     const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(i + 1), DUR); };
