@@ -1775,3 +1775,5 @@ main { --header: 0px; }
 .ahero2__facts dd { font-size: clamp(1.15rem, 1.4vw, 1.4rem); line-height: 1.25; }
 .ahero2__facts small { margin-top: .3rem; font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.4; }
 @media (max-width: 900px) { .ahero2__facts div { grid-template-columns: 6.5rem 1fr; } }
+/* About hero: statement starts level with the name (below the "Hi, I'm" line) */
+@media (min-width: 901px) { .ahero2__r { padding-top: calc(clamp(1.2rem, 1.6vw, 1.6rem) * 1.6 + .3rem); } .ahero2__lead { margin-top: -.12em; } }
