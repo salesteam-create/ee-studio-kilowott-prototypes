@@ -1446,7 +1446,6 @@ main { --header: 0px; }
 .rcard__tile[data-tone="print"] { background: var(--t-print); }
 .rcard__tile[data-tone="concept"] { background: var(--t-concept); }
 .rcard__tile[data-tone="foto"] { background: var(--t-foto); }
-[data-theme="foto"] .rcard__tile[data-tone] { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
 /* the projects section gets its own soft coral background so the cards stand out */
 [data-theme="design"] .panel[data-wg], body:not([data-theme="foto"]) section[data-wg].panel--surface { background: color-mix(in srgb, #F07067 9%, #FFFDF9); }
 
@@ -1474,7 +1473,6 @@ main { --header: 0px; }
 .rcard__tile[data-tone="f-int"] { background: var(--t-f-int); }
 .rcard__tile[data-tone="f-port"] { background: var(--t-f-port); }
 .rcard__tile[data-tone="f-wed"] { background: var(--t-f-wed); }
-[data-theme="foto"] .rcard__tile[data-tone] { background: color-mix(in srgb, var(--krem) 10%, #3a2b2c); }
 /* Process: card fits its content (less empty space above and below) and stays centred while pinned */
 @media (min-width: 1001px) {
   .pstage .pstage__pin { height: auto; top: var(--pt, var(--hh)); padding-block: clamp(48px, 5vw, 80px); }
@@ -1806,3 +1804,5 @@ main { --header: 0px; }
 /* Price cards: plain list, no star bullets, text one step heavier */
 .ap li::before { content: none; display: none; }
 .ap li { font-weight: 400; }
+/* Photo pages: project card tiles use the same category colours as everywhere else */
+[data-theme="foto"] .rcard__tile { background: var(--t-foto); }
