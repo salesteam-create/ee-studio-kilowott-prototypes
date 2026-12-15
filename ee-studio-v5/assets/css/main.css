@@ -1806,3 +1806,8 @@ main { --header: 0px; }
 .ap li { font-weight: 400; }
 /* Photo pages: project card tiles use the same category colours as everywhere else */
 [data-theme="foto"] .rcard__tile { background: var(--t-foto); }
+
+/* About hero: wordmark centred vertically between the role line and the facts */
+.ahero2__mark { margin-block: auto; padding-block: clamp(32px, 4vw, 64px); }
+.ahero2__facts { margin-top: 0; }
+@media (max-width: 900px) { .ahero2__mark { margin-block: 0; padding-block: 36px; } }
