@@ -553,7 +553,7 @@
   const meta = (p) => `${PL(CATS[p.cat])} · ${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}`;
   const pimg = (p, i, small) => U(`assets/work/${p.img}-${i}${small ? "-s" : ""}.webp`);
   const postCard = (p) => `<a class="wcard post" href="innlegg.html?p=${p.slug}" data-reveal>
-      <div class="wcard__img"><span class="wcard__badge">${PL(CATS[p.cat])}</span><img src="${pimg(p, 1, 1)}" alt="" loading="lazy" decoding="async"><img src="${pimg(p, 2, 1)}" alt="" loading="lazy" decoding="async"><span class="wcard__go"><span class="arw arw--up"></span></span></div>
+      <div class="wcard__img"><img src="${pimg(p, 1, 1)}" alt="" loading="lazy" decoding="async"><img src="${pimg(p, 2, 1)}" alt="" loading="lazy" decoding="async"><span class="wcard__go"><span class="arw arw--up"></span></span></div>
       <small class="post__meta">${fdate(p.date)} · ${mins(p)} ${T("min lesing", "min read")}</small>
       <span class="wcard__name">${esc(plain(PL(p.title)))}</span>
       <span class="post__ex">${esc(PL(p.lead))}</span></a>`;

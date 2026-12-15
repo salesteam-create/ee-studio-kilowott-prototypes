@@ -1802,3 +1802,7 @@ main { --header: 0px; }
 
 /* About bio: no ornament on the diagonal edge, so no extra space reserved below it */
 .aflow > .abio { margin-bottom: calc(var(--diag) + clamp(28px, 3vw, 52px)); }
+
+/* Price cards: plain list, no star bullets, text one step heavier */
+.ap li::before { content: none; display: none; }
+.ap li { font-weight: 400; }
