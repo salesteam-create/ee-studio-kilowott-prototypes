@@ -1814,3 +1814,6 @@ main { --header: 0px; }
 
 /* Get started card: wider paragraph */
 .gs__body p:not(.eyebrow) { max-width: 38rem; }
+
+/* Services heading left-aligned everywhere, as on the Photo page */
+.wid--num > .head:not(:has(.seg2)) { text-align: left; }
