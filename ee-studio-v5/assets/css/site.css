@@ -1823,3 +1823,27 @@ main { --header: calc(0 * var(--u)); }
 
 /* Services heading left-aligned everywhere, as on the Photo page */
 .wid--num > .head:not(:has(.seg2)) { text-align: left; }
+
+/* =========================================================
+   Section rhythm: one even gap between sections on every page.
+   --flow  between sections that sit on the page background (and between them and panels)
+   --g     between coloured panels that are stacked like cards (also the footer)
+   A slanted panel bottom (.diag) hangs below its box, so the gap after it starts from the middle of the slant.
+   ========================================================= */
+:root { --flow: clamp(calc(64 * var(--u)), 7vw, calc(120 * var(--u))); }
+main > :not(.panel):not(.crumbs):not(.aflow):not(.pstage):not(.storyband) { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+main > :not(:first-child):not(.panel):not(.crumbs):not(.aflow):not(.pstage):not(.storyband) { padding-top: 0 !important; }
+main > :is(.panel, .aflow, .storyband, .pstage) { margin-bottom: 0 !important; }
+.aflow > .abio { margin-bottom: 0 !important; }
+main > * + :not(.crumbs) { margin-top: var(--flow) !important; }
+main > .crumbs + * { margin-top: var(--g) !important; }
+main > :is(.panel, .aflow, .storyband) + :is(.panel, .storyband) { margin-top: var(--g) !important; }
+main > :is(.panel.diag, .aflow:has(> .diag:last-child)) + * { margin-top: calc(clamp(calc(36 * var(--u)), 5vw, calc(80 * var(--u))) + 2.1vw + var(--flow)) !important; }
+main { padding-bottom: var(--flow); }
+main:has(> :is(.panel, .storyband, .aflow):last-child) { padding-bottom: 0; }
+main + .ftr, main ~ .ftr { margin-top: 0; }
+main:has(> :is(.panel, .storyband):last-child) ~ .ftr { margin-top: var(--g); }
+main > .clients .clients__lead { padding-block: 0; }
+main > .pj__gal > .pjs:first-child { padding-top: 0; }
+main > .clients .cl { padding-block: 0; }
+.pst .pnav { margin-bottom: 0; }
