@@ -1817,3 +1817,6 @@ main { --header: calc(0 * var(--u)); }
 .ahero2__mark { margin-block: auto; padding-block: clamp(calc(32 * var(--u)), 4vw, calc(64 * var(--u))); }
 .ahero2__facts { margin-top: 0; }
 @media (max-width: 900px) { .ahero2__mark { margin-block: 0; padding-block: calc(36 * var(--u)); } }
+
+/* Get started card: wider paragraph */
+.gs__body p:not(.eyebrow) { max-width: 38rem; }
